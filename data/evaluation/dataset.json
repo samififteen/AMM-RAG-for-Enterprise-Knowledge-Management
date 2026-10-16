@@ -1,0 +1,52 @@
+[
+  {
+    "id": "q1_leave_days",
+    "question": "How many days of annual leave are employees entitled to?",
+    "expected_document": "hr_leave_policy.txt",
+    "expected_answer_keywords": ["20", "days", "leave"]
+  },
+  {
+    "id": "q2_remote_days",
+    "question": "How many days per week can employees work remotely?",
+    "expected_document": "remote_work_policy.txt",
+    "expected_answer_keywords": ["3", "days", "remote"]
+  },
+  {
+    "id": "q3_mfa",
+    "question": "What is required for remote access authentication?",
+    "expected_document": "it_security_policy.txt",
+    "expected_answer_keywords": ["multi-factor", "authentication"]
+  },
+  {
+    "id": "q4_revenue",
+    "question": "What was the Q3 revenue?",
+    "expected_document": "financial_report_q3.txt",
+    "expected_answer_keywords": ["revenue", "million", "percent"]
+  },
+  {
+    "id": "q5_password_rotation",
+    "question": "How often must passwords be changed?",
+    "expected_document": "it_security_policy.txt",
+    "expected_answer_keywords": ["90", "days", "password"]
+  },
+  {
+    "id": "q6_leave_carryover",
+    "question": "How many days of leave can be carried over to the next year?",
+    "expected_document": "hr_leave_policy.txt",
+    "expected_answer_keywords": ["5", "days", "carry"]
+  },
+  {
+    "id": "q7_contradiction_demo",
+    "question": "What is the current annual leave entitlement?",
+    "expected_document": "hr_leave_policy.txt",
+    "expected_answer_keywords": ["annual", "leave"],
+    "expects_contradiction": true
+  },
+  {
+    "id": "q8_no_evidence_demo",
+    "question": "What is the office dress code policy?",
+    "expected_document": null,
+    "expected_answer_keywords": [],
+    "expects_no_evidence": true
+  }
+]

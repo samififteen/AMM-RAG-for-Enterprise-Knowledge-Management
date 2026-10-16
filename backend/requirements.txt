@@ -1,0 +1,71 @@
+# ---- Phase 1: scaffolding (installed & smoke-tested) ----
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+pydantic==2.9.2
+pydantic-settings==2.5.2
+python-dotenv==1.0.1
+sqlalchemy==2.0.35
+psycopg2-binary==2.9.9
+
+# ---- Phase 2: database + auth (installed & tested — 16 passing tests) ----
+alembic==1.13.2
+passlib[bcrypt]==1.7.4
+bcrypt==4.0.1
+python-jose[cryptography]==3.3.0
+python-multipart==0.0.9
+email-validator==2.2.0
+
+# ---- Phase 3: document upload (no new packages — validation is pure Python) ----
+
+# ---- Phase 4: document extraction (installed & tested — 10 new tests, real Tesseract OCR) ----
+PyMuPDF==1.24.10
+python-docx==1.1.2
+python-pptx==0.6.23
+openpyxl==3.1.5
+pillow==10.4.0
+pytesseract==0.3.13
+# System dependency (not pip-installable): tesseract-ocr binary.
+# apt-get install tesseract-ocr  (already in backend/Dockerfile)
+
+# ---- Phase 5: chunking + embeddings (installed & tested — 12 new tests) ----
+sentence-transformers==3.1.1
+# Pulls in torch + transformers + huggingface-hub. Requires ~4-5GB free
+# disk (the PyPI Linux wheel bundles CUDA runtime deps even for CPU-only
+# use — no lighter wheel is available without access to
+# download.pytorch.org, which this sandbox's network allowlist excludes).
+# The model itself (BAAI/bge-small-en-v1.5) downloads from huggingface.co
+# on first use — also blocked in this sandbox (verified: HTTP 403).
+# EMBEDDING_PROVIDER=local_hash (app/services/embeddings/local_hash_provider.py)
+# is a deterministic, offline fallback used only for this sandbox's own
+# test suite — set EMBEDDING_PROVIDER=sentence_transformers (the default)
+# anywhere with normal network access.
+
+# ---- Phase 6: Qdrant integration (installed & tested — 12 new tests) ----
+qdrant-client==1.11.2
+# The qdrant-client package only talks to a server — Qdrant itself isn't
+# a pip package. Run it via Docker (docker-compose.yml) or the standalone
+# binary release; see the README's "Vector database" setup note.
+
+# ---- Phase 7: basic RAG baseline (installed & tested — 16 new tests) ----
+# No new packages — LLM providers (app/services/llm/) talk to
+# Ollama/OpenAI-compatible/Gemini over plain HTTP via httpx, already a
+# dependency (moved from test-only to also a runtime dependency here).
+# LLM_PROVIDER=template (app/services/llm/template_provider.py) is a
+# deterministic, explicitly-non-AI offline fallback used only for this
+# sandbox's own test suite — set LLM_PROVIDER=ollama (the default)
+# anywhere with a real local model server.
+
+# ---- Phase 8-10, 13: LangGraph multi-agent AMM-RAG (installed & tested — 15 new tests) ----
+langgraph==0.2.28
+langchain-core==0.3.6
+# No other new packages. The multi-agent graph (app/agents/) reuses the
+# embedding/vector-store/LLM abstractions from Phases 5-7 — see
+# app/agents/graph.py for the compiled state graph.
+
+# ---- Phase 17: async ingestion (not yet implemented — see README) ----
+celery==5.4.0
+redis==5.0.8
+
+# ---- Testing ----
+pytest==8.3.3
+httpx==0.27.2

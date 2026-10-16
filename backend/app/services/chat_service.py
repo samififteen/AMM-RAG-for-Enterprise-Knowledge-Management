@@ -1,0 +1,83 @@
+"""Chat service layer: conversation lifecycle and message persistence,
+kept separate from app/api/chat.py the same way auth/document business
+logic is kept out of their route handlers."""
+import uuid
+
+from fastapi import HTTPException, status
+from sqlalchemy import func, select
+from sqlalchemy.orm import Session
+
+from app.models.chat import Conversation, Message
+from app.models.user import User
+
+_ELEVATED_ROLES = {"ADMIN", "MANAGER"}
+
+
+def get_or_create_conversation(db: Session, user: User, conversation_id: uuid.UUID | None, title_hint: str) -> Conversation:
+    if conversation_id is not None:
+        conversation = db.get(Conversation, conversation_id)
+        if conversation is None:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Conversation not found.")
+        is_owner = conversation.user_id == user.id
+        if not (is_owner or user.role.name in _ELEVATED_ROLES):
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Conversation not found.")
+        return conversation
+
+    conversation = Conversation(user_id=user.id, title=title_hint[:255])
+    db.add(conversation)
+    db.flush()
+    return conversation
+
+
+def _next_sequence_index(db: Session, conversation_id: uuid.UUID) -> int:
+    current_max = db.scalar(
+        select(func.max(Message.sequence_index)).where(Message.conversation_id == conversation_id)
+    )
+    return (current_max or -1) + 1
+
+
+def add_message(
+    db: Session,
+    conversation: Conversation,
+    role: str,
+    content: str,
+    citations: list[dict] | None = None,
+    pipeline: str | None = None,
+    confidence_score: float | None = None,
+) -> Message:
+    message = Message(
+        conversation_id=conversation.id,
+        sequence_index=_next_sequence_index(db, conversation.id),
+        role=role,
+        content=content,
+        citations=citations,
+        pipeline=pipeline,
+        confidence_score=confidence_score,
+    )
+    db.add(message)
+    db.flush()
+    return message
+
+
+def list_conversations_for_user(db: Session, user: User) -> list[Conversation]:
+    stmt = select(Conversation).where(Conversation.user_id == user.id).order_by(Conversation.created_at.desc())
+    return list(db.scalars(stmt))
+
+
+def get_conversation_or_404(db: Session, conversation_id: uuid.UUID, user: User) -> Conversation:
+    conversation = db.get(Conversation, conversation_id)
+    if conversation is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Conversation not found.")
+    is_owner = conversation.user_id == user.id
+    if not (is_owner or user.role.name in _ELEVATED_ROLES):
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Conversation not found.")
+    return conversation
+
+
+def get_ordered_messages(db: Session, conversation_id: uuid.UUID) -> list[Message]:
+    stmt = (
+        select(Message)
+        .where(Message.conversation_id == conversation_id)
+        .order_by(Message.sequence_index)
+    )
+    return list(db.scalars(stmt))

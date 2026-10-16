@@ -1,0 +1,6 @@
+IT Security Policy
+
+All remote access to company systems requires multi-factor
+authentication (MFA). Passwords must be changed every 90 days and
+must not be reused across the last 5 passwords. Lost or stolen devices
+must be reported to IT within 24 hours.

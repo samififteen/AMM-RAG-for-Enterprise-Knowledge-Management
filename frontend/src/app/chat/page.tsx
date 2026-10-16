@@ -1,0 +1,296 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useRequireAuth } from "@/lib/use-require-auth";
+import * as api from "@/lib/api";
+import { TopNav } from "@/components/TopNav";
+import { ChatSidebar } from "@/components/ChatSidebar";
+import { MessageBubble } from "@/components/MessageBubble";
+import { ExplanationPanel } from "@/components/ExplanationPanel";
+import { AlertIcon, InfoIcon, SendIcon, SparkIcon, ChatIcon } from "@/components/icons";
+
+interface SessionExtras {
+  explanation: api.ExplanationRead;
+  agent_trace: api.AgentTraceStepRead[] | null;
+}
+
+const SUGGESTIONS = [
+  "How many annual leave days do employees get?",
+  "What does our policy say about remote work?",
+  "Summarize the onboarding checklist for new hires",
+];
+
+export default function ChatPage() {
+  const { token, isLoading: authLoading } = useRequireAuth();
+
+  const [conversations, setConversations] = useState<api.ConversationRead[]>([]);
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const [messages, setMessages] = useState<api.MessageRead[]>([]);
+  const [selectedMessageId, setSelectedMessageId] = useState<string | null>(null);
+  const [extrasByMessageId, setExtrasByMessageId] = useState<Record<string, SessionExtras>>({});
+
+  const [pipeline, setPipeline] = useState<"amm_rag" | "baseline">("amm_rag");
+  const [queryText, setQueryText] = useState("");
+  const [isSending, setIsSending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  const refreshConversations = useCallback(async () => {
+    if (!token) return;
+    try {
+      setConversations(await api.listConversations(token));
+    } catch {
+      // conversation list failing to refresh isn't fatal to the chat itself
+    }
+  }, [token]);
+
+  useEffect(() => {
+    // Fetch on mount/token-change; `refreshConversations` is also reused
+    // after sending a message, so it can't be inlined as an effect-only closure.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (token) refreshConversations();
+  }, [token, refreshConversations]);
+
+  useEffect(() => {
+    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
+  }, [messages]);
+
+  async function handleSelectConversation(id: string) {
+    if (!token) return;
+    setError(null);
+    setSelectedMessageId(null);
+    try {
+      const detail = await api.getConversation(token, id);
+      setActiveId(detail.id);
+      setMessages(detail.messages);
+    } catch (err) {
+      setError(err instanceof api.ApiError ? err.message : "Could not load that conversation.");
+    }
+  }
+
+  function handleNewChat() {
+    setActiveId(null);
+    setMessages([]);
+    setSelectedMessageId(null);
+    setError(null);
+  }
+
+  async function handleSend(e: React.FormEvent) {
+    e.preventDefault();
+    if (!token || !queryText.trim() || isSending) return;
+
+    const question = queryText.trim();
+    setQueryText("");
+    setError(null);
+    setIsSending(true);
+
+    // Optimistic user message so the thread feels responsive immediately.
+    const optimisticUser: api.MessageRead = {
+      id: `pending-${Date.now()}`,
+      role: "user",
+      content: question,
+      citations: null,
+      pipeline: null,
+      confidence_score: null,
+      created_at: new Date().toISOString(),
+    };
+    setMessages((prev) => [...prev, optimisticUser]);
+
+    try {
+      const res = await api.sendChatQuery(token, {
+        query: question,
+        conversation_id: activeId,
+        pipeline,
+      });
+      setActiveId(res.conversation_id);
+      setMessages((prev) => [...prev, res.message]);
+      setSelectedMessageId(res.message.id);
+      if (res.explanation) {
+        setExtrasByMessageId((prev) => ({
+          ...prev,
+          [res.message.id]: { explanation: res.explanation!, agent_trace: res.agent_trace },
+        }));
+      }
+      refreshConversations();
+    } catch (err) {
+      setError(err instanceof api.ApiError ? err.message : "Could not send that message. Try again.");
+      // roll back the optimistic message on failure
+      setMessages((prev) => prev.filter((m) => m.id !== optimisticUser.id));
+      setQueryText(question);
+    } finally {
+      setIsSending(false);
+    }
+  }
+
+  if (authLoading || !token) {
+    return (
+      <div className="flex min-h-screen items-center justify-center">
+        <span className="spinner" />
+      </div>
+    );
+  }
+
+  const selectedMessage = messages.find((m) => m.id === selectedMessageId) ?? null;
+  const selectedExtras = selectedMessageId ? extrasByMessageId[selectedMessageId] : undefined;
+
+  return (
+    <div className="flex min-h-screen flex-col">
+      <TopNav />
+      <div className="flex flex-1 overflow-hidden">
+        <ChatSidebar
+          conversations={conversations}
+          activeId={activeId}
+          onSelect={handleSelectConversation}
+          onNewChat={handleNewChat}
+        />
+
+        <main className="flex min-w-0 flex-1 flex-col overflow-hidden bg-paper">
+          <div ref={scrollRef} className="flex-1 overflow-y-auto px-4 py-6 sm:px-6">
+            {messages.length === 0 ? (
+              <div className="mx-auto flex max-w-2xl flex-col items-center pt-10 text-center animate-rise">
+                <span className="grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-accent to-mint text-white shadow-glow">
+                  <SparkIcon size={26} />
+                </span>
+                <h2 className="mt-5 bg-gradient-to-br from-ink via-ink to-accent bg-clip-text font-serif text-3xl font-semibold text-transparent">
+                  Ask about your knowledge base
+                </h2>
+                <p className="mt-2.5 max-w-lg text-sm leading-relaxed text-ink-soft">
+                  Answers come only from documents you have access to — with sources and a
+                  confidence score attached to every response.
+                </p>
+
+                <div className="mt-7 grid w-full gap-2.5 sm:grid-cols-3">
+                  {SUGGESTIONS.map((s) => (
+                    <button
+                      key={s}
+                      onClick={() => setQueryText(s)}
+                      className="card group px-3.5 py-3 text-left text-[13px] leading-snug text-ink-soft transition-all hover:-translate-y-0.5 hover:border-accent/50 hover:text-ink hover:shadow-pop"
+                    >
+                      <ChatIcon size={14} className="mb-1.5 text-accent transition-transform group-hover:scale-110" />
+                      {s}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <div className="mx-auto flex max-w-2xl flex-col gap-4">
+                {messages.map((m) => (
+                  <MessageBubble
+                    key={m.id}
+                    message={m}
+                    isSelected={m.id === selectedMessageId}
+                    onSelect={() => setSelectedMessageId(m.id)}
+                  />
+                ))}
+                {isSending && (
+                  <div className="flex items-center gap-2.5 text-ink-soft animate-fade">
+                    <span className="grid h-7 w-7 place-items-center rounded-lg bg-gradient-to-br from-accent to-mint text-white">
+                      <SparkIcon size={13} />
+                    </span>
+                    <span className="flex gap-1">
+                      <span className="h-1.5 w-1.5 animate-pulse-soft rounded-full bg-accent" />
+                      <span className="h-1.5 w-1.5 animate-pulse-soft rounded-full bg-accent [animation-delay:200ms]" />
+                      <span className="h-1.5 w-1.5 animate-pulse-soft rounded-full bg-accent [animation-delay:400ms]" />
+                    </span>
+                    <span className="text-[13px]">Searching your documents…</span>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+
+          {error && (
+            <div className="mx-4 mb-2 flex items-start gap-2 rounded-xl bg-rust-soft px-3.5 py-2.5 text-sm text-rust sm:mx-6 animate-rise">
+              <AlertIcon size={15} className="mt-0.5 shrink-0" />
+              {error}
+            </div>
+          )}
+
+          <div className="border-t border-line bg-surface/60 p-3 backdrop-blur-sm sm:p-4">
+            <form onSubmit={handleSend} className="mx-auto max-w-2xl">
+              <div className="flex items-end gap-2 rounded-2xl border border-line bg-surface p-2 pl-3 transition-all focus-within:border-accent/60 focus-within:ring-4 focus-within:ring-accent/10">
+                <label htmlFor="pipeline" className="sr-only">
+                  Pipeline
+                </label>
+                <select
+                  id="pipeline"
+                  value={pipeline}
+                  onChange={(e) => setPipeline(e.target.value as "amm_rag" | "baseline")}
+                  title="Answering pipeline"
+                  className="select mb-0.5 cursor-pointer rounded-xl border border-line bg-paper px-2.5 py-2 text-xs font-semibold text-ink-soft transition-colors hover:border-line-strong"
+                >
+                  <option value="amm_rag">Adaptive</option>
+                  <option value="baseline">Baseline</option>
+                </select>
+
+                <textarea
+                  value={queryText}
+                  onChange={(e) => setQueryText(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && !e.shiftKey) {
+                      e.preventDefault();
+                      handleSend(e);
+                    }
+                  }}
+                  rows={1}
+                  placeholder="Ask a question about your documents…"
+                  className="max-h-40 flex-1 resize-none border-0 bg-transparent px-1 py-2 text-sm text-ink outline-none placeholder:text-ink-soft/70"
+                />
+
+                <button
+                  type="submit"
+                  disabled={isSending || !queryText.trim()}
+                  aria-label="Send message"
+                  className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-accent to-mint text-white shadow-glow transition-all hover:-translate-y-0.5 disabled:from-line-strong disabled:to-line-strong disabled:shadow-none disabled:hover:translate-y-0"
+                >
+                  {isSending ? (
+                    <span className="h-4 w-4 animate-spin-slow rounded-full border-2 border-white/40 border-t-white" />
+                  ) : (
+                    <SendIcon size={16} />
+                  )}
+                </button>
+              </div>
+
+              <p className="mt-1.5 flex items-center justify-center gap-1.5 text-[11px] text-ink-soft/80">
+                <InfoIcon size={12} />
+                Enter to send · Shift+Enter for a new line · answers cite only accessible documents
+              </p>
+            </form>
+          </div>
+        </main>
+
+        <aside className="w-80 shrink-0 overflow-y-auto border-l border-line bg-paper p-4">
+          {selectedMessage && selectedMessage.role === "assistant" ? (
+            selectedExtras ? (
+              <ExplanationPanel explanation={selectedExtras.explanation} trace={selectedExtras.agent_trace} />
+            ) : (
+              <div className="card p-5 text-sm leading-relaxed text-ink-soft">
+                <div className="flex items-center gap-2">
+                  <span className="grid h-6 w-6 place-items-center rounded-lg bg-gradient-to-br from-accent to-mint text-white">
+                    <InfoIcon size={13} />
+                  </span>
+                  <h3 className="text-[15px] font-semibold text-ink">Why this answer?</h3>
+                </div>
+                <p className="mt-2.5">
+                  {selectedMessage.pipeline === "baseline"
+                    ? "This answer used the baseline pipeline, which doesn't verify evidence or compute a confidence score."
+                    : "Full explanation details are only available for answers generated in this session."}
+                </p>
+              </div>
+            )
+          ) : (
+            <div className="card border-dashed p-6 text-center">
+              <span className="mx-auto grid h-10 w-10 place-items-center rounded-xl bg-paper text-ink-soft">
+                <SparkIcon size={18} />
+              </span>
+              <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">
+                Select an answer to inspect its sources, confidence, and reasoning.
+              </p>
+            </div>
+          )}
+        </aside>
+      </div>
+    </div>
+  );
+}
