@@ -2,6 +2,7 @@
 
 import { useCallback, useRef, useState } from "react";
 import { UploadIcon } from "@/components/icons";
+import { spotlight } from "@/lib/spotlight";
 
 export function UploadZone({
   onFiles,
@@ -24,6 +25,7 @@ export function UploadZone({
 
   return (
     <div
+      {...spotlight()}
       onDragOver={(e) => {
         e.preventDefault();
         setIsDragOver(true);
@@ -31,7 +33,7 @@ export function UploadZone({
       onDragLeave={() => setIsDragOver(false)}
       onDrop={handleDrop}
       onClick={() => inputRef.current?.click()}
-      className={`card group flex cursor-pointer flex-col items-center justify-center gap-2 border-2 border-dashed px-6 py-9 text-center transition-all ${
+      className={`card spotlight-card group flex cursor-pointer flex-col items-center justify-center gap-2 border-2 border-dashed px-6 py-9 text-center transition-all ${
         isDragOver
           ? "-translate-y-0.5 border-accent bg-accent-soft/70 shadow-glow"
           : "border-line hover:border-accent/50 hover:bg-accent-soft/30"
@@ -60,6 +62,13 @@ export function UploadZone({
         {isUploading ? "Uploading…" : "Drop files here, or click to browse"}
       </p>
       <p className="text-xs text-ink-soft">PDF · DOCX · PPTX · XLSX · TXT · MD · PNG · JPG — up to 50 MB</p>
+      {isUploading && (
+        <div
+          role="progressbar"
+          aria-label="Uploading files"
+          className="progress-indeterminate mt-1.5 h-1.5 w-40 rounded-full bg-accent-soft"
+        />
+      )}
     </div>
   );
 }

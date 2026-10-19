@@ -1,7 +1,8 @@
 """
-POST /api/chat/query
-GET  /api/chat/conversations
-GET  /api/chat/conversations/{id}
+POST   /api/chat/query
+GET    /api/chat/conversations
+GET    /api/chat/conversations/{id}
+DELETE /api/chat/conversations/{id}
 """
 import uuid
 
@@ -139,3 +140,12 @@ def get_conversation(
         created_at=conversation.created_at,
         messages=[MessageRead.model_validate(m) for m in messages],
     )
+
+
+@router.delete("/conversations/{conversation_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_conversation(
+    conversation_id: uuid.UUID,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> None:
+    chat_service.delete_conversation(db, conversation_id, current_user)

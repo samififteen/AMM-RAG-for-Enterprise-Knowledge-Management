@@ -1,7 +1,11 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import type { MessageRead } from "@/lib/api";
 import { CitationList } from "@/components/CitationList";
 import { ConfidenceBadge } from "@/components/ConfidenceBadge";
-import { SparkIcon } from "@/components/icons";
+import { useToast } from "@/components/Toast";
+import { CheckIcon, CopyIcon, SparkIcon } from "@/components/icons";
 
 export function MessageBubble({
   message,
@@ -12,7 +16,31 @@ export function MessageBubble({
   isSelected: boolean;
   onSelect: () => void;
 }) {
+  const toast = useToast();
+  const [copied, setCopied] = useState(false);
+  const resetTimer = useRef<number | null>(null);
+
+  useEffect(
+    () => () => {
+      if (resetTimer.current) window.clearTimeout(resetTimer.current);
+    },
+    []
+  );
+
   const isUser = message.role === "user";
+
+  async function handleCopy() {
+    try {
+      await navigator.clipboard.writeText(message.content);
+      setCopied(true);
+      toast("Answer copied to clipboard", "success");
+      if (resetTimer.current) window.clearTimeout(resetTimer.current);
+      resetTimer.current = window.setTimeout(() => setCopied(false), 2200);
+    } catch {
+      // Clipboard access can be blocked (insecure context, permissions).
+      toast("Could not copy — clipboard access was blocked by the browser.", "error");
+    }
+  }
 
   if (isUser) {
     return (
@@ -26,10 +54,12 @@ export function MessageBubble({
 
   return (
     <div className="flex animate-rise justify-start">
-      <button
+      {/* The card itself is clickable for convenience, but every action inside
+          it is a real button so keyboard users aren't trapped in a nested
+          <button>-inside-<button>. */}
+      <div
         onClick={onSelect}
-        aria-pressed={isSelected}
-        className={`group w-full max-w-2xl rounded-2xl rounded-bl-md border bg-surface p-4 text-left shadow-card transition-all ${
+        className={`group w-full max-w-2xl cursor-pointer rounded-2xl rounded-bl-md border bg-surface p-4 text-left shadow-card transition-all ${
           isSelected
             ? "border-accent/60 ring-2 ring-accent/20"
             : "border-line hover:border-line-strong hover:shadow-pop"
@@ -45,13 +75,36 @@ export function MessageBubble({
               {message.pipeline === "baseline" ? "Baseline" : "Adaptive"}
             </span>
           )}
-          <span
-            className={`ml-auto text-[11px] font-medium text-accent opacity-0 transition-opacity group-hover:opacity-100 ${
-              isSelected ? "opacity-100" : ""
-            }`}
-          >
-            {isSelected ? "Explained →" : "Explain"}
-          </span>
+
+          <div className="ml-auto flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                handleCopy();
+              }}
+              title="Copy this answer"
+              className="flex items-center gap-1 rounded-lg px-1.5 py-1 text-[11px] font-medium text-ink-soft opacity-0 transition-all hover:bg-paper hover:text-ink focus-visible:opacity-100 group-hover:opacity-100"
+            >
+              {copied ? <CheckIcon size={12} className="text-accent" /> : <CopyIcon size={12} />}
+              {copied ? "Copied" : "Copy"}
+            </button>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onSelect();
+              }}
+              aria-pressed={isSelected}
+              className={`rounded-lg px-1.5 py-1 text-[11px] font-medium transition-all ${
+                isSelected
+                  ? "bg-accent-soft text-accent opacity-100"
+                  : "text-accent opacity-0 hover:bg-paper focus-visible:opacity-100 group-hover:opacity-100"
+              }`}
+            >
+              {isSelected ? "Explained →" : "Explain"}
+            </button>
+          </div>
         </div>
 
         <p className="whitespace-pre-wrap text-sm leading-relaxed text-ink">{message.content}</p>
@@ -60,7 +113,11 @@ export function MessageBubble({
           <div className="mt-3">
             <ConfidenceBadge
               quality={
-                message.confidence_score >= 0.85 ? "high" : message.confidence_score >= 0.65 ? "medium" : "low"
+                message.confidence_score >= 0.85
+                  ? "high"
+                  : message.confidence_score >= 0.65
+                    ? "medium"
+                    : "low"
               }
               score={message.confidence_score}
             />
@@ -68,7 +125,7 @@ export function MessageBubble({
         )}
 
         {message.citations && <CitationList citations={message.citations} />}
-      </button>
+      </div>
     </div>
   );
 }

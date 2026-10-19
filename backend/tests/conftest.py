@@ -13,6 +13,7 @@ import uuid
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
+from sqlalchemy.engine import make_url
 from sqlalchemy.orm import sessionmaker
 
 from app.core.config import get_settings
@@ -22,7 +23,16 @@ from app.main import app
 from app.models.enums import RoleName
 from app.models.user import Role
 
-TEST_DATABASE_URL = "postgresql+psycopg2://postgres:postgres@localhost:5432/amm_rag_test"
+# Derive the test URL from the app's own DATABASE_URL so host, port and
+# credentials always track the running setup. This project's docker-compose
+# maps Postgres to 5433 (not the documented 5432 default), and a system-wide
+# postgres.exe can occupy 5432 with different credentials — hardcoding the
+# default made every test die on auth instead of testing anything.
+#
+# Keep this as a URL *object*: `str(URL)` renders with the password masked
+# (literally `***`), so stringifying before create_engine authenticates with
+# a fake password. create_engine accepts URL instances directly.
+TEST_DATABASE_URL = make_url(get_settings().DATABASE_URL).set(database="amm_rag_test")
 
 engine = create_engine(TEST_DATABASE_URL, future=True)
 TestingSessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False, future=True)

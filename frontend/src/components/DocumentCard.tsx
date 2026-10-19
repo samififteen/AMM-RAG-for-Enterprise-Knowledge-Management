@@ -2,6 +2,7 @@
 
 import type { DocumentRead } from "@/lib/api";
 import { FileIcon, RefreshIcon, TrashIcon, AlertIcon, CheckIcon, ClockIcon } from "@/components/icons";
+import { spotlight } from "@/lib/spotlight";
 
 const STATUS_STYLES: Record<string, string> = {
   UPLOADED: "bg-amber-soft text-amber",
@@ -46,7 +47,10 @@ export function DocumentCard({
   const isProcessing = document.status === "PROCESSING" || document.status === "UPLOADED";
 
   return (
-    <div className="card group flex items-start gap-4 p-4 transition-all hover:-translate-y-0.5 hover:shadow-pop">
+    <div
+      {...spotlight()}
+      className="card spotlight-card group flex flex-wrap items-start gap-x-4 gap-y-3 p-4 transition-all hover:-translate-y-0.5 hover:shadow-pop"
+    >
       <span
         className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br ${tile} text-white shadow-soft`}
       >
@@ -80,7 +84,7 @@ export function DocumentCard({
         )}
       </div>
 
-      <div className="flex shrink-0 items-center gap-2 opacity-70 transition-opacity group-hover:opacity-100">
+      <div className="flex w-full shrink-0 items-center justify-end gap-2 opacity-70 transition-opacity group-hover:opacity-100 max-sm:opacity-100 sm:w-auto">
         <button
           onClick={() => onReindex(document.id)}
           className="btn btn-ghost btn-sm"

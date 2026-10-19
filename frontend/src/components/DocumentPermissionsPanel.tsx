@@ -80,7 +80,7 @@ export function DocumentPermissionsPanel({ token, documentId }: { token: string;
         <select
           value={selectedRole}
           onChange={(e) => setSelectedRole(e.target.value)}
-          className="select cursor-pointer rounded-lg border border-line bg-surface px-2 py-1.5 text-xs text-ink outline-none focus:border-accent"
+          className="select cursor-pointer rounded-lg border border-line bg-surface pl-2 py-1.5 text-xs text-ink outline-none focus:border-accent"
         >
           {GRANTABLE_ROLES.map((r) => (
             <option key={r} value={r}>{r}</option>

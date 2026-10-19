@@ -29,7 +29,10 @@ class Settings(BaseSettings):
     DEBUG: bool = True
 
     # --- CORS ---------------------------------------------------------------
-    CORS_ORIGINS: List[str] = ["http://localhost:3000"]
+    CORS_ORIGINS: List[str] = [
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+    ]
 
     # --- Relational database (PostgreSQL) -----------------------------------
     DATABASE_URL: str = Field(

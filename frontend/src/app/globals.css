@@ -386,4 +386,130 @@ body {
   border-radius: 8px;
 }
 
+/* ------------------------------------------------------- micro-interactions */
+
+/* Cursor-following spotlight (reactbits "SpotlightCard" pattern). Drop
+   `spotlight()` from @/lib/spotlight onto any `.spotlight-card` element. */
+.spotlight-card {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 0%),
+    rgba(67, 197, 154, 0.16),
+    transparent 62%
+  );
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.spotlight-card:hover::after {
+  opacity: 1;
+}
+.spotlight-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Swept highlight across text (reactbits "ShinyText" pattern) */
+.shimmer-text {
+  background: linear-gradient(
+    100deg,
+    var(--color-ink-soft) 25%,
+    var(--color-accent) 45%,
+    var(--color-mint) 52%,
+    var(--color-ink-soft) 70%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 2.6s linear infinite;
+}
+
+/* Bouncing dots for the "assistant is working" state */
+.thinking-dot {
+  animation: dot-bounce 1.15s ease-in-out infinite;
+}
+.thinking-dot:nth-child(2) {
+  animation-delay: 0.14s;
+}
+.thinking-dot:nth-child(3) {
+  animation-delay: 0.28s;
+}
+
+/* Indeterminate upload bar */
+.progress-indeterminate {
+  position: relative;
+  overflow: hidden;
+}
+.progress-indeterminate::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 38%;
+  border-radius: 999px;
+  background: var(--gradient-accent);
+  animation: indeterminate 1.15s ease-in-out infinite;
+}
+
+/* Toast entrance */
+.toast-in {
+  animation: toast-in 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+}
+
+}
+
+/* ------------------------------------------------------------- keyframes */
+
+@keyframes dot-bounce {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+@keyframes indeterminate {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Respect the OS "reduce motion" setting everywhere (WCAG 2.3.3). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

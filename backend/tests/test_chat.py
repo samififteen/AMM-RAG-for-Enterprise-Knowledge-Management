@@ -269,3 +269,54 @@ def test_list_conversations_only_shows_own(client, register_user):
     titles = [c["title"] for c in resp.json()]
     assert "question from a" in titles
     assert "question from b" not in titles
+
+
+def test_delete_conversation_removes_it_and_its_messages(client, register_user, db_session):
+    import uuid as uuid_mod
+
+    from sqlalchemy import select
+
+    from app.models.chat import Conversation, Message
+
+    headers, _ = register_user("chat_delete_owner@example.com")
+    resp = client.post("/api/chat/query", headers=headers, json={"query": "how much leave?"})
+    conversation_id = resp.json()["conversation_id"]
+
+    before = client.get("/api/chat/conversations", headers=headers).json()
+    assert any(c["id"] == conversation_id for c in before)
+
+    deleted = client.delete(f"/api/chat/conversations/{conversation_id}", headers=headers)
+    assert deleted.status_code == 204
+
+    # gone from the caller's list
+    after = client.get("/api/chat/conversations", headers=headers).json()
+    assert not any(c["id"] == conversation_id for c in after)
+
+    # ...and so are its messages (ORM cascade on Conversation.messages)
+    raw_id = uuid_mod.UUID(conversation_id)
+    db_session.expire_all()
+    assert db_session.get(Conversation, raw_id) is None
+    leftover = db_session.scalars(select(Message).where(Message.conversation_id == raw_id)).all()
+    assert leftover == []
+
+    # deleting it twice is a clean 404, not a crash
+    assert client.delete(f"/api/chat/conversations/{conversation_id}", headers=headers).status_code == 404
+
+
+def test_delete_conversation_is_invisible_to_other_users(client, register_user, db_session):
+    from app.models.chat import Conversation
+
+    headers_owner, _ = register_user("chat_delete_private@example.com")
+    headers_stranger, _ = register_user("chat_delete_stranger@example.com")
+
+    resp = client.post("/api/chat/query", headers=headers_owner, json={"query": "private question"})
+    conversation_id = resp.json()["conversation_id"]
+
+    # 404 rather than 403 — a stranger must not learn this conversation exists
+    denied = client.delete(f"/api/chat/conversations/{conversation_id}", headers=headers_stranger)
+    assert denied.status_code == 404
+
+    # the failed attempt must not have deleted anything
+    db_session.expire_all()
+    assert db_session.get(Conversation, __import__("uuid").UUID(conversation_id)) is not None
+    assert client.get(f"/api/chat/conversations/{conversation_id}", headers=headers_owner).status_code == 200

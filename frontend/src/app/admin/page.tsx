@@ -187,7 +187,10 @@ export default function AdminPage() {
               </section>
 
               <div className="grid gap-6 sm:grid-cols-2">
-                <section className="card p-4">
+                {/* min-w-0: without it, long document filenames set the grid
+                    item's min-content and push a horizontal scrollbar on
+                    narrow screens instead of truncating. */}
+                <section className="card min-w-0 p-4">
                   <SectionTitle>Most queried documents</SectionTitle>
                   {stats.most_queried_documents.length === 0 ? (
                     <p className="text-sm text-ink-soft">No queries with citations yet.</p>
@@ -203,7 +206,7 @@ export default function AdminPage() {
                   )}
                 </section>
 
-                <section className="card p-4">
+                <section className="card min-w-0 p-4">
                   <SectionTitle>Most used modalities</SectionTitle>
                   {stats.most_used_modalities.length === 0 ? (
                     <p className="text-sm text-ink-soft">No queries logged yet.</p>
@@ -307,7 +310,7 @@ export default function AdminPage() {
                             onChange={(e) => handleRoleChange(u.id, e.target.value)}
                             disabled={isSelf}
                             title={isSelf ? "You can't change your own role" : `Change ${u.full_name}'s role`}
-                            className="select cursor-pointer rounded-lg border border-line bg-surface px-2 py-1 text-xs font-medium text-ink outline-none focus:border-accent disabled:cursor-not-allowed disabled:opacity-50"
+                            className="select cursor-pointer rounded-lg border border-line bg-surface pl-2 py-1 text-xs font-medium text-ink outline-none focus:border-accent disabled:cursor-not-allowed disabled:opacity-50"
                           >
                             {ROLE_OPTIONS.map((r) => (
                               <option key={r} value={r}>{r}</option>

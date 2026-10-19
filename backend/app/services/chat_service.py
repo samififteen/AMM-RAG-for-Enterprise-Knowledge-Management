@@ -81,3 +81,19 @@ def get_ordered_messages(db: Session, conversation_id: uuid.UUID) -> list[Messag
         .order_by(Message.sequence_index)
     )
     return list(db.scalars(stmt))
+
+
+def delete_conversation(db: Session, conversation_id: uuid.UUID, user: User) -> None:
+    """Delete a conversation and every message in it.
+
+    The messages go with it through the ORM cascade declared on
+    `Conversation.messages` (the FK also carries ondelete="CASCADE", so the
+    row-level rule holds even outside this session).
+
+    Ownership is enforced by `get_conversation_or_404`, which answers 404 —
+    not 403 — for somebody else's conversation, so the API never confirms a
+    conversation exists to a user who may not see it.
+    """
+    conversation = get_conversation_or_404(db, conversation_id, user)
+    db.delete(conversation)
+    db.commit()

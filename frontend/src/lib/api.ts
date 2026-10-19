@@ -29,13 +29,24 @@ async function request<T>(
   options: RequestInit & { token?: string | null } = {}
 ): Promise<T> {
   const { token, headers, ...rest } = options;
-  const res = await fetch(`${API_BASE_URL}${path}`, {
-    ...rest,
-    headers: {
-      ...(headers ?? {}),
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-    },
-  });
+  let res: Response;
+  try {
+    res = await fetch(`${API_BASE_URL}${path}`, {
+      ...rest,
+      headers: {
+        ...(headers ?? {}),
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+    });
+  } catch (error) {
+    if (error instanceof TypeError) {
+      throw new ApiError(
+        0,
+        `Cannot reach the API at ${API_BASE_URL}. Make sure the backend is running and NEXT_PUBLIC_API_BASE_URL points to it.`
+      );
+    }
+    throw error;
+  }
   if (!res.ok) {
     throw new ApiError(res.status, await parseErrorDetail(res));
   }
@@ -231,6 +242,10 @@ export function listConversations(token: string): Promise<ConversationRead[]> {
 
 export function getConversation(token: string, id: string): Promise<ConversationDetailRead> {
   return request(`/api/chat/conversations/${id}`, { token });
+}
+
+export function deleteConversation(token: string, id: string): Promise<void> {
+  return request(`/api/chat/conversations/${id}`, { method: "DELETE", token });
 }
 
 // ---- Document permissions (admin) ----
