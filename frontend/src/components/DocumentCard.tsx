@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import type { DocumentRead } from "@/lib/api";
 import { FileIcon, RefreshIcon, TrashIcon, AlertIcon, CheckIcon, ClockIcon } from "@/components/icons";
 import { spotlight } from "@/lib/spotlight";
@@ -46,6 +47,37 @@ export function DocumentCard({
   const StatusIcon = STATUS_ICON[document.status] ?? ClockIcon;
   const isProcessing = document.status === "PROCESSING" || document.status === "UPLOADED";
 
+  // The backend reports real stage-by-stage progress (0-100); between
+  // polls this creeps the bar forward one point at a time so a long
+  // stage (embedding a large file) never *looks* frozen — movement
+  // the user can see is what kills the "is it stuck?" doubt.
+  const target = isProcessing
+    ? Math.max(0, Math.min(100, document.processing_progress ?? 0))
+    : document.status === "COMPLETED"
+      ? 100
+      : 0;
+  const [shown, setShown] = useState(target);
+  const prevTarget = useRef(target);
+
+  useEffect(() => {
+    if (target < prevTarget.current) {
+      // A reindex restarted the run — snap to the fresh value instead of
+      // creeping down from the old run's position.
+      prevTarget.current = target;
+      setShown(target);
+      return;
+    }
+    prevTarget.current = target;
+  }, [target]);
+
+  useEffect(() => {
+    if (!isProcessing || shown >= target) return;
+    const id = window.setInterval(() => {
+      setShown((s) => (s < target ? Math.min(target, s + 1) : s));
+    }, 450);
+    return () => window.clearInterval(id);
+  }, [isProcessing, shown, target]);
+
   return (
     <div
       {...spotlight()}
@@ -73,6 +105,28 @@ export function DocumentCard({
           {" · "}
           {new Date(document.created_at).toLocaleString()}
         </p>
+        {isProcessing && (
+          <div
+            className="mt-2.5"
+            role="progressbar"
+            aria-valuenow={Math.round(shown)}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-label={`Processing ${document.file_name}`}
+          >
+            <div className="h-1.5 w-full overflow-hidden rounded-full bg-accent-soft">
+              <div className="progress-fill h-full rounded-full" style={{ width: `${shown}%` }} />
+            </div>
+            <p className="mt-1 flex items-center gap-1.5 text-[11px] leading-none">
+              <span className="truncate font-medium text-ink-soft">
+                {document.processing_stage ?? "Working"}
+              </span>
+              <span className="shrink-0 font-semibold tabular-nums text-accent">
+                {Math.round(shown)}%
+              </span>
+            </p>
+          </div>
+        )}
         {document.error_message && (
           <p className="mt-1.5 flex items-start gap-1.5 text-xs text-rust">
             <AlertIcon size={12} className="mt-0.5 shrink-0" />

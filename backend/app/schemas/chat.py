@@ -56,6 +56,19 @@ class ExplanationRead(BaseModel):
     intent: str | None
 
 
+class MessageExplanationRead(BaseModel):
+    """LLM-written explanation of a stored answer — what the chat
+    "Explain" button produces, distinct from ExplanationRead (the
+    deterministic pipeline telemetry in the side panel)."""
+
+    message_id: uuid.UUID
+    explanation: str
+    # Provider identifier, e.g. "ollama:llama3.1" — None when no real
+    # model was reachable and the deterministic fallback ran instead.
+    model: str | None
+    fallback: bool
+
+
 class AgentTraceStepRead(BaseModel):
     agent: str
     status: str

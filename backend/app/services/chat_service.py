@@ -74,6 +74,25 @@ def get_conversation_or_404(db: Session, conversation_id: uuid.UUID, user: User)
     return conversation
 
 
+def get_question_before(db: Session, message: Message) -> Message | None:
+    """The user message this assistant message was answering — the
+    nearest preceding user row in the same conversation. Needed by the
+    Explain endpoint for messages loaded from history, where the original
+    question only exists in the thread, not on the answer row itself.
+    """
+    stmt = (
+        select(Message)
+        .where(
+            Message.conversation_id == message.conversation_id,
+            Message.role == "user",
+            Message.sequence_index < message.sequence_index,
+        )
+        .order_by(Message.sequence_index.desc())
+        .limit(1)
+    )
+    return db.scalars(stmt).first()
+
+
 def get_ordered_messages(db: Session, conversation_id: uuid.UUID) -> list[Message]:
     stmt = (
         select(Message)

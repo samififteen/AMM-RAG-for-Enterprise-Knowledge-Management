@@ -91,6 +91,12 @@ async def upload_document(
         # that already failed content validation is never queued; there's
         # nothing an extractor could do with content that doesn't match
         # its own extension.
+        #
+        # Seed a stage immediately so the UI has something to render
+        # from the very first poll ("0% · Queued") instead of an empty
+        # bar until the background task picks up.
+        document.processing_stage = "Queued for processing"
+        db.commit()
         background_tasks.add_task(extraction_service.process_document_background, document.id)
 
     return DocumentRead.model_validate(document)
@@ -172,6 +178,10 @@ def reindex_document(
     document_service.ensure_can_modify(document, current_user, action="reindex")
 
     document.status = DocumentStatus.PROCESSING.value
+    # Reset the bar for the new run — progress is monotonic within a run,
+    # so the rewind has to happen here, before the background task starts.
+    document.processing_progress = 0
+    document.processing_stage = "Queued for processing"
     db.commit()
     background_tasks.add_task(extraction_service.process_document_background, document.id)
     return DocumentRead.model_validate(document)

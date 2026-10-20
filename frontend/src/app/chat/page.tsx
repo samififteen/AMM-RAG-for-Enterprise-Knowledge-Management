@@ -30,6 +30,10 @@ export default function ChatPage() {
   const [messages, setMessages] = useState<api.MessageRead[]>([]);
   const [selectedMessageId, setSelectedMessageId] = useState<string | null>(null);
   const [extrasByMessageId, setExtrasByMessageId] = useState<Record<string, SessionExtras>>({});
+  // LLM-written explanations (the Explain button) — fetched on demand,
+  // cached per message so re-clicking never re-bills the model.
+  const [llmByMessageId, setLlmByMessageId] = useState<Record<string, api.MessageExplanationRead>>({});
+  const [explainingId, setExplainingId] = useState<string | null>(null);
 
   const [pipeline, setPipeline] = useState<"amm_rag" | "baseline">("amm_rag");
   const [queryText, setQueryText] = useState("");
@@ -148,6 +152,22 @@ export default function ChatPage() {
     }
   }
 
+  async function handleExplain(messageId: string) {
+    if (!token || explainingId === messageId || llmByMessageId[messageId]) return;
+    setExplainingId(messageId);
+    try {
+      const result = await api.explainMessage(token, messageId);
+      setLlmByMessageId((prev) => ({ ...prev, [messageId]: result }));
+    } catch (err) {
+      toast(
+        err instanceof api.ApiError ? err.message : "Could not generate an explanation. Try again.",
+        "error"
+      );
+    } finally {
+      setExplainingId(null);
+    }
+  }
+
   if (authLoading || !token) {
     return (
       <div className="flex min-h-screen items-center justify-center">
@@ -221,6 +241,15 @@ export default function ChatPage() {
                     message={m}
                     isSelected={m.id === selectedMessageId}
                     onSelect={() => setSelectedMessageId(m.id)}
+                    onExplain={m.role === "assistant" ? () => handleExplain(m.id) : undefined}
+                    explain={
+                      m.role === "assistant"
+                        ? {
+                            isLoading: explainingId === m.id,
+                            result: llmByMessageId[m.id],
+                          }
+                        : undefined
+                    }
                   />
                 ))}
                 {isSending && (

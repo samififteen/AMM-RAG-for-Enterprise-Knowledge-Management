@@ -153,3 +153,58 @@ def test_reindex_requires_ownership(client, register_user):
     allowed = client.post(f"/api/documents/{doc_id}/reindex", headers=headers_a)
     assert allowed.status_code == 200
     assert allowed.json()["status"] == "PROCESSING"
+
+
+# ---- processing progress (the documents UI's stage-by-stage bar) ----
+
+def test_upload_response_seeds_a_queued_stage(client, register_user):
+    headers, _ = register_user("progress_seed@example.com")
+    resp = _upload(client, headers, "queued.pdf", valid_pdf_bytes(), "application/pdf")
+    assert resp.status_code == 201
+    body = resp.json()
+    # Serialized before the background task runs, so the very first poll
+    # must already have a label to render instead of an empty bar.
+    assert body["status"] == "UPLOADED"
+    assert body["processing_stage"] == "Queued for processing"
+    assert body["processing_progress"] == 0
+
+
+def test_background_processing_reaches_100_with_a_final_stage(client, register_user, db_session):
+    import uuid as uuid_mod
+
+    from app.models.document import Document
+
+    headers, _ = register_user("progress_done@example.com")
+    content = valid_pdf_bytes(["Employees get twenty five days of annual leave."])
+    resp = _upload(client, headers, "done.pdf", content, "application/pdf")
+    doc_id = resp.json()["id"]
+
+    # TestClient runs the background task to completion before returning
+    # (same pattern test_extraction.py's _refresh relies on).
+    db_session.expire_all()
+    document = db_session.get(Document, uuid_mod.UUID(doc_id))
+    assert document.status == "COMPLETED"
+    assert document.processing_progress == 100
+    assert document.processing_stage == "Completed"
+
+
+def test_reindex_resets_progress_then_completes_again(client, register_user):
+    headers, _ = register_user("progress_reindex@example.com")
+    content = valid_pdf_bytes(["Annual leave is twenty five days."])
+    upload_resp = _upload(client, headers, "again.pdf", content, "application/pdf")
+    doc_id = upload_resp.json()["id"]
+    # first run finished — the card would show a full bar and "Ready"
+    assert client.get(f"/api/documents/{doc_id}", headers=headers).json()["processing_progress"] == 100
+
+    reindexed = client.post(f"/api/documents/{doc_id}/reindex", headers=headers)
+    assert reindexed.status_code == 200
+    # the new run starts over: the route rewinds the bar before the
+    # background task takes it forward again (progress is monotonic
+    # within a run, so the reset has to happen here)
+    body = reindexed.json()
+    assert body["processing_progress"] == 0
+    assert body["processing_stage"] == "Queued for processing"
+
+    after = client.get(f"/api/documents/{doc_id}", headers=headers).json()
+    assert after["status"] == "COMPLETED"
+    assert after["processing_progress"] == 100

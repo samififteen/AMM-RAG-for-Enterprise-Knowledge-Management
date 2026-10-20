@@ -7,9 +7,12 @@ import { spotlight } from "@/lib/spotlight";
 export function UploadZone({
   onFiles,
   isUploading,
+  progressPct,
 }: {
   onFiles: (files: FileList) => void;
   isUploading: boolean;
+  /** 0-100 bytes-transported percentage, null before the first progress event. */
+  progressPct: number | null;
 }) {
   const [isDragOver, setIsDragOver] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -59,15 +62,30 @@ export function UploadZone({
         )}
       </span>
       <p className="mt-1 text-sm font-semibold text-ink">
-        {isUploading ? "Uploading…" : "Drop files here, or click to browse"}
+        {isUploading
+          ? progressPct != null
+            ? `Uploading… ${progressPct}%`
+            : "Uploading…"
+          : "Drop files here, or click to browse"}
       </p>
       <p className="text-xs text-ink-soft">PDF · DOCX · PPTX · XLSX · TXT · MD · PNG · JPG — up to 50 MB</p>
       {isUploading && (
         <div
           role="progressbar"
+          aria-valuenow={progressPct ?? undefined}
+          aria-valuemin={0}
+          aria-valuemax={100}
           aria-label="Uploading files"
-          className="progress-indeterminate mt-1.5 h-1.5 w-40 rounded-full bg-accent-soft"
-        />
+          className="mt-1.5 h-1.5 w-40 overflow-hidden rounded-full bg-accent-soft"
+        >
+          {progressPct != null ? (
+            <div className="progress-fill h-full rounded-full" style={{ width: `${progressPct}%` }} />
+          ) : (
+            // No progress event yet (very first bytes) — swept bar keeps
+            // the wait honest without claiming a number we don't have.
+            <div className="progress-indeterminate h-full w-full rounded-full" />
+          )}
+        </div>
       )}
     </div>
   );

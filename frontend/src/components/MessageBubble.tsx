@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { MessageRead } from "@/lib/api";
+import type { MessageExplanationRead, MessageRead } from "@/lib/api";
 import { CitationList } from "@/components/CitationList";
 import { ConfidenceBadge } from "@/components/ConfidenceBadge";
 import { useToast } from "@/components/Toast";
@@ -11,10 +11,16 @@ export function MessageBubble({
   message,
   isSelected,
   onSelect,
+  onExplain,
+  explain,
 }: {
   message: MessageRead;
   isSelected: boolean;
   onSelect: () => void;
+  /** Fired by the Explain button; owned by the chat page (it holds the token). */
+  onExplain?: () => void;
+  /** Live state of that explanation request — loading + fetched result. */
+  explain?: { isLoading: boolean; result?: MessageExplanationRead };
 }) {
   const toast = useToast();
   const [copied, setCopied] = useState(false);
@@ -94,15 +100,29 @@ export function MessageBubble({
               onClick={(e) => {
                 e.stopPropagation();
                 onSelect();
+                onExplain?.();
               }}
+              disabled={explain?.isLoading}
               aria-pressed={isSelected}
-              className={`rounded-lg px-1.5 py-1 text-[11px] font-medium transition-all ${
-                isSelected
+              title="Explain this answer in plain language"
+              className={`flex items-center gap-1 rounded-lg px-1.5 py-1 text-[11px] font-medium transition-all ${
+                isSelected || explain?.result
                   ? "bg-accent-soft text-accent opacity-100"
                   : "text-accent opacity-0 hover:bg-paper focus-visible:opacity-100 group-hover:opacity-100"
               }`}
             >
-              {isSelected ? "Explained →" : "Explain"}
+              {explain?.isLoading ? (
+                <>
+                  <span className="h-3 w-3 animate-spin-slow rounded-full border-[1.5px] border-accent/40 border-t-accent" />
+                  Explaining…
+                </>
+              ) : explain?.result ? (
+                "Explained"
+              ) : isSelected ? (
+                "Explained →"
+              ) : (
+                "Explain"
+              )}
             </button>
           </div>
         </div>
@@ -125,6 +145,41 @@ export function MessageBubble({
         )}
 
         {message.citations && <CitationList citations={message.citations} />}
+
+        {explain?.isLoading && (
+          <div
+            className="mt-3 flex items-center gap-2 rounded-xl border border-accent/30 bg-accent-soft/50 px-3 py-2.5"
+            role="status"
+            aria-live="polite"
+          >
+            <span className="h-3.5 w-3.5 shrink-0 animate-spin-slow rounded-full border-2 border-accent/40 border-t-accent" />
+            <span className="text-[12px] font-medium text-accent">
+              Asking the llama model to explain this answer…
+            </span>
+          </div>
+        )}
+
+        {explain?.result && (
+          <div className="mt-3 animate-rise rounded-xl border border-accent/30 bg-accent-soft/40 p-3">
+            <div className="flex items-center gap-1.5">
+              <SparkIcon size={12} className="text-accent" />
+              <span className="eyebrow">
+                {explain.result.fallback
+                  ? "Explanation · model offline"
+                  : `Explanation · ${explain.result.model?.split(":").pop() ?? "model"}`}
+              </span>
+            </div>
+            <p className="mt-1.5 whitespace-pre-wrap text-[13px] leading-relaxed text-ink">
+              {explain.result.explanation}
+            </p>
+            {explain.result.fallback && (
+              <p className="mt-2 text-[11px] leading-relaxed text-amber">
+                No language model was reachable — this is a structural summary of the sources,
+                not a model-written explanation.
+              </p>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );

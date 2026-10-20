@@ -114,6 +114,8 @@ query-time authorization) are argued in detail in `README.md` §5.
 | F16 | Evaluation harness (8-case dataset, baseline vs. amm_rag, JSON+MD reports) | `app/evaluation/`, `data/evaluation/` |
 | F17 | Frontend: login/register, chat with explainability panel + pipeline selector, document management, admin dashboard | `frontend/src/` |
 | F18 | Conversation deletion (owner-scoped, 404-hiding) | `DELETE /api/chat/conversations/{id}` |
+| F19 | LLM-written explanation of any answer on demand (llama via Ollama by default), with an honest labelled fallback when no model is reachable | `POST /api/chat/messages/{id}/explain` (`app/api/chat.py`) |
+| F20 | Live ingestion progress: 0–100% + stage label per document, polled by the documents UI alongside byte-level upload % | `documents.processing_progress` / `processing_stage`, `app/services/extraction_service.py`, `frontend/src/components/DocumentCard.tsx` |
 
 ### 2.2 Non-functional requirements (implemented)
 
@@ -169,7 +171,7 @@ query-time authorization) are argued in detail in `README.md` §5.
 | **Validation / config** | Pydantic / pydantic-settings | 2.9.2 / 2.5.2 | Schemas, typed `.env` settings |
 | **ORM / DB** | SQLAlchemy | 2.0.35 | ORM models, sessions |
 | | psycopg2-binary | 2.9.9 | PostgreSQL driver |
-| | Alembic | 1.13.2 | Schema migrations (6 migrations) |
+| | Alembic | 1.13.2 | Schema migrations (7 migrations) |
 | **Vector DB client** | qdrant-client | 1.11.2 | Vector upsert/search against Qdrant server |
 | **Orchestration** | LangGraph | 0.2.28 | Explicit multi-agent state graph |
 | | langchain-core | 0.3.6 | Graph/state primitives |
@@ -178,7 +180,7 @@ query-time authorization) are argued in detail in `README.md` §5.
 | **Auth** | passlib + bcrypt, python-jose | 1.7.4 / 4.0.1 / 3.3.0 | Password hashing, JWT (HS256) |
 | **Document parsing** | PyMuPDF, python-docx, python-pptx, openpyxl, Pillow, pytesseract | 1.24.10 / 1.1.2 / 0.6.23 / 3.1.5 / 10.4.0 / 0.3.13 | PDF, DOCX, PPTX, XLSX, images + OCR |
 | **Async queue (planned)** | Celery 5.4.0, Redis 5.0.8 | installed | **Not yet wired** — ingestion uses FastAPI `BackgroundTasks` today |
-| **Testing** | pytest, httpx | 8.3.3 / 0.27.2 | 153-test backend suite |
+| **Testing** | pytest, httpx | 8.3.3 / 0.27.2 | 161-test backend suite |
 | **Lint / build** | ESLint (`eslint` script), `tsc`, `next build` | — | Frontend gates |
 | **Containers** | Docker Compose | compose file v3-style | postgres / qdrant / redis / backend / frontend |
 
@@ -318,15 +320,16 @@ amm-rag-final-v4/
 ├── backend/
 │   ├── main.py → app/main.py    # (see below) FastAPI entrypoint
 │   ├── alembic.ini              # Alembic config
-│   ├── alembic/versions/        # 6 migrations: initial schema, role seed,
+│   ├── alembic/versions/        # 7 migrations: initial schema, role seed,
 │   │                            #   embedding columns, sequence_index,
-│   │                            #   processing_notes, chat pipeline+citations
+│   │                            #   processing_notes, chat pipeline+citations,
+│   │                            #   processing progress+stage
 │   ├── requirements.txt         # Pinned deps with per-phase commentary
 │   ├── Dockerfile               # python:3.12-slim + tesseract-ocr
 │   ├── .dockerignore
 │   ├── pytest.ini               # Warning filters for jose/passlib deprecations
 │   ├── storage/documents/       # Runtime upload dir (generated UUID filenames, gitignored)
-│   ├── tests/                   # 153 tests (see §12)
+│   ├── tests/                   # 161 tests (see §12)
 │   │   ├── conftest.py          # Test DB (amm_rag_test), temp storage, provider overrides
 │   │   ├── fixtures.py          # Sample documents / helper fixtures
 │   │   └── test_*.py            # 18 test modules
@@ -337,8 +340,7 @@ amm-rag-final-v4/
 │       │   ├── health.py        # GET /api/health
 │       │   ├── auth.py          # register / login / me / logout
 │       │   ├── documents.py     # upload, list, get, chunks, delete, reindex, permissions
-│       │   ├── search.py        # POST /api/search (raw retrieval)
-│       │   ├── chat.py          # query, conversations list/get/delete
+│       │   ├── search.py        # POST /api/search (raw retrieval)│   │   ├── chat.py          # query, explain (LLM), conversations list/get/delete
 │       │   ├── admin.py         # users, role patch, roles, stats
 │       │   └── deps.py          # current_user (JWT), require_role()
 │       ├── agents/              # LangGraph multi-agent pipeline
@@ -367,8 +369,8 @@ amm-rag-final-v4/
 │       │                        #   search, chat, admin
 │       ├── services/
 │       │   ├── auth_service.py      # Register/login/role logic
-│       │   ├── document_service.py  # Visibility policy, grants, listing
-│       │   ├── extraction_service.py# Background task: UPLOADED→PROCESSING→COMPLETED/FAILED
+│       │   ├── document_service.py  # Visibility policy, grants, listing│   │   ├── extraction_service.py# Background task: UPLOADED→PROCESSING→COMPLETED/FAILED,
+│   │   │                        #   publishing progress % + stage at each phase
 │       │   ├── chat_service.py      # Conversation/message persistence, ownership 404s
 │       │   ├── admin_service.py     # Stats aggregation, user/role admin
 │       │   ├── storage.py           # Safe file persistence under UUID names
@@ -420,13 +422,15 @@ amm-rag-final-v4/
 │       ├── components/
 │       │   ├── TopNav.tsx               # Responsive top navigation (icon-only <520px)
 │       │   ├── ChatSidebar.tsx          # Conversation list + hover delete + mobile drawer
-│       │   ├── MessageBubble.tsx        # Messages + citations + pipeline badge
+│       │   ├── MessageBubble.tsx        # Messages + citations + pipeline badge +
+│       │   │                            #   Explain button (inline LLM explanation)
 │       │   ├── ExplanationPanel.tsx     # "Why this answer?" — confidence + agent trace
 │       │   ├── CitationList.tsx         # Source chips with page/score
 │       │   ├── ConfidenceBadge.tsx      # Semantic confidence colors
-│       │   ├── DocumentCard.tsx         # Status, actions (wraps on phones)
+│       │   ├── DocumentCard.tsx         # Status, % progress bar + stage label,
+│       │   │                            #   actions (wraps on phones)
 │       │   ├── DocumentPermissionsPanel.tsx # Grant/revoke role access (ADMIN)
-│       │   ├── UploadZone.tsx           # Drag-and-drop upload
+│       │   ├── UploadZone.tsx           # Drag-and-drop upload with byte-level %
 │       │   ├── StatCard.tsx, CountUp.tsx, Toast.tsx
 │       │   ├── AuthShell.tsx            # Shared login/register layout
 │       │   └── icons.tsx                # Hand-rolled SVG icon set (incl. LogoMark)
@@ -481,11 +485,15 @@ validation.py ── extension allow-list (9 extensions)
    ▼
 storage.py ── streams bytes to ./storage/documents/<generated-uuid>.<ext>
    ▼
-Document row created: status=UPLOADED, original name kept only in DB
-   │  (response returned immediately)
+Document row created: status=UPLOADED, stage="Queued for processing",
+   │  original name kept only in DB (response returned immediately)
+   │  (the frontend's upload-% bar meanwhile tracks the multipart bytes
+   │  via XHR progress events)
    ▼  FastAPI BackgroundTask (async, non-blocking)
 extraction_service.py
-   │  status → PROCESSING
+   │  status → PROCESSING; progress + stage committed at every phase
+   │  (Preparing 5% → Extracting 20% → Chunking 45% → Embedding 60%
+   │   → Indexing 85% → Finalizing 95%)
    │  pipeline.py dispatches by extension → extractor (pdf/docx/pptx/xlsx/txt/image)
    │    · PDF pages with no text layer → rasterize + Tesseract OCR (modality=scanned_document)
    │    · provenance kept: page_number / slide_number / sheet_name+cell_range / section
@@ -502,7 +510,9 @@ vector_store.upsert ── Qdrant points with payload:
    document_id, chunk_id, file_name, page/slide/sheet, modality,
    owner_id, allowed_roles
    ▼
-status → COMPLETED   (frontend polls every 3 s while UPLOADED/PROCESSING)
+status → COMPLETED, progress → 100%
+   (frontend polls every 1.5 s while UPLOADED/PROCESSING, showing the
+    stage label + a bar that creeps forward between polls)
 ```
 
 ### 6.3 Asking a question (chat → answer)
@@ -540,6 +550,13 @@ status → COMPLETED   (frontend polls every 3 s while UPLOADED/PROCESSING)
    `ConfidenceBadge`); clicking it loads the explanation into the right-hand
    panel (`ExplanationPanel` — confidence, evidence quality, strategy,
    modalities, full per-agent trace).
+7. **Explain (on demand)** — pressing a message's **Explain** button calls
+   `POST /api/chat/messages/{id}/explain`; the route recovers the question
+   from the conversation thread, prompts the configured LLM (llama via
+   Ollama by default) with question + answer + citations + confidence, and
+   returns a plain-language explanation the bubble expands inline with a
+   model chip. No model reachable ⇒ still HTTP 200, with a deterministic
+   structural explanation clearly labelled `fallback: true`.
 
 ### 6.4 Access-grant workflow (ADMIN)
 
@@ -557,14 +574,14 @@ immediately searchable, not just visible in listings. Revocation mirrors it.
 | Module | Responsibility | Interacts with |
 |---|---|---|
 | `app/main.py` | App assembly: CORS (localhost:3000), `/api` router, lifespan logging | `core/config`, `api/routes` |
-| `app/api/*` | HTTP endpoints (23 routes, §10.1), auth dependencies | `app/services/*`, `app/models/*`, `app/schemas/*` |
+| `app/api/*` | HTTP endpoints (24 routes, §10.1), auth dependencies | `app/services/*`, `app/models/*`, `app/schemas/*` |
 | `app/core/config.py` | Typed env settings (DB, Qdrant, LLM, embeddings, chunking, JWT, confidence weights) | pydantic-settings ← `.env` |
 | `app/core/security.py` | bcrypt hashing; JWT issue/verify (`HS256`, 1440 min) | passlib, python-jose |
 | `app/database/` | Lazy engine + session factory | SQLAlchemy ← `DATABASE_URL` |
 | `app/models/` | 14 tables (§5), `role_permissions` association, enums | Alembic migrations |
 | `app/services/auth_service.py` | Register (always EMPLOYEE), login, `/me` | models, security |
 | `app/services/document_service.py` | **The** visibility policy: owner ∨ elevated ∨ grant; grant CRUD | models, vector_store (role sync) |
-| `app/services/extraction_service.py` | Background lifecycle `UPLOADED→PROCESSING→COMPLETED/FAILED` | ingestion/*, embeddings factory, vector_store |
+| `app/services/extraction_service.py` | Background lifecycle `UPLOADED→PROCESSING→COMPLETED/FAILED`; commits `processing_progress`/`processing_stage` at each phase for the UI | ingestion/*, embeddings factory, vector_store |
 | `app/services/storage.py` | UUID-named file persistence, safe delete | filesystem (`STORAGE_DIR`) |
 | `app/services/chat_service.py` | Conversation/message CRUD, ownership → 404, sequence ordering | models |
 | `app/services/admin_service.py` | Stats aggregation (documents/users/queries/confidence/agent stats), role changes | models |
@@ -590,8 +607,9 @@ immediately searchable, not just visible in listings. Revocation mirrors it.
 | `lib/api.ts` | Single typed client for all endpoints; base URL from `NEXT_PUBLIC_API_BASE_URL` (fallback `http://localhost:8000`); converts HTTP/network failures into readable `ApiError` messages |
 | `lib/auth-context.tsx` | React context holding JWT + profile, persisted in `localStorage`; bootstraps from `/api/auth/me` |
 | `lib/use-require-auth.ts` | Shared guard: shows spinner while validating, redirects to `/login` if absent |
-| `app/chat/page.tsx` | Main UX: rail + thread + composer (Adaptive/Baseline `<select>`), suggestion cards, send logic, conversation load/delete, error toasts |
-| `app/documents/page.tsx` | Upload handler (sequential per-file), 3-second polling while processing, delete, reindex, admin access panel |
+| `app/chat/page.tsx` | Main UX: rail + thread + composer (Adaptive/Baseline `<select>`), suggestion cards, send logic, conversation load/delete, Explain-button state (per-message cache + loading), error toasts |
+| `app/documents/page.tsx` | Upload handler (sequential per-file, batch-wide % ), 1.5-second polling while processing, delete, reindex, admin access panel |
+| `components/MessageBubble.tsx` | Answer rendering with citations/confidence + the Explain button and its inline expansion (model chip, offline-fallback note) |
 | `app/admin/page.tsx` | Stat cards (CountUp), ingestion-status breakdown, most-queried docs/modalities, agent execution table, user→role dropdown |
 | `components/ExplanationPanel.tsx` | Renders `explanation` + `agent_trace` ("Why this answer?") |
 | `components/ChatSidebar.tsx` | Conversations list, active state, hover-revealed delete, mobile drawer variant |
@@ -690,7 +708,7 @@ cd backend
 pytest                 # requires database amm_rag_test to exist
 ```
 
-Expected: **153 passed** (verified on this machine). Create the test DB once
+Expected: **161 passed** (verified on this machine). Create the test DB once
 if needed: `createdb amm_rag_test` (or via `docker exec … psql -c "CREATE DATABASE amm_rag_test;"`).
 
 ### 8.7 Frontend quality gates
@@ -734,6 +752,17 @@ curl -X POST http://localhost:8000/api/chat/query \
 curl -X POST http://localhost:8000/api/chat/query \
   -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
   -d '{"query":"What does this document say?","pipeline":"baseline"}'
+
+# Explain the answer with the configured LLM (llama via Ollama).
+# <message_id> is the assistant message id from the query response above.
+curl -X POST http://localhost:8000/api/chat/messages/<message_id>/explain \
+  -H "Authorization: Bearer $TOKEN"
+# → {"explanation": "…", "model": "ollama:llama3.1", "fallback": false}
+# (a live run of exactly this call returned a real llama3.1 explanation in ~24 s)
+
+# While a document ingests, GET /api/documents/<id> exposes live progress:
+# → {"status": "PROCESSING", "processing_progress": 60,
+#    "processing_stage": "Generating embeddings", …}
 ```
 
 ### 8.10 Full-stack Docker (alternative)
@@ -835,7 +864,7 @@ deployment platform's secret store — never through source code.
 
 ## 10. Features and Functionality
 
-### 10.1 API surface (23 routes — implemented)
+### 10.1 API surface (24 routes — implemented)
 
 | Method & path | Purpose | Auth |
 |---|---|---|
@@ -855,6 +884,7 @@ deployment platform's secret store — never through source code.
 | `DELETE /api/documents/{id}/permissions/{pid}` | Revoke grant | ADMIN |
 | `POST /api/search` | Raw vector retrieval (no LLM) | JWT |
 | `POST /api/chat/query` | Ask a question (`pipeline`: `amm_rag`\|`baseline`) | JWT |
+| `POST /api/chat/messages/{message_id}/explain` | Explain an answer in plain language via the configured LLM (llama via Ollama); returns a labelled structural fallback when no model is reachable | JWT |
 | `GET /api/chat/conversations` | Own conversations (most recent first) | JWT |
 | `GET /api/chat/conversations/{id}` | Ordered messages | owner/elevated (404 otherwise) |
 | `DELETE /api/chat/conversations/{id}` | Delete conversation + messages | owner (404 otherwise) |
@@ -872,13 +902,19 @@ deployment platform's secret store — never through source code.
   with **citations** (file, page, score), **confidence badge** with semantic
   colors, **pipeline selector** (Adaptive = `amm_rag`, Baseline = `baseline`),
   suggestion cards, Enter-to-send / Shift+Enter newline, thinking animation,
-  honest error banners (e.g. backend unreachable).
+  honest error banners (e.g. backend unreachable), and an **Explain** button
+  per answer that asks the configured LLM (llama via Ollama by default) for a
+  plain-language explanation, shown inline with a model chip — or a labelled
+  structural fallback when no model is reachable.
 - **"Why this answer?" panel** — confidence, evidence quality, retrieval
   strategy, modalities searched, source count, and the full per-agent
   execution trace (hidden below `lg` on narrow screens).
-- **Documents** — drag-and-drop upload, status tags with 3-second polling
-  while processing, delete, reindex, admin "Manage access" panel to
-  grant/revoke roles.
+- **Documents** — drag-and-drop upload with a **determinate upload %**
+  (XHR progress events), then a **stage-by-stage processing bar** on each
+  card (queued → extracting → chunking → embedding → indexing → completed,
+  reported by the pipeline into `documents.processing_progress` /
+  `processing_stage`) polled every 1.5 s, delete, reindex, admin "Manage
+  access" panel to grant/revoke roles.
 - **Admin dashboard** — stat cards (animated counters), ingestion-status
   breakdown, most-queried documents and modalities, per-agent execution
   table (avg latency, completed/failed), user table with inline role changes
@@ -951,8 +987,11 @@ chunks stored with `has_embedding: false` + `processing_notes`.
 ### 11.4 Database operations by feature
 
 - **Register:** INSERT `users` (+ SELECT `roles` for EMPLOYEE id).
-- **Upload:** INSERT `documents` → background task UPDATE status 3× →
-  INSERT `document_chunks` (batch) → Qdrant bulk upsert.
+- **Upload:** INSERT `documents` (status `UPLOADED`, stage "Queued") →
+  background task UPDATEs `status`/`processing_progress`/`processing_stage`
+  at every phase (committed per stage so polling sees it live) → INSERT
+  `document_chunks` (batch) → Qdrant bulk upsert. **Reindex** resets
+  progress to 0 first (progress is monotonic within a run).
 - **Query:** SELECT/INSERT `conversations`/`messages`, INSERT 3 log tables.
 - **Grant:** INSERT/DELETE `document_permissions` + UPDATE
   `document_chunks.allowed_roles` + Qdrant `set_payload` (no re-embedding).
@@ -966,13 +1005,13 @@ chunks stored with `has_embedding: false` + `processing_notes`.
 
 ## 12. Testing and Validation
 
-### 12.1 Backend test suite — **153 tests** (verified: `pytest --collect-only` reports 153; full run passes)
+### 12.1 Backend test suite — **161 tests** (verified: full run passes)
 
 | Test file | Covers |
 |---|---|
 | `test_auth.py` | Register, duplicate email 409, bcrypt hashing, login/me/logout, garbage tokens |
 | `test_rbac.py` | `require_role` allow/deny, self-elevation rejection |
-| `test_documents.py` | Upload formats, disallowed extension, magic-byte mismatch → FAILED, size, ownership 404s, chunks endpoint, reindex |
+| `test_documents.py` | Upload formats, disallowed extension, magic-byte mismatch → FAILED, size, ownership 404s, chunks endpoint, reindex, **processing-progress stages (queued → 100%, reindex rewind)** |
 | `test_extraction.py` | Every format, OCR fallback, corrupt-file → FAILED, provenance (page/slide/sheet/section) |
 | `test_chunking.py` | Size bounds, word/line-boundary splits, overlap sharing |
 | `test_embeddings.py` | Provider interface, graceful `EmbeddingModelUnavailableError` |
@@ -980,7 +1019,7 @@ chunks stored with `has_embedding: false` + `processing_notes`.
 | `test_search.py` | `/api/search` authorization end-to-end via HTTP |
 | `test_llm_providers.py` | All providers' clean-failure paths (unreachable Ollama, bad endpoint, invalid key) |
 | `test_agents.py` | Classifier, modality mapping, confidence formula (incl. coverage-large-top_k regression), full graph runs, infra-vs-no-evidence distinction, retry logic (`retrieval_attempts=2`) |
-| `test_chat.py` | Conversation persistence/continuation, cross-user 404s, **conversation deletion + isolation** |
+| `test_chat.py` | Conversation persistence/continuation, cross-user 404s, **conversation deletion + isolation**, **Explain endpoint (llama/LLM explanation, history lookup, offline fallback)** |
 | `test_contradiction_detection.py` | Numeric-claim matching, false-positive guards (word-overlap bug regression, truncation bug regression) |
 | `test_contradiction_response.py` | Contradictions disclosed in answers and safe fallback; infra error takes priority |
 | `test_admin.py` / `test_admin_stats.py` | Role changes, permission grant→searchable proof, stats aggregation |
@@ -1001,7 +1040,7 @@ test authenticated with a literal `***` password).
 
 ```bash
 cd backend
-pytest            # 153 passed expected (~103 s on this machine)
+pytest            # 161 passed expected (~130 s on this machine)
 pytest -v         # per-test detail
 pytest tests/test_chat.py -k deletion   # subset
 ```
@@ -1018,8 +1057,9 @@ generates all 9 routes).
 
 ### 12.4 Live end-to-end validation performed
 
-The following was exercised **against the running application in a real
-browser** (not just unit tests):
+Items 1–8 were exercised **against the running application in a real
+browser**; items 9–10 were exercised **against a live uvicorn server over
+HTTP** (same app, same database), both not just unit tests:
 
 1. Register → login → JWT session established.
 2. PDF upload → status reaches `COMPLETED`, `processing_error: null`.
@@ -1031,6 +1071,15 @@ browser** (not just unit tests):
    role dropdowns and document access panel function — account demoted back.
 7. Responsive checks at 390/768/1024/1440 px; zero page-level horizontal overflow.
 8. Infra + app health: `/api/health` → 200; frontend serves `/login` → 200.
+9. **Upload progress lifecycle** — upload response carried
+   `status=UPLOADED, progress 0%, stage "Queued for processing"`; polls
+   returned `PROCESSING 60% "Generating embeddings"`, ending
+   `COMPLETED 100% "Completed"` (test document deleted afterwards).
+10. **Explain with a real model** — this machine's Ollama answered the
+    explain endpoint with `model: "ollama:llama3.1", fallback: false` and a
+    genuine multi-paragraph explanation referencing the cited file and its
+    retrieval score (~24 s, llama3.1 on CPU); the offline fallback path is
+    covered by `test_chat.py::test_explain_falls_back_honestly_when_no_model_is_reachable`.
 
 ### 12.5 Degradation validation (design-level)
 
@@ -1069,15 +1118,21 @@ notes. Tests exist for the infra-failure-vs-empty-result distinction
    retrieval/answer quality.
 8. **Role→permission model is coarse.** Grants are role-scoped (no per-user
    sharing), matching the spec's RBAC design.
-9. **README status drift.** The README quotes "151 passing tests" in the
-   roadmap while the current suite collects **153** (two deletion tests were
-   added later); trust the suite output over the prose.
+9. **README status drift.** The README's test-count figures lag the real
+   suite (161 tests as of this revision — Explain-endpoint and
+   processing-progress tests added since); trust the suite output over
+   the prose.
 10. **Empty placeholder folders** (`docs/`, `docker/`, `verification/`,
     `personalization/`, `explainability/`) — spec-named scaffolding whose
     real logic lives elsewhere (agents/), plus missing diagrams.
 11. **Full-stack `docker compose up --build` unverified** on this machine
     (infra services verified; app images not built here).
 12. **No LICENSE / CI pipeline** in the repository.
+13. **Explain is synchronous and non-streaming.** A cold `llama3.1` call
+    took ~24 s in live verification; the frontend waits with a labelled
+    spinner rather than streaming tokens, and nothing is cached server-side
+    (the frontend only caches per message). Streaming and/or a server-side
+    cache would improve perceived latency.
 
 ### 13.2 Future enhancements (realistic, prioritized)
 
@@ -1098,11 +1153,11 @@ notes. Tests exist for the infra-failure-vs-empty-result distinction
 ## 14. Conclusion
 
 AMM-RAG is a **complete, working full-stack application**, not a prototype
-mockup: 23 API endpoints, a compiled LangGraph multi-agent pipeline with
+mockup: 24 API endpoints, a compiled LangGraph multi-agent pipeline with
 conditional confidence routing, dual persistence (PostgreSQL + Qdrant) under
 a single consistently-enforced authorization policy, a real Next.js frontend
 covering authentication, chat with citations/explanation, document
-management and admin analytics, and a 153-test suite that passes against
+management and admin analytics, and a 161-test suite that passes against
 real Postgres and real Qdrant.
 
 Its distinguishing value is **trust**: answers are access-scoped at retrieval

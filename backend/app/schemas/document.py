@@ -12,6 +12,12 @@ class DocumentRead(BaseModel):
     file_type: str
     modality: str | None
     status: str
+    # 0-100 ingestion progress + current stage label (null once the
+    # pipeline has finished or never started). Always present so the
+    # documents UI can render a determinate bar instead of a bare
+    # "PROCESSING" pill that gives no sense of movement.
+    processing_progress: int = 0
+    processing_stage: str | None = None
     error_message: str | None
     processing_notes: str | None
     owner_id: uuid.UUID

@@ -134,7 +134,7 @@ a safe fallback instead of a guess.
 | 15 | Frontend integration | ✅ Done — login/register, chat with explainability, document management |
 | 16 | Analytics | ✅ Done — admin stats endpoint + dashboard |
 | 17 | Evaluation | ✅ Done — harness compares baseline vs. amm_rag |
-| 18 | Testing | 🔄 Ongoing — 151 passing tests |
+| 18 | Testing | 🔄 Ongoing — 161 passing tests |
 | 19 | Dockerization | 🔶 Written, not smoke-tested (no Docker daemon in this sandbox) |
 | 20 | Documentation | 🔄 Ongoing — this README |
 
@@ -957,7 +957,7 @@ cd backend && source .venv/bin/activate
 pytest -v
 ```
 
-94 tests should pass. The suite runs with `EMBEDDING_PROVIDER=local_hash`
+161 tests should pass. The suite runs with `EMBEDDING_PROVIDER=local_hash`
 and `LLM_PROVIDER=template` regardless of your `.env` (see
 `tests/conftest.py`) — real Postgres and real Qdrant, offline embedding
 and LLM stand-ins, so it never depends on network access or API keys.

@@ -24,6 +24,14 @@ class Document(Base):
     file_type: Mapped[str] = mapped_column(String(20), nullable=False)
     modality: Mapped[str] = mapped_column(String(30), nullable=True)
     status: Mapped[str] = mapped_column(String(20), default=DocumentStatus.UPLOADED.value, nullable=False)
+    # Ingestion progress for the UI: a 0-100 percentage plus a
+    # human-readable stage ("Extracting text", "Generating embeddings",
+    # …) written by app/services/extraction_service.py as the background
+    # pipeline moves through its phases. Without these, a document sits
+    # at status=PROCESSING for the whole run and the user can't tell
+    # "still working" from "stuck".
+    processing_progress: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    processing_stage: Mapped[str | None] = mapped_column(String(60), nullable=True)
     error_message: Mapped[str | None] = mapped_column(Text, nullable=True)
     processing_notes: Mapped[str | None] = mapped_column(Text, nullable=True)
 

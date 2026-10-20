@@ -112,6 +112,10 @@ export interface DocumentRead {
   file_type: string;
   modality: string | null;
   status: "UPLOADED" | "PROCESSING" | "COMPLETED" | "FAILED";
+  /** 0-100 ingestion progress reported by the backend pipeline. */
+  processing_progress: number;
+  /** Current pipeline stage label, e.g. "Generating embeddings". */
+  processing_stage: string | null;
   error_message: string | null;
   processing_notes: string | null;
   owner_id: string;
@@ -138,10 +142,57 @@ export function listDocuments(token: string): Promise<DocumentRead[]> {
   return request("/api/documents", { token });
 }
 
-export function uploadDocument(token: string, file: File): Promise<DocumentRead> {
-  const form = new FormData();
-  form.set("file", file);
-  return request("/api/documents/upload", { method: "POST", token, body: form });
+export function uploadDocument(
+  token: string,
+  file: File,
+  onProgress?: (percent: number) => void
+): Promise<DocumentRead> {
+  // XHR rather than fetch: fetch has no upload-progress events, and for
+  // a 50 MB PDF on a slow link the difference between a moving % and a
+  // bare spinner is exactly what decides whether the user trusts the
+  // upload is alive.
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", `${API_BASE_URL}/api/documents/upload`);
+    xhr.setRequestHeader("Authorization", `Bearer ${token}`);
+
+    xhr.upload.onprogress = (e) => {
+      if (e.lengthComputable && onProgress) {
+        onProgress(Math.round((e.loaded / e.total) * 100));
+      }
+    };
+    xhr.onload = () => {
+      if (xhr.status >= 200 && xhr.status < 300) {
+        try {
+          resolve(JSON.parse(xhr.responseText) as DocumentRead);
+        } catch {
+          reject(new ApiError(xhr.status, "The API returned an unreadable response."));
+        }
+        return;
+      }
+      let detail = xhr.statusText || `HTTP ${xhr.status}`;
+      try {
+        const body = JSON.parse(xhr.responseText);
+        if (typeof body.detail === "string") detail = body.detail;
+      } catch {
+        // keep statusText
+      }
+      reject(new ApiError(xhr.status, detail));
+    };
+    xhr.onerror = () => {
+      reject(
+        new ApiError(
+          0,
+          `Cannot reach the API at ${API_BASE_URL}. Make sure the backend is running and NEXT_PUBLIC_API_BASE_URL points to it.`
+        )
+      );
+    };
+    xhr.ontimeout = () => reject(new ApiError(0, "The upload timed out."));
+
+    const form = new FormData();
+    form.set("file", file);
+    xhr.send(form);
+  });
 }
 
 export function getDocument(token: string, id: string): Promise<DocumentRead> {
@@ -222,6 +273,23 @@ export interface ConversationRead {
 
 export interface ConversationDetailRead extends ConversationRead {
   messages: MessageRead[];
+}
+
+/**
+ * Asks the backend LLM (Ollama + llama model by default) to explain a
+ * stored answer — the chat's "Explain" button. Falls back server-side
+ * to a labelled structural explanation when no model is reachable, so
+ * this resolves 200 in that case too (check `fallback`).
+ */
+export interface MessageExplanationRead {
+  message_id: string;
+  explanation: string;
+  model: string | null;
+  fallback: boolean;
+}
+
+export function explainMessage(token: string, messageId: string): Promise<MessageExplanationRead> {
+  return request(`/api/chat/messages/${messageId}/explain`, { method: "POST", token });
 }
 
 export function sendChatQuery(

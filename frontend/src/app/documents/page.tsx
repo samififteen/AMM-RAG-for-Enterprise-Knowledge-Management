@@ -9,12 +9,15 @@ import { DocumentCard } from "@/components/DocumentCard";
 import { DocumentPermissionsPanel } from "@/components/DocumentPermissionsPanel";
 import { AlertIcon, FilesIcon, LockIcon } from "@/components/icons";
 
-const POLL_INTERVAL_MS = 3000;
+const POLL_INTERVAL_MS = 1500;
 
 export default function DocumentsPage() {
   const { token, user, isLoading: authLoading } = useRequireAuth();
   const [documents, setDocuments] = useState<api.DocumentRead[]>([]);
   const [isUploading, setIsUploading] = useState(false);
+  // 0-100 across the whole batch (or single file) currently uploading,
+  // null when idle — drives the UploadZone's determinate bar.
+  const [uploadPct, setUploadPct] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [expandedAccessId, setExpandedAccessId] = useState<string | null>(null);
 
@@ -49,15 +52,22 @@ export default function DocumentsPage() {
     if (!token) return;
     setError(null);
     setIsUploading(true);
+    setUploadPct(0);
     try {
-      for (const file of Array.from(files)) {
-        await api.uploadDocument(token, file);
+      const list = Array.from(files);
+      for (let i = 0; i < list.length; i++) {
+        // Weight each file's bytes into one batch-wide %, so multi-file
+        // drops show steady overall movement rather than restarting.
+        await api.uploadDocument(token, list[i], (pct) => {
+          setUploadPct(Math.round(((i + pct / 100) / list.length) * 100));
+        });
       }
       await refresh();
     } catch (err) {
       setError(err instanceof api.ApiError ? err.message : "Upload failed.");
     } finally {
       setIsUploading(false);
+      setUploadPct(null);
     }
   }
 
@@ -114,7 +124,7 @@ export default function DocumentsPage() {
         </div>
 
         <div className="mt-6 flex flex-col gap-5">
-          <UploadZone onFiles={handleFiles} isUploading={isUploading} />
+          <UploadZone onFiles={handleFiles} isUploading={isUploading} progressPct={uploadPct} />
 
           {error && (
             <div className="flex items-start gap-2 rounded-xl bg-rust-soft px-3.5 py-2.5 text-sm text-rust animate-rise">

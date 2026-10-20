@@ -320,3 +320,101 @@ def test_delete_conversation_is_invisible_to_other_users(client, register_user, 
     db_session.expire_all()
     assert db_session.get(Conversation, __import__("uuid").UUID(conversation_id)) is not None
     assert client.get(f"/api/chat/conversations/{conversation_id}", headers=headers_owner).status_code == 200
+
+
+# ---- Explain button (LLM-written explanation of a stored answer) ----
+
+def test_explain_returns_an_explanation_for_an_assistant_message(client, register_user):
+    headers, _ = register_user("explain_basic@example.com")
+    _upload(client, headers, "leave.pdf", valid_pdf_bytes(["Employees get twenty five days of annual leave."]))
+    resp = client.post("/api/chat/query", headers=headers,
+                       json={"query": "How much annual leave?", "pipeline": "baseline"})
+    message_id = resp.json()["message"]["id"]
+
+    resp = client.post(f"/api/chat/messages/{message_id}/explain", headers=headers)
+    assert resp.status_code == 200, resp.text
+    body = resp.json()
+    assert body["message_id"] == message_id
+    assert body["explanation"]
+    # conftest pins the offline template provider for tests — a real
+    # provider name, so nothing ever claims a model that didn't run
+    assert body["model"] == "template"
+    assert body["fallback"] is False
+
+
+def test_explain_finds_the_question_from_history(client, register_user):
+    headers, _ = register_user("explain_history@example.com")
+    resp = client.post("/api/chat/query", headers=headers,
+                       json={"query": "first question", "pipeline": "baseline"})
+    conversation_id = resp.json()["conversation_id"]
+    resp = client.post("/api/chat/query", headers=headers,
+                       json={"query": "second question", "conversation_id": conversation_id,
+                             "pipeline": "baseline"})
+    assistant_id = resp.json()["message"]["id"]
+
+    # the endpoint gets the question from the persisted thread — no
+    # request state — so it works for messages loaded after a reload
+    detail = client.get(f"/api/chat/conversations/{conversation_id}", headers=headers).json()
+    assert any(m["id"] == assistant_id for m in detail["messages"])
+
+    resp = client.post(f"/api/chat/messages/{assistant_id}/explain", headers=headers)
+    assert resp.status_code == 200, resp.text
+
+
+def test_explain_rejects_user_messages_and_unknown_ids(client, register_user):
+    headers, _ = register_user("explain_edges@example.com")
+    resp = client.post("/api/chat/query", headers=headers,
+                       json={"query": "a question", "pipeline": "baseline"})
+    conversation_id = resp.json()["conversation_id"]
+    detail = client.get(f"/api/chat/conversations/{conversation_id}", headers=headers).json()
+    user_message_id = next(m["id"] for m in detail["messages"] if m["role"] == "user")
+
+    # explaining your own question is nonsense — a clear 400, not a 500
+    assert client.post(f"/api/chat/messages/{user_message_id}/explain", headers=headers).status_code == 400
+    # and a nonexistent id is a clean 404 (uuid parsed before lookup)
+    missing = client.post("/api/chat/messages/00000000-0000-0000-0000-000000000000/explain", headers=headers)
+    assert missing.status_code == 404
+
+
+def test_explain_is_invisible_to_other_users(client, register_user):
+    headers_owner, _ = register_user("explain_owner@example.com")
+    headers_stranger, _ = register_user("explain_stranger@example.com")
+
+    resp = client.post("/api/chat/query", headers=headers_owner,
+                       json={"query": "private question", "pipeline": "baseline"})
+    message_id = resp.json()["message"]["id"]
+
+    # 404, same as conversation reads — a stranger must not learn the
+    # message exists, let alone read what was asked
+    denied = client.post(f"/api/chat/messages/{message_id}/explain", headers=headers_stranger)
+    assert denied.status_code == 404
+
+
+def test_explain_falls_back_honestly_when_no_model_is_reachable(client, register_user, monkeypatch):
+    from app.api import chat as chat_api
+    from app.services.llm.base import LLMProviderError
+
+    class OfflineProvider:
+        def generate(self, prompt, system=None, max_tokens=512, temperature=0.2):
+            raise LLMProviderError("Could not reach Ollama at http://localhost:11434")
+
+        def name(self):
+            return "ollama:llama3.1"
+
+    monkeypatch.setattr(chat_api, "get_llm_provider", lambda: OfflineProvider())
+
+    headers, _ = register_user("explain_offline@example.com")
+    _upload(client, headers, "leave.pdf", valid_pdf_bytes(["Employees get twenty five days of annual leave."]))
+    resp = client.post("/api/chat/query", headers=headers,
+                       json={"query": "How much annual leave?", "pipeline": "baseline"})
+    message_id = resp.json()["message"]["id"]
+
+    resp = client.post(f"/api/chat/messages/{message_id}/explain", headers=headers)
+    assert resp.status_code == 200, resp.text
+    body = resp.json()
+    # still 200 — the button always answers — but never pretends a
+    # model wrote it: no model name, fallback flagged, structural text
+    assert body["fallback"] is True
+    assert body["model"] is None
+    assert "language model could not be reached" in body["explanation"]
+    assert "leave.pdf" in body["explanation"]
