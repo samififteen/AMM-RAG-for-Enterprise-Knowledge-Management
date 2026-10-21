@@ -1,0 +1,56 @@
+INFO:     Started server process [17132]
+INFO:     Waiting for application startup.
+INFO:amm_rag:Starting Adaptive Multi-Agent Multimodal RAG Platform [env=development]
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:49698 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49704 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49709 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52216 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52216 - "OPTIONS /api/chat/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57724 - "GET /api/chat/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57724 - "OPTIONS /api/chat/query HTTP/1.1" 200 OK
+INFO:sentence_transformers.SentenceTransformer:Use pytorch device_name: cpu
+INFO:sentence_transformers.SentenceTransformer:Load pretrained SentenceTransformer: BAAI/bge-small-en-v1.5
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|##########| 1/1 [00:00<00:00,  1.65it/s]Batches: 100%|##########| 1/1 [00:00<00:00,  1.65it/s]
+C:\Users\habee\Desktop\amm-rag-final-v4\backend\.venv\Lib\site-packages\qdrant_client\qdrant_remote.py:130: UserWarning: Api key is used with an insecure connection.
+  warnings.warn("Api key is used with an insecure connection.")
+INFO:httpx:HTTP Request: POST http://localhost:6333/collections/enterprise_knowledge/points/search "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|##########| 1/1 [00:00<00:00, 32.60it/s]
+INFO:httpx:HTTP Request: POST http://localhost:6333/collections/enterprise_knowledge/points/search "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:52216 - "POST /api/chat/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51163 - "GET /api/chat/conversations HTTP/1.1" 200 OK
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|##########| 1/1 [00:00<00:00, 29.78it/s]
+INFO:httpx:HTTP Request: POST http://localhost:6333/collections/enterprise_knowledge/points/search "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|##########| 1/1 [00:00<00:00, 30.97it/s]
+INFO:httpx:HTTP Request: POST http://localhost:6333/collections/enterprise_knowledge/points/search "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://localhost:11434/api/generate "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:51163 - "POST /api/chat/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58306 - "GET /api/chat/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56770 - "POST /api/auth/login HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:56799 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56801 - "GET /api/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56807 - "GET /api/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56804 - "GET /api/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56806 - "GET /api/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56805 - "GET /api/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56803 - "GET /api/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56812 - "GET /api/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56820 - "GET /api/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56822 - "GET /api/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56821 - "GET /api/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56813 - "GET /api/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56815 - "GET /api/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56823 - "GET /api/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56816 - "GET /api/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56824 - "GET /api/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56825 - "GET /api/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56826 - "GET /api/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56827 - "GET /api/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56828 - "GET /api/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56830 - "GET /api/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56831 - "GET /api/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56829 - "GET /api/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56833 - "GET /api/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56832 - "GET /api/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56834 - "GET /api/documents HTTP/1.1" 200 OK

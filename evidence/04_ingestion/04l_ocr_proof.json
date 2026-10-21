@@ -1,0 +1,82 @@
+{
+  "tesseract_available": true,
+  "uploads": [
+    {
+      "file": "visitor_notice.png",
+      "note": "PNG with text (OCR)",
+      "upload_status_code": 201,
+      "upload_body": {
+        "id": "c7036d2b-a575-4fdb-a72f-7d54c1f639ae",
+        "file_name": "visitor_notice.png",
+        "file_type": "png",
+        "modality": null,
+        "status": "UPLOADED",
+        "processing_progress": 0,
+        "processing_stage": "Queued for processing",
+        "error_message": null,
+        "processing_notes": null,
+        "owner_id": "b4e23032-ff5c-4686-8aca-f83a3e34bcf2",
+        "created_at": "2026-10-20T12:46:11.859900Z",
+        "updated_at": "2026-10-20T12:46:11.872099Z"
+      },
+      "final_status": "COMPLETED",
+      "doc_modality": "image",
+      "processing_notes": null,
+      "error_message": null,
+      "processing_progress": 100,
+      "chunk_count": 1,
+      "chunk_modalities": [
+        "image"
+      ],
+      "provenance_sample": [
+        {
+          "modality": "image"
+        }
+      ],
+      "sample_chunks_100chars": [
+        "NOTICE: Visitors must sign in at reception"
+      ],
+      "embedding_model": "sentence_transformers:BAAI/bge-small-en-v1.5"
+    },
+    {
+      "file": "scanned_notice.pdf",
+      "note": "scanned-style PDF (no text layer) -> OCR",
+      "upload_status_code": 201,
+      "upload_body": {
+        "id": "2e9133e5-d537-4e1e-9404-d97fef47cc4c",
+        "file_name": "scanned_notice.pdf",
+        "file_type": "pdf",
+        "modality": null,
+        "status": "UPLOADED",
+        "processing_progress": 0,
+        "processing_stage": "Queued for processing",
+        "error_message": null,
+        "processing_notes": null,
+        "owner_id": "b4e23032-ff5c-4686-8aca-f83a3e34bcf2",
+        "created_at": "2026-10-20T12:46:13.971694Z",
+        "updated_at": "2026-10-20T12:46:13.985038Z"
+      },
+      "final_status": "COMPLETED",
+      "doc_modality": "scanned_document",
+      "processing_notes": "1 of 1 page(s) had no embedded text and were OCR'd.",
+      "error_message": null,
+      "processing_progress": 100,
+      "chunk_count": 1,
+      "chunk_modalities": [
+        "scanned_document"
+      ],
+      "provenance_sample": [
+        {
+          "modality": "scanned_document",
+          "page_number": 1
+        }
+      ],
+      "sample_chunks_100chars": [
+        "NOTICE: Visitors must sign in at reception"
+      ],
+      "embedding_model": "sentence_transformers:BAAI/bge-small-en-v1.5"
+    }
+  ],
+  "recognized_text_found_in_chunks": true,
+  "interpretation": "Tesseract read the rendered text: the extracted chunks contain the sentence that exists only as pixels in the input file."
+}

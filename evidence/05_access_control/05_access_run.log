@@ -1,0 +1,11 @@
+# CMD (cwd backend): .venv/Scripts/python.exe ../evidence/05_access_control/_05_access.py    DATE: 2026-10-20T18:26:31+05:30  (rerun after fixing response-field access: answer lives in message.content, confidence in explanation.*)
+roles: owner=EMPLOYEE userB=EMPLOYEE admin=ADMIN manager=MANAGER
+b: chat_http=200 search=200/0 chat_route=safe_fallback
+d: grant HTTP 201 perm_id=68d059b1-c104-41be-a245-57cf2e069d60
+e: get=200 search=200/3
+f: revoke=204 get=404 search=200/0
+i: manager delete=403 reindex=403 grant=403
+l/k: employee admin=403 admin list=10
+  wrote 05_access_control.json
+05 access-control re-run done.
+EXIT:0

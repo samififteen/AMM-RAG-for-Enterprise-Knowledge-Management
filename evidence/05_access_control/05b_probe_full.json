@@ -1,0 +1,275 @@
+{
+  "qdrant_before_grant": {
+    "points_for_document": 3,
+    "allowed_roles_values": [
+      []
+    ],
+    "sample": [
+      {
+        "id": "5f03d3b9-6658-408b-a866-7f2bf3c510d4",
+        "payload": {
+          "document_id": "4fbf44ea-fc5e-48ab-9a3b-a134748834ca",
+          "chunk_id": "5f03d3b9-6658-408b-a866-7f2bf3c510d4",
+          "file_name": "hr_leave_policy.txt",
+          "page_number": null,
+          "section": "Paragraph 3",
+          "slide_number": null,
+          "sheet_name": null,
+          "cell_range": null,
+          "modality": "text",
+          "content": "Sick leave is separate from annual leave and does not require advance\nnotice, though a doctor's note is required for absences longer than\nthree consecutive days.",
+          "created_at": "2026-10-20T12:15:17.437619+00:00",
+          "owner_id": "b4e23032-ff5c-4686-8aca-f83a3e34bcf2",
+          "allowed_roles": []
+        }
+      },
+      {
+        "id": "db5b65f1-ef29-42e9-8405-89d98bb809b9",
+        "payload": {
+          "document_id": "4fbf44ea-fc5e-48ab-9a3b-a134748834ca",
+          "chunk_id": "db5b65f1-ef29-42e9-8405-89d98bb809b9",
+          "file_name": "hr_leave_policy.txt",
+          "page_number": null,
+          "section": "Paragraph 1",
+          "slide_number": null,
+          "sheet_name": null,
+          "cell_range": null,
+          "modality": "text",
+          "content": "HR Leave Policy",
+          "created_at": "2026-10-20T12:15:17.437619+00:00",
+          "owner_id": "b4e23032-ff5c-4686-8aca-f83a3e34bcf2",
+          "allowed_roles": []
+        }
+      }
+    ]
+  },
+  "grant": {
+    "status_code": 201,
+    "body": {
+      "id": "abaf2735-25d1-40d9-a01c-438e5af9b048",
+      "document_id": "4fbf44ea-fc5e-48ab-9a3b-a134748834ca",
+      "role": "EMPLOYEE"
+    }
+  },
+  "qdrant_after_grant": {
+    "points_for_document": 3,
+    "allowed_roles_values": [
+      [
+        "EMPLOYEE"
+      ]
+    ],
+    "sample": [
+      {
+        "id": "5f03d3b9-6658-408b-a866-7f2bf3c510d4",
+        "payload": {
+          "document_id": "4fbf44ea-fc5e-48ab-9a3b-a134748834ca",
+          "chunk_id": "5f03d3b9-6658-408b-a866-7f2bf3c510d4",
+          "file_name": "hr_leave_policy.txt",
+          "page_number": null,
+          "section": "Paragraph 3",
+          "slide_number": null,
+          "sheet_name": null,
+          "cell_range": null,
+          "modality": "text",
+          "content": "Sick leave is separate from annual leave and does not require advance\nnotice, though a doctor's note is required for absences longer than\nthree consecutive days.",
+          "created_at": "2026-10-20T12:15:17.437619+00:00",
+          "owner_id": "b4e23032-ff5c-4686-8aca-f83a3e34bcf2",
+          "allowed_roles": [
+            "EMPLOYEE"
+          ]
+        }
+      },
+      {
+        "id": "db5b65f1-ef29-42e9-8405-89d98bb809b9",
+        "payload": {
+          "document_id": "4fbf44ea-fc5e-48ab-9a3b-a134748834ca",
+          "chunk_id": "db5b65f1-ef29-42e9-8405-89d98bb809b9",
+          "file_name": "hr_leave_policy.txt",
+          "page_number": null,
+          "section": "Paragraph 1",
+          "slide_number": null,
+          "sheet_name": null,
+          "cell_range": null,
+          "modality": "text",
+          "content": "HR Leave Policy",
+          "created_at": "2026-10-20T12:15:17.437619+00:00",
+          "owner_id": "b4e23032-ff5c-4686-8aca-f83a3e34bcf2",
+          "allowed_roles": [
+            "EMPLOYEE"
+          ]
+        }
+      }
+    ]
+  },
+  "chat_after_grant_full": {
+    "status_code": 200,
+    "response": {
+      "conversation_id": "168d0c46-fc3c-497c-ab93-e421f484d5fa",
+      "message": {
+        "id": "4e0eb088-a74f-411e-94cb-ec4aa6294fa1",
+        "role": "assistant",
+        "content": "20 days per year [1].",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "e73fb89b-523c-4591-a9ff-46c37ab08976",
+            "document_id": "4fbf44ea-fc5e-48ab-9a3b-a134748834ca",
+            "file_name": "hr_leave_policy.txt",
+            "score": 0.85950094,
+            "page_number": null,
+            "section": "Paragraph 2",
+            "slide_number": null,
+            "sheet_name": null,
+            "cell_range": null
+          },
+          {
+            "number": 2,
+            "chunk_id": "db5b65f1-ef29-42e9-8405-89d98bb809b9",
+            "document_id": "4fbf44ea-fc5e-48ab-9a3b-a134748834ca",
+            "file_name": "hr_leave_policy.txt",
+            "score": 0.74805963,
+            "page_number": null,
+            "section": "Paragraph 1",
+            "slide_number": null,
+            "sheet_name": null,
+            "cell_range": null
+          },
+          {
+            "number": 3,
+            "chunk_id": "5f03d3b9-6658-408b-a866-7f2bf3c510d4",
+            "document_id": "4fbf44ea-fc5e-48ab-9a3b-a134748834ca",
+            "file_name": "hr_leave_policy.txt",
+            "score": 0.65148413,
+            "page_number": null,
+            "section": "Paragraph 3",
+            "slide_number": null,
+            "sheet_name": null,
+            "cell_range": null
+          }
+        ],
+        "pipeline": "amm_rag",
+        "confidence_score": 0.752003727569901,
+        "created_at": "2026-10-20T12:53:52.562628Z"
+      },
+      "latency_ms": 4206,
+      "pipeline": "amm_rag",
+      "explanation": {
+        "confidence_score": 0.752003727569901,
+        "evidence_quality": "medium",
+        "verification_reason": "3 chunk(s) from 1 document(s); retrieval=0.753, agreement=0.8871, source_quality=0.3333, coverage=1.0.",
+        "retrieval_strategy": "dense_vector",
+        "retrieval_attempts": 2,
+        "modalities_searched": [
+          "text"
+        ],
+        "num_supporting_sources": 3,
+        "distinct_documents": 1,
+        "contradictions": [],
+        "intent": "policy_lookup"
+      },
+      "agent_trace": [
+        {
+          "agent": "query_understanding",
+          "status": "completed",
+          "latency_ms": 0,
+          "summary": "intent=policy_lookup, modalities=['text']"
+        },
+        {
+          "agent": "modality_selection",
+          "status": "completed",
+          "latency_ms": 0,
+          "summary": "strategy=dense_vector, filter=None"
+        },
+        {
+          "agent": "authorization_context",
+          "status": "completed",
+          "latency_ms": 0,
+          "summary": "role=EMPLOYEE, filter=owner-or-role (enforced at Qdrant query time)"
+        },
+        {
+          "agent": "adaptive_retrieval",
+          "status": "completed",
+          "latency_ms": 39,
+          "summary": "attempt=1, top_k=5, strategy=dense_vector, found=3"
+        },
+        {
+          "agent": "evidence_verification",
+          "status": "completed",
+          "latency_ms": 0,
+          "summary": "confidence=0.752 (medium)"
+        },
+        {
+          "agent": "adaptive_retrieval",
+          "status": "completed",
+          "latency_ms": 41,
+          "summary": "attempt=2, top_k=10, strategy=dense_vector, found=3"
+        },
+        {
+          "agent": "evidence_verification",
+          "status": "completed",
+          "latency_ms": 0,
+          "summary": "confidence=0.752 (medium)"
+        },
+        {
+          "agent": "response_generation",
+          "status": "completed",
+          "latency_ms": 4113,
+          "summary": "generated 21 chars from 3 source(s)"
+        },
+        {
+          "agent": "explainability",
+          "status": "completed",
+          "latency_ms": 0,
+          "summary": "compiled explanation metadata"
+        }
+      ]
+    }
+  },
+  "revoke": {
+    "status_code": 204
+  },
+  "qdrant_after_revoke": {
+    "points_for_document": 3,
+    "allowed_roles_values": [
+      []
+    ],
+    "sample": [
+      {
+        "id": "5f03d3b9-6658-408b-a866-7f2bf3c510d4",
+        "payload": {
+          "document_id": "4fbf44ea-fc5e-48ab-9a3b-a134748834ca",
+          "chunk_id": "5f03d3b9-6658-408b-a866-7f2bf3c510d4",
+          "file_name": "hr_leave_policy.txt",
+          "page_number": null,
+          "section": "Paragraph 3",
+          "slide_number": null,
+          "sheet_name": null,
+          "cell_range": null,
+          "modality": "text",
+          "content": "Sick leave is separate from annual leave and does not require advance\nnotice, though a doctor's note is required for absences longer than\nthree consecutive days.",
+          "created_at": "2026-10-20T12:15:17.437619+00:00",
+          "owner_id": "b4e23032-ff5c-4686-8aca-f83a3e34bcf2",
+          "allowed_roles": []
+        }
+      },
+      {
+        "id": "db5b65f1-ef29-42e9-8405-89d98bb809b9",
+        "payload": {
+          "document_id": "4fbf44ea-fc5e-48ab-9a3b-a134748834ca",
+          "chunk_id": "db5b65f1-ef29-42e9-8405-89d98bb809b9",
+          "file_name": "hr_leave_policy.txt",
+          "page_number": null,
+          "section": "Paragraph 1",
+          "slide_number": null,
+          "sheet_name": null,
+          "cell_range": null,
+          "modality": "text",
+          "content": "HR Leave Policy",
+          "created_at": "2026-10-20T12:15:17.437619+00:00",
+          "owner_id": "b4e23032-ff5c-4686-8aca-f83a3e34bcf2",
+          "allowed_roles": []
+        }
+      }
+    ]
+  }
+}

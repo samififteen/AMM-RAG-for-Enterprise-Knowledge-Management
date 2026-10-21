@@ -52,6 +52,13 @@ yarn-error.log*
 pnpm-debug.log*
 
 # ============================================================
+#  Evidence package — *.log files under evidence/ are recorded proof
+#  artifacts (run logs referenced by evidence/MANIFEST.md), not debug
+#  logs: keep them tracked (overrides the *.log rule above)
+# ============================================================
+!evidence/**/*.log
+
+# ============================================================
 #  Generated data — regenerable by app/evaluation/run_evaluation.py
 #  (data/evaluation/dataset.json and data/sample_documents/*.txt
 #   are hand-authored sources and ARE committed)

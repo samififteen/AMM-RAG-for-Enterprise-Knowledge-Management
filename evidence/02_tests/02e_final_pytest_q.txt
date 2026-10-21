@@ -1,0 +1,17 @@
+# CMD (cwd backend): .venv/Scripts/python.exe -m pytest -q    FINAL RECOUNT    DATE: 2026-10-20T18:56:25+05:30
+........................................................................ [ 44%]
+........................................................................ [ 89%]
+.................                                                        [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\starlette\testclient.py:40
+  C:\Users\habee\Desktop\amm-rag-final-v4\backend\.venv\Lib\site-packages\starlette\testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+tests/test_admin.py::test_admin_endpoints_require_admin_role
+tests/test_admin_stats.py::test_stats_reflects_real_activity
+  C:\Users\habee\Desktop\amm-rag-final-v4\backend\.venv\Lib\site-packages\qdrant_client\qdrant_remote.py:130: UserWarning: Api key is used with an insecure connection.
+    warnings.warn("Api key is used with an insecure connection.")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+161 passed, 3 warnings in 133.49s (0:02:13)
+EXIT:0

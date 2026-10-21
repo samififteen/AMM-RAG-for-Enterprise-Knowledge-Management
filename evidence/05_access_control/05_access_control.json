@@ -1,0 +1,165 @@
+{
+  "b_get_before_grant": {
+    "status_code": 404,
+    "body": {
+      "detail": "Document not found."
+    }
+  },
+  "b_search_before_grant": {
+    "status_code": 200,
+    "result_count": 0,
+    "file_names": []
+  },
+  "b_chat_before_grant": {
+    "status_code": 200,
+    "citations": [],
+    "confidence_score": 0.0,
+    "evidence_quality": "low",
+    "answer": "Insufficient evidence was found in the organization's knowledge base to answer this confidently. Try rephrasing the question, or confirm the relevant document has been uploaded and processed.",
+    "route": "safe_fallback"
+  },
+  "qdrant_before_grant": {
+    "points_for_document": 0,
+    "distinct_allowed_roles_values": [],
+    "sample_point": null
+  },
+  "d_admin_grant": {
+    "cmd_field": "role",
+    "status_code": 201,
+    "body": {
+      "id": "68d059b1-c104-41be-a245-57cf2e069d60",
+      "document_id": "4fbf44ea-fc5e-48ab-9a3b-a134748834ca",
+      "role": "EMPLOYEE"
+    }
+  },
+  "e_get_after_grant": {
+    "status_code": 200,
+    "file_name": "hr_leave_policy.txt"
+  },
+  "e_search_after_grant": {
+    "status_code": 200,
+    "result_count": 3,
+    "file_names": [
+      "hr_leave_policy.txt",
+      "hr_leave_policy.txt",
+      "hr_leave_policy.txt"
+    ]
+  },
+  "e_chat_after_grant": {
+    "status_code": 200,
+    "citations": [
+      {
+        "number": 1,
+        "chunk_id": "e73fb89b-523c-4591-a9ff-46c37ab08976",
+        "document_id": "4fbf44ea-fc5e-48ab-9a3b-a134748834ca",
+        "file_name": "hr_leave_policy.txt",
+        "score": 0.85950094,
+        "page_number": null,
+        "section": "Paragraph 2",
+        "slide_number": null,
+        "sheet_name": null,
+        "cell_range": null
+      },
+      {
+        "number": 2,
+        "chunk_id": "db5b65f1-ef29-42e9-8405-89d98bb809b9",
+        "document_id": "4fbf44ea-fc5e-48ab-9a3b-a134748834ca",
+        "file_name": "hr_leave_policy.txt",
+        "score": 0.74805963,
+        "page_number": null,
+        "section": "Paragraph 1",
+        "slide_number": null,
+        "sheet_name": null,
+        "cell_range": null
+      },
+      {
+        "number": 3,
+        "chunk_id": "5f03d3b9-6658-408b-a866-7f2bf3c510d4",
+        "document_id": "4fbf44ea-fc5e-48ab-9a3b-a134748834ca",
+        "file_name": "hr_leave_policy.txt",
+        "score": 0.65148413,
+        "page_number": null,
+        "section": "Paragraph 3",
+        "slide_number": null,
+        "sheet_name": null,
+        "cell_range": null
+      }
+    ],
+    "confidence_score": 0.752003727569901,
+    "evidence_quality": "medium",
+    "answer": "20 days per year [1].",
+    "retrieval_attempts": 2,
+    "route": "response_generation"
+  },
+  "qdrant_after_grant": {
+    "points_for_document": 0,
+    "distinct_allowed_roles_values": [],
+    "sample_point": null
+  },
+  "f_revoke": {
+    "status_code": 204
+  },
+  "f_get_after_revoke": {
+    "status_code": 404
+  },
+  "f_search_after_revoke": {
+    "status_code": 200,
+    "result_count": 0,
+    "file_names": []
+  },
+  "qdrant_after_revoke": {
+    "points_for_document": 0,
+    "distinct_allowed_roles_values": [],
+    "sample_point": null
+  },
+  "h_manager_list": {
+    "status_code": 200,
+    "doc_count": 16,
+    "names": [
+      "scanned_notice.pdf",
+      "visitor_notice.png",
+      "budget_2026.xlsx",
+      "security_awareness.pptx",
+      "expense_limits.docx",
+      "table_report.pdf",
+      "fake.pdf",
+      "remote_work_policy.txt",
+      "it_security_policy.txt",
+      "hr_leave_policy_2024_addendum.txt",
+      "hr_leave_policy.txt",
+      "financial_report_q3.txt",
+      "HR Policy Manual 2023 (8).pdf",
+      "Company-Policy-and-Procedure-June-1.18-V6.0.pdf",
+      "Company-Policy-and-Procedure-June-1.18-V6.0.pdf",
+      "hr_leave_policy.txt"
+    ]
+  },
+  "i_manager_delete": {
+    "status_code": 403,
+    "body": {
+      "detail": "Only the document owner or an ADMIN can delete this document."
+    }
+  },
+  "i_manager_reindex": {
+    "status_code": 403,
+    "body": {
+      "detail": "Only the document owner or an ADMIN can reindex this document."
+    }
+  },
+  "i_manager_grant": {
+    "status_code": 403,
+    "body": {
+      "detail": "You do not have permission to perform this action."
+    }
+  },
+  "l_employee_admin_users": {
+    "status_code": 403,
+    "body": {
+      "detail": "You do not have permission to perform this action."
+    }
+  },
+  "k_admin_users": {
+    "status_code": 200,
+    "count": 10
+  }
+}

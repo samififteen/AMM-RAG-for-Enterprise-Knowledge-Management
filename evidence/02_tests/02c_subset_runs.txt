@@ -1,0 +1,64 @@
+
+# CMD (cwd backend): .venv/Scripts/python.exe -m pytest tests/test_auth.py -v    DATE: 2026-10-20T18:11:10+05:30
+  C:\Users\habee\Desktop\amm-rag-final-v4\backend\.venv\Lib\site-packages\qdrant_client\qdrant_remote.py:130: UserWarning: Api key is used with an insecure connection.
+    warnings.warn("Api key is used with an insecure connection.")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 11 passed, 2 warnings in 6.10s ========================
+EXIT:0
+
+# CMD (cwd backend): .venv/Scripts/python.exe -m pytest tests/test_rbac.py -v    DATE: 2026-10-20T18:11:28+05:30
+  C:\Users\habee\Desktop\amm-rag-final-v4\backend\.venv\Lib\site-packages\qdrant_client\qdrant_remote.py:130: UserWarning: Api key is used with an insecure connection.
+    warnings.warn("Api key is used with an insecure connection.")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 3 passed, 2 warnings in 1.27s ========================
+EXIT:0
+
+# CMD (cwd backend): .venv/Scripts/python.exe -m pytest tests/test_permissions.py -v    DATE: 2026-10-20T18:11:38+05:30
+  C:\Users\habee\Desktop\amm-rag-final-v4\backend\.venv\Lib\site-packages\qdrant_client\qdrant_remote.py:130: UserWarning: Api key is used with an insecure connection.
+    warnings.warn("Api key is used with an insecure connection.")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 7 passed, 2 warnings in 11.90s ========================
+EXIT:0
+
+# CMD (cwd backend): .venv/Scripts/python.exe -m pytest tests/test_agents.py -v    DATE: 2026-10-20T18:11:58+05:30
+  C:\Users\habee\Desktop\amm-rag-final-v4\backend\.venv\Lib\site-packages\qdrant_client\qdrant_remote.py:130: UserWarning: Api key is used with an insecure connection.
+    warnings.warn("Api key is used with an insecure connection.")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 16 passed, 2 warnings in 1.19s ========================
+EXIT:0
+
+# CMD (cwd backend): .venv/Scripts/python.exe -m pytest tests/test_contradiction_detection.py -v    DATE: 2026-10-20T18:12:08+05:30
+  C:\Users\habee\Desktop\amm-rag-final-v4\backend\.venv\Lib\site-packages\qdrant_client\qdrant_remote.py:130: UserWarning: Api key is used with an insecure connection.
+    warnings.warn("Api key is used with an insecure connection.")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 9 passed, 2 warnings in 1.16s ========================
+EXIT:0
+
+# CMD (cwd backend): .venv/Scripts/python.exe -m pytest tests/test_vector_store.py -v    DATE: 2026-10-20T18:12:17+05:30
+  C:\Users\habee\Desktop\amm-rag-final-v4\backend\.venv\Lib\site-packages\qdrant_client\qdrant_remote.py:130: UserWarning: Api key is used with an insecure connection.
+    warnings.warn("Api key is used with an insecure connection.")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 7 passed, 2 warnings in 2.79s ========================
+EXIT:0
+
+# CMD (cwd backend): .venv/Scripts/python.exe -m pytest tests/test_extraction.py -v    DATE: 2026-10-20T18:12:28+05:30
+  C:\Users\habee\Desktop\amm-rag-final-v4\backend\.venv\Lib\site-packages\qdrant_client\qdrant_remote.py:130: UserWarning: Api key is used with an insecure connection.
+    warnings.warn("Api key is used with an insecure connection.")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 12 passed, 2 warnings in 11.64s =======================
+EXIT:0
+
+# CMD (cwd backend): .venv/Scripts/python.exe -m pytest tests/test_chat.py -v    DATE: 2026-10-20T18:12:47+05:30
+  C:\Users\habee\Desktop\amm-rag-final-v4\backend\.venv\Lib\site-packages\qdrant_client\qdrant_remote.py:130: UserWarning: Api key is used with an insecure connection.
+    warnings.warn("Api key is used with an insecure connection.")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 19 passed, 3 warnings in 16.34s =======================
+EXIT:0

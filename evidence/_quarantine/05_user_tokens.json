@@ -1,0 +1,29 @@
+{
+  "user_a": {
+    "email": "evidence-ingest@example.com",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJiNGUyMzAzMi1mZjVjLTQ2ODYtOGFjYS1mODNhM2UzNGJjZjIiLCJleHAiOjE3OTI1ODQ4MjcsInJvbGUiOiJFTVBMT1lFRSJ9.rg7K_PF4_211zNe2qx0JWGFRU2jkrJ4iLpCd5OJxIWo",
+    "role": "EMPLOYEE"
+  },
+  "user_b": {
+    "email": "evidence-userb@example.com",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzMzRiYmEyYi00NjJlLTRlMGYtYmI1OS02NTJjY2JkZDMxODciLCJleHAiOjE3OTI1ODUwNDgsInJvbGUiOiJFTVBMT1lFRSJ9.RfAJmsj5FHD4xtpcFNHaO9PY25BAcOpYPWB1FNqxuq0",
+    "role": "EMPLOYEE"
+  },
+  "admin": {
+    "email": "evidence-admin@example.com",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyMjYyNzk2ZS1mODcyLTQzMjQtYjYwYS03M2FlMzdkMjdiZjQiLCJleHAiOjE3OTI1ODUwNDgsInJvbGUiOiJBRE1JTiJ9.xBm4BT_EJHGlGGBs7OsgQZ_3yDPNdQJjiVYYJ8HrLDI",
+    "role": "ADMIN"
+  },
+  "manager": {
+    "email": "evidence-manager@example.com",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5Yjk0MmUzOS00OGQ2LTQ1M2UtYWRmNS02YWZiNDZjYzQ4YjciLCJleHAiOjE3OTI1ODUwNDksInJvbGUiOiJNQU5BR0VSIn0.ICOe2Mp05aQSbmZUyLz74tdy3OpElUrbfoF-5XWCh1c",
+    "role": "MANAGER"
+  },
+  "doc_ids": {
+    "financial_report_q3.txt": "4e1594fa-a963-4330-8937-7cab13f838b0",
+    "hr_leave_policy.txt": "4fbf44ea-fc5e-48ab-9a3b-a134748834ca",
+    "hr_leave_policy_2024_addendum.txt": "f15f966b-a5ef-4834-8336-da4afd1a03bc",
+    "it_security_policy.txt": "1d80840d-5894-44ea-a5f6-1dfedf26db5a",
+    "remote_work_policy.txt": "56a63b86-5825-447f-b639-aef8af772cdc"
+  }
+}

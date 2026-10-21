@@ -1,0 +1,134 @@
+# CMD: PGPASSWORD=postgres psql ... -d amm_rag   (final snapshot, after all pipeline/eval runs)  DATE: 2026-10-20T18:55:25+05:30
+
+## Row counts, all tables
+         tbl          | count 
+----------------------+-------
+ agent_executions     |   254
+ conversations        |    23
+ document_chunks      |  1758
+ document_permissions |     0
+ documents            |    21
+ feedback             |     0
+ messages             |    70
+ permissions          |     0
+ query_logs           |    40
+ retrieval_logs       |     0
+ role_permissions     |     0
+ roles                |     6
+ users                |    11
+ verification_results |    30
+(14 rows)
+
+## Documents (truncated)
+                   file                   |  status   | prog |   stage   |     modality     |               owner_id               
+------------------------------------------+-----------+------+-----------+------------------+--------------------------------------
+ hr_leave_policy.txt                      | COMPLETED |    0 | -         | text             | 7e922e35-7457-4162-8bbe-6f879a4f7fb6
+ Company-Policy-and-Procedure-June-1.18-V | COMPLETED |  100 | Completed | text             | 197548f8-b363-4711-84b0-542551c87d56
+ Company-Policy-and-Procedure-June-1.18-V | COMPLETED |    0 | -         | text             | bf306d6e-ee5f-4e3c-82ba-b1289a685a36
+ HR Policy Manual 2023 (8).pdf            | COMPLETED |    0 | -         | text             | 197548f8-b363-4711-84b0-542551c87d56
+ financial_report_q3.txt                  | COMPLETED |  100 | Completed | text             | b4e23032-ff5c-4686-8aca-f83a3e34bcf2
+ hr_leave_policy.txt                      | COMPLETED |  100 | Completed | text             | b4e23032-ff5c-4686-8aca-f83a3e34bcf2
+ hr_leave_policy_2024_addendum.txt        | COMPLETED |  100 | Completed | text             | b4e23032-ff5c-4686-8aca-f83a3e34bcf2
+ it_security_policy.txt                   | COMPLETED |  100 | Completed | text             | b4e23032-ff5c-4686-8aca-f83a3e34bcf2
+ remote_work_policy.txt                   | COMPLETED |  100 | Completed | text             | b4e23032-ff5c-4686-8aca-f83a3e34bcf2
+ fake.pdf                                 | FAILED    |    0 | -         |                  | b4e23032-ff5c-4686-8aca-f83a3e34bcf2
+ table_report.pdf                         | COMPLETED |  100 | Completed | text             | b4e23032-ff5c-4686-8aca-f83a3e34bcf2
+ expense_limits.docx                      | COMPLETED |  100 | Completed | text             | b4e23032-ff5c-4686-8aca-f83a3e34bcf2
+ security_awareness.pptx                  | COMPLETED |  100 | Completed | presentation     | b4e23032-ff5c-4686-8aca-f83a3e34bcf2
+ budget_2026.xlsx                         | COMPLETED |  100 | Completed | spreadsheet      | b4e23032-ff5c-4686-8aca-f83a3e34bcf2
+ visitor_notice.png                       | COMPLETED |  100 | Completed | image            | b4e23032-ff5c-4686-8aca-f83a3e34bcf2
+ scanned_notice.pdf                       | COMPLETED |  100 | Completed | scanned_document | b4e23032-ff5c-4686-8aca-f83a3e34bcf2
+ financial_report_q3.txt                  | COMPLETED |  100 | Completed | text             | 8b3f2d76-659c-42b0-9a15-07f3b569f197
+ hr_leave_policy.txt                      | COMPLETED |  100 | Completed | text             | 8b3f2d76-659c-42b0-9a15-07f3b569f197
+ hr_leave_policy_2024_addendum.txt        | COMPLETED |  100 | Completed | text             | 8b3f2d76-659c-42b0-9a15-07f3b569f197
+ it_security_policy.txt                   | COMPLETED |  100 | Completed | text             | 8b3f2d76-659c-42b0-9a15-07f3b569f197
+ remote_work_policy.txt                   | COMPLETED |  100 | Completed | text             | 8b3f2d76-659c-42b0-9a15-07f3b569f197
+(21 rows)
+
+## Sample chunks (80 chars)
+                                      chunk                                       | modality | sequence_index |            model             | has_embedding 
+----------------------------------------------------------------------------------+----------+----------------+------------------------------+---------------
+ HR Leave Policy                                                                  | text     |              0 | sentence_transformers:BAAI/b | t
+ Employees are entitled to 20 days of annual leave per year. Leave               +| text     |              1 | sentence_transformers:BAAI/b | t
+ requests must                                                                    |          |                |                              | 
+ Sick leave is separate from annual leave and does not require advance           +| text     |              2 | sentence_transformers:BAAI/b | t
+ notice, th                                                                       |          |                |                              | 
+ |  |  |  |  |                                                                   +| table    |            103 | sentence_transformers:BAAI/b | t
+  |  |  |  |  |                                                                   |          |                |                              | 
+ 16                                                                              +| text     |             51 | sentence_transformers:BAAI/b | t
+                                                                                 +|          |                |                              | 
+                                                                                 +|          |                |                              | 
+                                                                                 +|          |                |                              | 
+                                                                                 +|          |                |                              | 
+                                                                                 +|          |                |                              | 
+                                                                                 +|          |                |                              | 
+ •                                                                               +|          |                |                              | 
+                                                                                 +|          |                |                              | 
+ •                                                                               +|          |                |                              | 
+                                                                                 +|          |                |                              | 
+ •                                                                               +|          |                |                              | 
+                                                                                 +|          |                |                              | 
+ •                                                                                |          |                |                              | 
+ |  | oyee training will take place at individual                                +| table    |             42 | sentence_transformers:BAAI/b | t
+ e employee will receive a curre                                                  |          |                |                              | 
+ | T                                                                             +| table    |            153 | sentence_transformers:BAAI/b | t
+ r                                                                               +|          |                |                              | 
+ v                                                                               +|          |                |                              | 
+ i                                                                               +|          |                |                              | 
+ p                                                                               +|          |                |                              | 
+ t | h                                                                           +|          |                |                              | 
+ W                                                                               +|          |                |                              | 
+ e                                                                               +|          |                |                              | 
+ e                                                                               +|          |                |                              | 
+ m                                                                               +|          |                |                              | 
+ e                                                                               +|          |                |                              | 
+ a | e pu                                                                        +|          |                |                              | 
+ e cur                                                                           +|          |                |                              | 
+ spon                                                                            +|          |                |                              | 
+ hicle                                                                           +|          |                |                              | 
+ prov                                                                            +|          |                |                              | 
+ rfor                                                                            +|          |                |                              | 
+ ke pa |  |  |  |                                                                 |          |                |                              | 
+ |  |  |  |  | ance polic                                                        +| table    |             72 | sentence_transformers:BAAI/b | t
+ he initial                                                                      +|          |                |                              | 
+ e informa                                                                       +|          |                |                              | 
+ of this tab                                                                     +|          |                |                              | 
+ lved                                                                            +|          |                |                              | 
+ n-decepti |  |                                                                  +|          |                |                              | 
+                                                                                  |          |                |                              | 
+ procedures related to the following: Clinical Policies, Quality, and IT. | CORE  | table    |             41 | sentence_transformers:BAAI/b | t
+ Planni                                                                          +| table    |             84 | sentence_transformers:BAAI/b | t
+ Impl                                                                            +|          |                |                              | 
+ A | ng / Strategy / Regulatory                                                  +|          |                |                              | 
+ Quality Compliance                                                              +|          |                |                              | 
+ Ensure the Efficie                                                               |          |                |                              | 
+ This policy/procedure applies to:                                               +| table    |             95 | sentence_transformers:BAAI/b | t
+ X Triage Logic                                                                  +|          |                |                              | 
+ Phone RN                                                                        +|          |                |                              | 
+ X PRN | Effective Date                                                           |          |                |                              | 
+ Company Policy                                                                  +| text     |              0 | sentence_transformers:BAAI/b | t
+ and Procedure                                                                   +|          |                |                              | 
+ Manual                                                                          +|          |                |                              | 
+ TriageLogic, LLC                                                                +|          |                |                              | 
+ Initial Version Novembe                                                          |          |                |                              | 
+(12 rows)
+
+## Messages sample
+ERROR:  cannot get array length of a scalar
+## Query logs
+                  q                   | pipeline |  status   |  confidence_score  | latency_ms 
+--------------------------------------+----------+-----------+--------------------+------------
+ What is required for remote access a | amm_rag  | completed | 0.7575627226675887 |      25108
+ How many days of annual leave are em | amm_rag  | completed | 0.6309710380919918 |        148
+ And what does the addendum change?   | amm_rag  | completed | 0.6386516017952365 |         65
+ What is the office dress code policy | amm_rag  | completed | 0.8651470917389985 |       5501
+ What is the office dress code policy | baseline | completed |                    |       5785
+ What is the current annual leave ent | amm_rag  | completed | 0.6197522629956401 |        131
+ What is the current annual leave ent | baseline | completed |                    |       7187
+ How many days of leave can be carrie | amm_rag  | completed | 0.6168372102370799 |        112
+ How many days of leave can be carrie | baseline | completed |                    |      10685
+ How often must passwords be changed? | amm_rag  | completed | 0.6324246301186417 |        115
+ How often must passwords be changed? | baseline | completed |                    |       4916
+ What was the Q3 revenue?             | amm_rag  | completed | 0.7728869687570825 |       7060
+(12 rows)
+

@@ -1,0 +1,86 @@
+# source_change_check.txt — code state vs. the Step 0 audit
+
+CMD: git status --porcelain; git diff --stat; git diff --cached --stat; git log -1 --format="%h %ad %s" --date=iso
+DATE: 2026-10-20 (this file is written at the start of evidence collection;
+the final block at the bottom is appended after all evidence runs finish)
+
+## State recorded at Step 0 (start of collection)
+
+```
+HEAD = 451d794 2026-10-20 13:54:17 +0530 Merge remote repository with local project
+git diff --stat        -> (empty)
+git diff --cached --stat -> (empty)
+git stash list         -> (empty)
+git status --porcelain -> only untracked evidence/ folders
+```
+
+Meaning: every source file on disk is byte-identical to the owner's last
+commit. The previous (Antigravity) agent made NO source changes — see
+../CHANGES_BY_PREVIOUS_AGENT.md for the full audit, including how the
+"151 tests / 6 migrations" baseline maps to commit 45e461d and how the
+owner's commit 451d794 accounts for the 161/7 delta.
+
+## State at END of evidence collection
+
+(see below)
+
+--- FINAL BLOCK (appended after the last evidence run) ---
+
+PENDING
+
+--- FINAL BLOCK, appended 2026-10-20T19:00:21+05:30 after all evidence runs ---
+$ git status --porcelain
+?? evidence/00_handoff_status.md
+?? evidence/01_environment/
+?? evidence/02_tests/
+?? evidence/03_database/
+?? evidence/04_ingestion/
+?? evidence/05_access_control/
+?? evidence/06_agent_pipeline/
+?? evidence/07_evaluation/
+?? evidence/08_charts/
+?? evidence/09_frontend/
+?? evidence/CHANGES_BY_PREVIOUS_AGENT.md
+?? evidence/MANIFEST.md
+?? evidence/README.md
+?? evidence/_quarantine/
+
+$ git diff --stat
+(empty — no tracked file modified)
+
+$ git log -1 --format='%h %ad %s' --date=iso
+451d794 2026-10-20 13:54:17 +0530 Merge remote repository with local project
+
+CONCLUSION: after ~2 hours of evidence collection (server runs, 200+ API calls,
+2 evaluation harness runs, 161-test suites x2, 6 uploads, reindexes), every
+tracked file is still byte-identical to the Step 0 state. The evaluation
+harness rewrote data/evaluation/report.json, which is gitignored (.gitignore:59).
+Only evidence/ (untracked) and gitignored runtime artifacts changed.
+
+--- ADDENDUM 2026-10-21T12:30+05:30 (after the 09e re-capture session: docker+ollama+uvicorn+next start were run) ---
+$ git status --porcelain | grep -v "^?? evidence/" || echo "(no non-evidence changes)"
+(no non-evidence changes)
+$ git diff --stat
+(empty = no tracked file modified)
+
+--- ADDENDUM 2026-10-21T13:20+05:30 ---
+The user explicitly requested an updated PROJECT_DOCUMENTATION.md, so that
+tracked file was edited (documentation only — no code, no config, no tests).
+This is the ONLY tracked-file change in the whole task; recorded here so this
+check stays truthful (the earlier conclusion 'no tracked file modified' was
+true until this user-requested documentation update).
+$ git diff --stat
+ PROJECT_DOCUMENTATION.md                        | 70 ++++++++++++++++++++++---
+ evidence/01_environment/source_change_check.txt |  8 +++
+ 2 files changed, 70 insertions(+), 8 deletions(-)
+
+--- ADDENDUM 2026-10-21T13:45+05:30 ---
+User requested a .gitignore update. The global *.log rule (line 48) was
+silently ignoring 15 evidence run logs referenced by MANIFEST.md/README.md.
+Fix: added '!evidence/**/*.log' under a labelled evidence section.
+Verified with git ls-files --others --ignored: no evidence file remains ignored;
+backend/.env, .venv, frontend/.next, data/evaluation/report.json and
+backend/storage are still ignored. The 15 logs were staged to complete the
+already-staged evidence package. Tracked changes so far: PROJECT_DOCUMENTATION.md
+(user-requested, docs only) and .gitignore (user-requested, +1 rule). No code,
+config, tests, migrations or dependencies were modified.

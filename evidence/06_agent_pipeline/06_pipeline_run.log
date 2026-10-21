@@ -1,0 +1,34 @@
+# CMD (cwd backend): .venv/Scripts/python.exe ../evidence/06_agent_pipeline/_06_pipeline.py    DATE: 2026-10-20T18:27:25+05:30
+=== q1_leave_days: How many days of annual leave are employees entitled to?
+  baseline: HTTP 200 wall=6134ms
+  amm_rag: HTTP 200 wall=201ms conf=None quality=None
+=== q2_remote_days: How many days per week can employees work remotely?
+  baseline: HTTP 200 wall=6568ms
+  amm_rag: HTTP 200 wall=206ms conf=None quality=None
+=== q3_mfa: What is required for remote access authentication?
+  baseline: HTTP 200 wall=5679ms
+  amm_rag: HTTP 200 wall=7102ms conf=None quality=None
+=== q4_revenue: What was the Q3 revenue?
+  baseline: HTTP 200 wall=6054ms
+  amm_rag: HTTP 200 wall=7122ms conf=None quality=None
+=== q5_password: How often must passwords be changed?
+  baseline: HTTP 200 wall=4971ms
+  amm_rag: HTTP 200 wall=169ms conf=None quality=None
+=== q6_carryover: How many days of leave can be carried over to the next year?
+  baseline: HTTP 200 wall=10751ms
+  amm_rag: HTTP 200 wall=164ms conf=None quality=None
+=== q7_contradiction: What is the current annual leave entitlement?
+  baseline: HTTP 200 wall=7237ms
+  amm_rag: HTTP 200 wall=196ms conf=None quality=None
+=== q8_no_evidence: What is the office dress code policy?
+  baseline: HTTP 200 wall=5864ms
+  amm_rag: HTTP 200 wall=5585ms conf=None quality=None
+  wrote 06a_pipeline_results.json
+  wrote 06d_per_question_table.md
+  wrote 06b_langgraph_mermaid.md
+Traceback (most recent call last):
+  File "C:\Users\habee\Desktop\amm-rag-final-v4\evidence\06_agent_pipeline\_06_pipeline.py", line 187, in <module>
+    {"role": m.get("role"), "sequence_index": m.get("sequence_index"),
+             ^^^^^
+AttributeError: 'str' object has no attribute 'get'
+EXIT:1

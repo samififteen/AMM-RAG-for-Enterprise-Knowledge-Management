@@ -1,0 +1,75 @@
+{
+  "note": "First run's 04d recorded embedding_model=null for 4 of 5 docs \u2014 reindex (04i) then showed sentence_transformers for all 5. This file records the live state now, including has_embedding flags.",
+  "documents": [
+    {
+      "file": "financial_report_q3.txt",
+      "doc_id": "4e1594fa-a963-4330-8937-7cab13f838b0",
+      "recorded_chunk_count_1744": 2,
+      "live_chunk_count": 2,
+      "matches_recorded": true,
+      "status": "COMPLETED",
+      "processing_progress": 100,
+      "processing_notes": null,
+      "has_embedding_flags": [
+        true
+      ],
+      "embedding_model": "sentence_transformers:BAAI/bge-small-en-v1.5"
+    },
+    {
+      "file": "hr_leave_policy.txt",
+      "doc_id": "4fbf44ea-fc5e-48ab-9a3b-a134748834ca",
+      "recorded_chunk_count_1744": 3,
+      "live_chunk_count": 3,
+      "matches_recorded": true,
+      "status": "COMPLETED",
+      "processing_progress": 100,
+      "processing_notes": null,
+      "has_embedding_flags": [
+        true
+      ],
+      "embedding_model": "sentence_transformers:BAAI/bge-small-en-v1.5"
+    },
+    {
+      "file": "hr_leave_policy_2024_addendum.txt",
+      "doc_id": "f15f966b-a5ef-4834-8336-da4afd1a03bc",
+      "recorded_chunk_count_1744": 2,
+      "live_chunk_count": 2,
+      "matches_recorded": true,
+      "status": "COMPLETED",
+      "processing_progress": 100,
+      "processing_notes": null,
+      "has_embedding_flags": [
+        true
+      ],
+      "embedding_model": "sentence_transformers:BAAI/bge-small-en-v1.5"
+    },
+    {
+      "file": "it_security_policy.txt",
+      "doc_id": "1d80840d-5894-44ea-a5f6-1dfedf26db5a",
+      "recorded_chunk_count_1744": 2,
+      "live_chunk_count": 2,
+      "matches_recorded": true,
+      "status": "COMPLETED",
+      "processing_progress": 100,
+      "processing_notes": null,
+      "has_embedding_flags": [
+        true
+      ],
+      "embedding_model": "sentence_transformers:BAAI/bge-small-en-v1.5"
+    },
+    {
+      "file": "remote_work_policy.txt",
+      "doc_id": "56a63b86-5825-447f-b639-aef8af772cdc",
+      "recorded_chunk_count_1744": 2,
+      "live_chunk_count": 2,
+      "matches_recorded": true,
+      "status": "COMPLETED",
+      "processing_progress": 100,
+      "processing_notes": null,
+      "has_embedding_flags": [
+        true
+      ],
+      "embedding_model": "sentence_transformers:BAAI/bge-small-en-v1.5"
+    }
+  ]
+}

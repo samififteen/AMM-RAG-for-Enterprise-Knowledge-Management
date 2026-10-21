@@ -1,0 +1,250 @@
+[
+  {
+    "file": "table_report.pdf",
+    "note": "PDF with drawn table",
+    "upload_status_code": 201,
+    "upload_body": {
+      "id": "8688bd0a-9742-4178-8b70-fd0e522e1a5d",
+      "file_name": "table_report.pdf",
+      "file_type": "pdf",
+      "modality": null,
+      "status": "UPLOADED",
+      "processing_progress": 0,
+      "processing_stage": "Queued for processing",
+      "error_message": null,
+      "processing_notes": null,
+      "owner_id": "b4e23032-ff5c-4686-8aca-f83a3e34bcf2",
+      "created_at": "2026-10-20T12:45:26.498291Z",
+      "updated_at": "2026-10-20T12:45:26.520732Z"
+    },
+    "final_status": "COMPLETED",
+    "doc_modality": "text",
+    "processing_notes": null,
+    "error_message": null,
+    "processing_progress": 100,
+    "chunk_count": 2,
+    "chunk_modalities": [
+      "table",
+      "text"
+    ],
+    "provenance_sample": [
+      {
+        "modality": "text",
+        "page_number": 1
+      },
+      {
+        "modality": "table",
+        "page_number": 1
+      }
+    ],
+    "sample_chunks_100chars": [
+      "Quarter\nRevenue\nGrowth\nQ1\n$1.2M\n+4%\nQ2\n$1.4M\n+17%\nQ3\n$1.6M\n+14%",
+      "Quarter | Revenue | Growth\nQ1 | $1.2M | +4%\nQ2 | $1.4M | +17%\nQ3 | $1.6M | +14%"
+    ],
+    "embedding_model": "sentence_transformers:BAAI/bge-small-en-v1.5"
+  },
+  {
+    "file": "expense_limits.docx",
+    "note": "DOCX with table",
+    "upload_status_code": 201,
+    "upload_body": {
+      "id": "dd182602-a392-42a3-a957-307ff25c96e4",
+      "file_name": "expense_limits.docx",
+      "file_type": "docx",
+      "modality": null,
+      "status": "UPLOADED",
+      "processing_progress": 0,
+      "processing_stage": "Queued for processing",
+      "error_message": null,
+      "processing_notes": null,
+      "owner_id": "b4e23032-ff5c-4686-8aca-f83a3e34bcf2",
+      "created_at": "2026-10-20T12:46:05.532695Z",
+      "updated_at": "2026-10-20T12:46:05.546740Z"
+    },
+    "final_status": "COMPLETED",
+    "doc_modality": "text",
+    "processing_notes": null,
+    "error_message": null,
+    "processing_progress": 100,
+    "chunk_count": 1,
+    "chunk_modalities": [
+      "table"
+    ],
+    "provenance_sample": [
+      {
+        "modality": "table",
+        "section": "Expense Approval Limits"
+      }
+    ],
+    "sample_chunks_100chars": [
+      "Role | Limit | Approval\nEmployee | $500 | Team lead\nManager | $5000 | Director"
+    ],
+    "embedding_model": "sentence_transformers:BAAI/bge-small-en-v1.5"
+  },
+  {
+    "file": "security_awareness.pptx",
+    "note": "PPTX with speaker notes",
+    "upload_status_code": 201,
+    "upload_body": {
+      "id": "9ab81f6e-6dec-4b76-af23-0527686b9298",
+      "file_name": "security_awareness.pptx",
+      "file_type": "pptx",
+      "modality": null,
+      "status": "UPLOADED",
+      "processing_progress": 0,
+      "processing_stage": "Queued for processing",
+      "error_message": null,
+      "processing_notes": null,
+      "owner_id": "b4e23032-ff5c-4686-8aca-f83a3e34bcf2",
+      "created_at": "2026-10-20T12:46:07.645629Z",
+      "updated_at": "2026-10-20T12:46:07.659072Z"
+    },
+    "final_status": "COMPLETED",
+    "doc_modality": "presentation",
+    "processing_notes": null,
+    "error_message": null,
+    "processing_progress": 100,
+    "chunk_count": 2,
+    "chunk_modalities": [
+      "presentation",
+      "text"
+    ],
+    "provenance_sample": [
+      {
+        "modality": "presentation",
+        "slide_number": 1,
+        "section": "Security Awareness"
+      },
+      {
+        "modality": "text",
+        "slide_number": 1,
+        "section": "Speaker Notes"
+      }
+    ],
+    "sample_chunks_100chars": [
+      "Security Awareness\nPhishing remains the top attack vector",
+      "Speaker note: mention the June phishing simulation results here."
+    ],
+    "embedding_model": "sentence_transformers:BAAI/bge-small-en-v1.5"
+  },
+  {
+    "file": "budget_2026.xlsx",
+    "note": "XLSX, 2 sheets",
+    "upload_status_code": 201,
+    "upload_body": {
+      "id": "4eeb90b8-e97d-4d1d-bf60-7559f80ffe62",
+      "file_name": "budget_2026.xlsx",
+      "file_type": "xlsx",
+      "modality": null,
+      "status": "UPLOADED",
+      "processing_progress": 0,
+      "processing_stage": "Queued for processing",
+      "error_message": null,
+      "processing_notes": null,
+      "owner_id": "b4e23032-ff5c-4686-8aca-f83a3e34bcf2",
+      "created_at": "2026-10-20T12:46:09.752765Z",
+      "updated_at": "2026-10-20T12:46:09.766569Z"
+    },
+    "final_status": "COMPLETED",
+    "doc_modality": "spreadsheet",
+    "processing_notes": null,
+    "error_message": null,
+    "processing_progress": 100,
+    "chunk_count": 2,
+    "chunk_modalities": [
+      "spreadsheet"
+    ],
+    "provenance_sample": [
+      {
+        "modality": "spreadsheet",
+        "sheet_name": "Budget",
+        "cell_range": "A1:C3"
+      },
+      {
+        "modality": "spreadsheet",
+        "sheet_name": "Headcount",
+        "cell_range": "A1:B2"
+      }
+    ],
+    "sample_chunks_100chars": [
+      "Dept | FY | Amount\nEngineering | 2026 | 1200000\nSales | 2026 | 800000",
+      "Dept | Headcount\nEngineering | 24"
+    ],
+    "embedding_model": "sentence_transformers:BAAI/bge-small-en-v1.5"
+  },
+  {
+    "file": "visitor_notice.png",
+    "note": "PNG with text (OCR)",
+    "upload_status_code": 201,
+    "upload_body": {
+      "id": "c7036d2b-a575-4fdb-a72f-7d54c1f639ae",
+      "file_name": "visitor_notice.png",
+      "file_type": "png",
+      "modality": null,
+      "status": "UPLOADED",
+      "processing_progress": 0,
+      "processing_stage": "Queued for processing",
+      "error_message": null,
+      "processing_notes": null,
+      "owner_id": "b4e23032-ff5c-4686-8aca-f83a3e34bcf2",
+      "created_at": "2026-10-20T12:46:11.859900Z",
+      "updated_at": "2026-10-20T12:46:11.872099Z"
+    },
+    "final_status": "COMPLETED",
+    "doc_modality": "image",
+    "processing_notes": null,
+    "error_message": null,
+    "processing_progress": 100,
+    "chunk_count": 1,
+    "chunk_modalities": [
+      "image"
+    ],
+    "provenance_sample": [
+      {
+        "modality": "image"
+      }
+    ],
+    "sample_chunks_100chars": [
+      "NOTICE: Visitors must sign in at reception"
+    ],
+    "embedding_model": "sentence_transformers:BAAI/bge-small-en-v1.5"
+  },
+  {
+    "file": "scanned_notice.pdf",
+    "note": "scanned-style PDF (no text layer) -> OCR",
+    "upload_status_code": 201,
+    "upload_body": {
+      "id": "2e9133e5-d537-4e1e-9404-d97fef47cc4c",
+      "file_name": "scanned_notice.pdf",
+      "file_type": "pdf",
+      "modality": null,
+      "status": "UPLOADED",
+      "processing_progress": 0,
+      "processing_stage": "Queued for processing",
+      "error_message": null,
+      "processing_notes": null,
+      "owner_id": "b4e23032-ff5c-4686-8aca-f83a3e34bcf2",
+      "created_at": "2026-10-20T12:46:13.971694Z",
+      "updated_at": "2026-10-20T12:46:13.985038Z"
+    },
+    "final_status": "COMPLETED",
+    "doc_modality": "scanned_document",
+    "processing_notes": "1 of 1 page(s) had no embedded text and were OCR'd.",
+    "error_message": null,
+    "processing_progress": 100,
+    "chunk_count": 1,
+    "chunk_modalities": [
+      "scanned_document"
+    ],
+    "provenance_sample": [
+      {
+        "modality": "scanned_document",
+        "page_number": 1
+      }
+    ],
+    "sample_chunks_100chars": [
+      "NOTICE: Visitors must sign in at reception"
+    ],
+    "embedding_model": "sentence_transformers:BAAI/bge-small-en-v1.5"
+  }
+]

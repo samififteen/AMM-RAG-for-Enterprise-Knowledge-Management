@@ -1,0 +1,24 @@
+# CMD (cwd frontend): node ../evidence/09_frontend/_09_screenshots.js    DATE: 2026-10-20T18:41:45+05:30
+09a_login.png
+09b_register.png
+09c_documents.png
+09d_chat_withheld.png
+09e_chat_evidence_panel.png
+09f_chat_real_answer.png
+09g_admin.png
+all screenshots written
+EXIT:0
+
+# CMD (cwd frontend): node ../evidence/09_frontend/_09e_panel.js    DATE: 2026-10-21T12:23+05:30
+RE-RUN of 09e only (09a-09d, 09f, 09g untouched, hashes unchanged).
+Reason: in the first run the selector `.card.cursor-pointer` matched 0 elements
+(the assistant bubble has no `card` class), so the click never fired and 09e was
+byte-identical to 09d (sha 40589060...). The duplicate is kept at
+../_quarantine/09e_chat_evidence_panel_DUPLICATE_OF_09d.png.
+New 09e sha256: 4d44d238099a873ff12251ed977ce9740e186576d694c5b6de548c7154699003
+Stack for this run: docker (postgres:5433, qdrant:6333, redis), ollama llama3.1,
+uvicorn :8000, next start :3000. 2 queries sent (leave-policy withheld +
+MFA real answer), then the FIRST answer bubble was clicked and its panel captured.
+OCR check: panel text "Why this answer? / Low confidence 63% / Contradictions
+detected: ... 20 day(s) ... 15 day(s)" present together with the second answer.
+EXIT:0

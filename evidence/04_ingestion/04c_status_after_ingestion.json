@@ -1,0 +1,72 @@
+{
+  "financial_report_q3.txt": {
+    "id": "4e1594fa-a963-4330-8937-7cab13f838b0",
+    "file_name": "financial_report_q3.txt",
+    "file_type": "txt",
+    "modality": "text",
+    "status": "COMPLETED",
+    "processing_progress": 100,
+    "processing_stage": "Completed",
+    "error_message": null,
+    "processing_notes": "Embeddings could not be generated: Could not load embedding model 'BAAI/bge-small-en-v1.5'. This usually means it isn't cached locally and there's no network access to download it from Hugging Face Hub. Either allow outbound access to huggingface.co, pre-download the model into ~/.cache/huggingface, or set EMBEDDING_PROVIDER=local_hash for offline use. Underlying error: Cannot copy out of meta tensor; no data! Please use torch.nn.Module.to_empty() instead of torch.nn.Module.to() when moving module from meta to a different device.",
+    "owner_id": "b4e23032-ff5c-4686-8aca-f83a3e34bcf2",
+    "created_at": "2026-10-20T12:13:47.299024Z",
+    "updated_at": "2026-10-20T12:14:08.871846Z"
+  },
+  "hr_leave_policy.txt": {
+    "id": "4fbf44ea-fc5e-48ab-9a3b-a134748834ca",
+    "file_name": "hr_leave_policy.txt",
+    "file_type": "txt",
+    "modality": "text",
+    "status": "COMPLETED",
+    "processing_progress": 100,
+    "processing_stage": "Completed",
+    "error_message": null,
+    "processing_notes": "Embeddings could not be generated: Could not load embedding model 'BAAI/bge-small-en-v1.5'. This usually means it isn't cached locally and there's no network access to download it from Hugging Face Hub. Either allow outbound access to huggingface.co, pre-download the model into ~/.cache/huggingface, or set EMBEDDING_PROVIDER=local_hash for offline use. Underlying error: Cannot copy out of meta tensor; no data! Please use torch.nn.Module.to_empty() instead of torch.nn.Module.to() when moving module from meta to a different device.",
+    "owner_id": "b4e23032-ff5c-4686-8aca-f83a3e34bcf2",
+    "created_at": "2026-10-20T12:13:47.395413Z",
+    "updated_at": "2026-10-20T12:14:08.885990Z"
+  },
+  "hr_leave_policy_2024_addendum.txt": {
+    "id": "f15f966b-a5ef-4834-8336-da4afd1a03bc",
+    "file_name": "hr_leave_policy_2024_addendum.txt",
+    "file_type": "txt",
+    "modality": "text",
+    "status": "COMPLETED",
+    "processing_progress": 100,
+    "processing_stage": "Completed",
+    "error_message": null,
+    "processing_notes": "Embeddings could not be generated: Could not load embedding model 'BAAI/bge-small-en-v1.5'. This usually means it isn't cached locally and there's no network access to download it from Hugging Face Hub. Either allow outbound access to huggingface.co, pre-download the model into ~/.cache/huggingface, or set EMBEDDING_PROVIDER=local_hash for offline use. Underlying error: Cannot copy out of meta tensor; no data! Please use torch.nn.Module.to_empty() instead of torch.nn.Module.to() when moving module from meta to a different device.",
+    "owner_id": "b4e23032-ff5c-4686-8aca-f83a3e34bcf2",
+    "created_at": "2026-10-20T12:13:47.465083Z",
+    "updated_at": "2026-10-20T12:14:08.420399Z"
+  },
+  "it_security_policy.txt": {
+    "id": "1d80840d-5894-44ea-a5f6-1dfedf26db5a",
+    "file_name": "it_security_policy.txt",
+    "file_type": "txt",
+    "modality": "text",
+    "status": "COMPLETED",
+    "processing_progress": 100,
+    "processing_stage": "Completed",
+    "error_message": null,
+    "processing_notes": "Embeddings could not be generated: Could not load embedding model 'BAAI/bge-small-en-v1.5'. This usually means it isn't cached locally and there's no network access to download it from Hugging Face Hub. Either allow outbound access to huggingface.co, pre-download the model into ~/.cache/huggingface, or set EMBEDDING_PROVIDER=local_hash for offline use. Underlying error: Cannot copy out of meta tensor; no data! Please use torch.nn.Module.to_empty() instead of torch.nn.Module.to() when moving module from meta to a different device.",
+    "owner_id": "b4e23032-ff5c-4686-8aca-f83a3e34bcf2",
+    "created_at": "2026-10-20T12:13:47.533420Z",
+    "updated_at": "2026-10-20T12:14:09.318933Z"
+  },
+  "remote_work_policy.txt": {
+    "id": "56a63b86-5825-447f-b639-aef8af772cdc",
+    "file_name": "remote_work_policy.txt",
+    "file_type": "txt",
+    "modality": "text",
+    "status": "COMPLETED",
+    "processing_progress": 100,
+    "processing_stage": "Completed",
+    "error_message": null,
+    "processing_notes": null,
+    "owner_id": "b4e23032-ff5c-4686-8aca-f83a3e34bcf2",
+    "created_at": "2026-10-20T12:13:48.084974Z",
+    "updated_at": "2026-10-20T12:14:09.390282Z"
+  }
+}

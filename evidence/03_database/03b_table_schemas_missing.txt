@@ -1,0 +1,54 @@
+                                                      Table "public.messages"
+      Column      |           Type           | Collation | Nullable | Default | Storage  | Compression | Stats target | Description 
+------------------+--------------------------+-----------+----------+---------+----------+-------------+--------------+-------------
+ id               | uuid                     |           | not null |         | plain    |             |              | 
+ conversation_id  | uuid                     |           | not null |         | plain    |             |              | 
+ role             | character varying(20)    |           | not null |         | extended |             |              | 
+ content          | text                     |           | not null |         | extended |             |              | 
+ confidence_score | double precision         |           |          |         | plain    |             |              | 
+ created_at       | timestamp with time zone |           | not null | now()   | plain    |             |              | 
+ sequence_index   | integer                  |           | not null |         | plain    |             |              | 
+ citations        | jsonb                    |           |          |         | extended |             |              | 
+ pipeline         | character varying(50)    |           |          |         | extended |             |              | 
+Indexes:
+    "messages_pkey" PRIMARY KEY, btree (id)
+Foreign-key constraints:
+    "messages_conversation_id_fkey" FOREIGN KEY (conversation_id) REFERENCES conversations(id) ON DELETE CASCADE
+Referenced by:
+    TABLE "feedback" CONSTRAINT "feedback_message_id_fkey" FOREIGN KEY (message_id) REFERENCES messages(id) ON DELETE CASCADE
+Access method: heap
+
+                                                   Table "public.verification_results"
+        Column         |           Type           | Collation | Nullable | Default | Storage  | Compression | Stats target | Description 
+-----------------------+--------------------------+-----------+----------+---------+----------+-------------+--------------+-------------
+ id                    | uuid                     |           | not null |         | plain    |             |              | 
+ query_log_id          | uuid                     |           | not null |         | plain    |             |              | 
+ evidence_quality      | character varying(20)    |           |          |         | extended |             |              | 
+ contradictions        | character varying[]      |           |          |         | extended |             |              | 
+ supporting_source_ids | character varying[]      |           |          |         | extended |             |              | 
+ verification_reason   | text                     |           |          |         | extended |             |              | 
+ created_at            | timestamp with time zone |           | not null | now()   | plain    |             |              | 
+Indexes:
+    "verification_results_pkey" PRIMARY KEY, btree (id)
+    "verification_results_query_log_id_key" UNIQUE CONSTRAINT, btree (query_log_id)
+Foreign-key constraints:
+    "verification_results_query_log_id_fkey" FOREIGN KEY (query_log_id) REFERENCES query_logs(id) ON DELETE CASCADE
+Access method: heap
+
+                                                 Table "public.agent_executions"
+     Column     |           Type           | Collation | Nullable | Default | Storage  | Compression | Stats target | Description 
+----------------+--------------------------+-----------+----------+---------+----------+-------------+--------------+-------------
+ id             | uuid                     |           | not null |         | plain    |             |              | 
+ query_log_id   | uuid                     |           | not null |         | plain    |             |              | 
+ agent_name     | character varying(100)   |           | not null |         | extended |             |              | 
+ status         | character varying(20)    |           | not null |         | extended |             |              | 
+ latency_ms     | integer                  |           |          |         | plain    |             |              | 
+ output_summary | jsonb                    |           |          |         | extended |             |              | 
+ error_message  | text                     |           |          |         | extended |             |              | 
+ created_at     | timestamp with time zone |           | not null | now()   | plain    |             |              | 
+Indexes:
+    "agent_executions_pkey" PRIMARY KEY, btree (id)
+Foreign-key constraints:
+    "agent_executions_query_log_id_fkey" FOREIGN KEY (query_log_id) REFERENCES query_logs(id) ON DELETE CASCADE
+Access method: heap
+

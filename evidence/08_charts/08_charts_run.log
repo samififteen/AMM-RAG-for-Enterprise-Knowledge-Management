@@ -1,0 +1,7 @@
+# CMD (cwd backend): .venv/Scripts/python.exe ../evidence/08_charts/make_charts.py    DATE: 2026-10-20T18:54:18+05:30  (rerun after regex fix for the trailing period in verification_reason)
+wrote 08a_real_metrics.png (200 dpi) + 08a_real_metrics.svg
+wrote 08b_proxy_metrics.png (200 dpi) + 08b_proxy_metrics.svg
+wrote 08c_confidence_per_question.png (200 dpi) + 08c_confidence_per_question.svg
+wrote 08d_confidence_signal_breakdown.png (200 dpi) + 08d_confidence_signal_breakdown.svg
+wrote 08e_latency_per_question.png (200 dpi) + 08e_latency_per_question.svg
+EXIT:0

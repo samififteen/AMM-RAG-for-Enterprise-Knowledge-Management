@@ -1,0 +1,207 @@
+{
+  "conversation_id": "e53dc190-ade4-4325-9952-4b5bac1d2b86",
+  "list_status": 200,
+  "listed": [
+    {
+      "id": "3fa6fb9f-740f-422c-b92d-b137fcbb2d61",
+      "title": "What is the office dress code policy?",
+      "created_at": "2026-10-20T12:58:29.179125Z"
+    },
+    {
+      "id": "4d0bfff2-97c9-496c-8c2b-0cd9cd0c0f1e",
+      "title": "What is the current annual leave entitlement?",
+      "created_at": "2026-10-20T12:58:21.720713Z"
+    },
+    {
+      "id": "d1a13341-8e7b-4daf-91d4-e57418b69cac",
+      "title": "How many days of leave can be carried over to the next year?",
+      "created_at": "2026-10-20T12:58:10.817722Z"
+    },
+    {
+      "id": "6313e776-a929-4265-a2f3-9687759cfad6",
+      "title": "How often must passwords be changed?",
+      "created_at": "2026-10-20T12:58:05.662822Z"
+    },
+    {
+      "id": "d98081eb-5f89-48f9-94d7-8c4b4b52743b",
+      "title": "What was the Q3 revenue?",
+      "created_at": "2026-10-20T12:57:52.483882Z"
+    },
+    {
+      "id": "2b0e28b2-c9f5-45ea-8fad-776711ebfcba",
+      "title": "What is required for remote access authentication?",
+      "created_at": "2026-10-20T12:57:39.704358Z"
+    },
+    {
+      "id": "bf78313c-98c2-47e5-a58f-a83ce8ca5b4d",
+      "title": "How many days per week can employees work remotely?",
+      "created_at": "2026-10-20T12:57:32.947703Z"
+    },
+    {
+      "id": "e53dc190-ade4-4325-9952-4b5bac1d2b86",
+      "title": "How many days of annual leave are employees entitled to?",
+      "created_at": "2026-10-20T12:57:32.746481Z"
+    },
+    {
+      "id": "09907fd2-c776-4bd0-bd45-824a24b2f952",
+      "title": "How many days of annual leave are employees entitled to?",
+      "created_at": "2026-10-20T12:57:26.590021Z"
+    },
+    {
+      "id": "a297ce5a-6384-43ee-88f1-d79a6cb7bd67",
+      "title": "How many days of annual leave are employees entitled to?",
+      "created_at": "2026-10-20T12:18:57.404534Z"
+    },
+    {
+      "id": "17f2e8a0-8fee-48b2-a2cb-5c91c585c166",
+      "title": "How many days of annual leave are employees entitled to?",
+      "created_at": "2026-10-20T12:18:35.030226Z"
+    }
+  ],
+  "get_status": 200,
+  "conversation_title": "How many days of annual leave are employees entitled to?",
+  "message_count_before_followup": 16,
+  "messages_before_followup": [
+    {
+      "role": "user",
+      "pipeline": null,
+      "confidence_score": null,
+      "n_citations": 0,
+      "content_80": "How many days of annual leave are employees entitled to?"
+    },
+    {
+      "role": "assistant",
+      "pipeline": "amm_rag",
+      "confidence_score": 0.6309710380919918,
+      "n_citations": 0,
+      "content_80": "Confidence is too low to answer definitively, in part because the available sour"
+    },
+    {
+      "role": "user",
+      "pipeline": null,
+      "confidence_score": null,
+      "n_citations": 0,
+      "content_80": "How many days per week can employees work remotely?"
+    },
+    {
+      "role": "assistant",
+      "pipeline": "amm_rag",
+      "confidence_score": 0.5958937426896352,
+      "n_citations": 0,
+      "content_80": "Confidence is too low to answer definitively, in part because the available sour"
+    },
+    {
+      "role": "user",
+      "pipeline": null,
+      "confidence_score": null,
+      "n_citations": 0,
+      "content_80": "What is required for remote access authentication?"
+    },
+    {
+      "role": "assistant",
+      "pipeline": "amm_rag",
+      "confidence_score": 0.7575627226675887,
+      "n_citations": 10,
+      "content_80": "According to [1] it_security_policy.txt \u2014 Paragraph 2, all remote access to comp"
+    },
+    {
+      "role": "user",
+      "pipeline": null,
+      "confidence_score": null,
+      "n_citations": 0,
+      "content_80": "What was the Q3 revenue?"
+    },
+    {
+      "role": "assistant",
+      "pipeline": "amm_rag",
+      "confidence_score": 0.7728869687570825,
+      "n_citations": 4,
+      "content_80": "According to [1] table_report.pdf \u2014 Page 1, the Q3 revenue was $1.6M with a grow"
+    },
+    {
+      "role": "user",
+      "pipeline": null,
+      "confidence_score": null,
+      "n_citations": 0,
+      "content_80": "How often must passwords be changed?"
+    },
+    {
+      "role": "assistant",
+      "pipeline": "amm_rag",
+      "confidence_score": 0.6324246301186417,
+      "n_citations": 0,
+      "content_80": "Confidence is too low to answer definitively, in part because the available sour"
+    },
+    {
+      "role": "user",
+      "pipeline": null,
+      "confidence_score": null,
+      "n_citations": 0,
+      "content_80": "How many days of leave can be carried over to the next year?"
+    },
+    {
+      "role": "assistant",
+      "pipeline": "amm_rag",
+      "confidence_score": 0.6168372102370799,
+      "n_citations": 0,
+      "content_80": "Confidence is too low to answer definitively, in part because the available sour"
+    },
+    {
+      "role": "user",
+      "pipeline": null,
+      "confidence_score": null,
+      "n_citations": 0,
+      "content_80": "What is the current annual leave entitlement?"
+    },
+    {
+      "role": "assistant",
+      "pipeline": "amm_rag",
+      "confidence_score": 0.6197522629956401,
+      "n_citations": 0,
+      "content_80": "Confidence is too low to answer definitively, in part because the available sour"
+    },
+    {
+      "role": "user",
+      "pipeline": null,
+      "confidence_score": null,
+      "n_citations": 0,
+      "content_80": "What is the office dress code policy?"
+    },
+    {
+      "role": "assistant",
+      "pipeline": "amm_rag",
+      "confidence_score": 0.8651470917389985,
+      "n_citations": 5,
+      "content_80": "What's missing. The provided context does not include any information about the "
+    }
+  ],
+  "followup": {
+    "http": 200,
+    "answer_200": "Confidence is too low to answer definitively, in part because the available sources conflict:\n- Regarding annual, leave: hr_leave_policy_2024_addendum.txt states 15 day(s) while hr_leave_policy.txt st",
+    "n_citations": 0,
+    "confidence_score": 0.6386516017952365,
+    "route": "safe_fallback"
+  },
+  "message_count_after_followup": 18,
+  "sequence_index_order": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "other_user_get_status": 404
+}

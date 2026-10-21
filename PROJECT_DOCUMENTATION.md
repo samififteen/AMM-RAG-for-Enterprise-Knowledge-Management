@@ -8,6 +8,7 @@
 | **Based on** | Direct inspection of source code, configuration files, dependencies, tests, and the project README |
 | **Project root** | `amm-rag-final-v4/` |
 | **Status** | Functional full-stack application — see [§13 Limitations](#13-limitations-and-future-enhancements) for what is implemented vs. planned |
+| **Validation** | 161-test suite passes against real PostgreSQL + Qdrant; live evidence recorded in `evidence/` (`evidence/MANIFEST.md` lists every artifact with its producing command, timestamp and SHA-256) — see [§12.6](#126-recorded-evidence-evidence) |
 
 ### Contents
 
@@ -338,9 +339,9 @@ amm-rag-final-v4/
 │       ├── api/                 # HTTP layer
 │       │   ├── routes.py        # Aggregates all routers under prefix /api
 │       │   ├── health.py        # GET /api/health
-│       │   ├── auth.py          # register / login / me / logout
-│       │   ├── documents.py     # upload, list, get, chunks, delete, reindex, permissions
-│       │   ├── search.py        # POST /api/search (raw retrieval)│   │   ├── chat.py          # query, explain (LLM), conversations list/get/delete
+│       │   ├── auth.py          # register / login / me / logout│   │   ├── documents.py     # upload, list, get, chunks, delete, reindex, permissions
+│   │   ├── search.py        # POST /api/search (raw retrieval)
+│   │   ├── chat.py          # query, explain (LLM), conversations list/get/delete
 │       │   ├── admin.py         # users, role patch, roles, stats
 │       │   └── deps.py          # current_user (JWT), require_role()
 │       ├── agents/              # LangGraph multi-agent pipeline
@@ -368,8 +369,8 @@ amm-rag-final-v4/
 │       ├── schemas/             # Pydantic request/response models: auth, document,
 │       │                        #   search, chat, admin
 │       ├── services/
-│       │   ├── auth_service.py      # Register/login/role logic
-│       │   ├── document_service.py  # Visibility policy, grants, listing│   │   ├── extraction_service.py# Background task: UPLOADED→PROCESSING→COMPLETED/FAILED,
+│       │   ├── auth_service.py      # Register/login/role logic│   │   ├── document_service.py  # Visibility policy, grants, listing
+│   │   ├── extraction_service.py # Background task: UPLOADED→PROCESSING→COMPLETED/FAILED,
 │   │   │                        #   publishing progress % + stage at each phase
 │       │   ├── chat_service.py      # Conversation/message persistence, ownership 404s
 │       │   ├── admin_service.py     # Stats aggregation, user/role admin
@@ -597,7 +598,7 @@ immediately searchable, not just visible in listings. Revocation mirrors it.
 | `app/ingestion/pipeline.py` | `file_type → extractor` dispatch table (one line to add a format) | extractors/* |
 | `app/ingestion/chunking.py` | Word/line-boundary re-chunking ≤1000 chars, 150 overlap | — |
 | `app/ingestion/ocr.py` | Tesseract wrapper; `OCR_ENABLED` gate | tesseract binary |
-| `app/evaluation/` | Harness: ingest 5 sample docs, run 8 questions through both pipelines, write `report.json`/`report.md` | everything above |
+| `app/evaluation/` | Harness: ingest 5 sample docs, run 8 questions through both pipelines, write `report.json`/`report.md`. **Warning:** each run deletes and re-ingests *the evaluation user's* documents (DB rows + Qdrant points); other users' documents are untouched, and `data/evaluation/report.json` is gitignored | everything above |
 | `app/api/deps.py` | `current_user` (JWT decode) and `require_role(*roles)` FastAPI dependencies | security, models |
 
 ### 7.2 Frontend modules
@@ -667,7 +668,7 @@ python -m venv .venv            # first run only (already present in this checko
 source .venv/bin/activate
 
 pip install -r requirements.txt # first run only
-alembic upgrade head            # creates 14 tables + seeds the 6 starter roles
+alembic upgrade head            # creates 14 app tables (+ alembic_version = 15 in psql \dt) + seeds the 6 starter roles
 uvicorn app.main:app --reload
 ```
 
@@ -1089,6 +1090,35 @@ content; un-downloadable embedding models still store chunks with explanatory
 notes. Tests exist for the infra-failure-vs-empty-result distinction
 (`test_agents.py`).
 
+### 12.6 Recorded evidence (`evidence/`)
+
+A fully reproducible evidence collection lives in `evidence/` (118 files;
+`evidence/MANIFEST.md` lists each file's purpose, the exact command that
+produced it, its timestamp and its SHA-256; `evidence/README.md` carries the
+honest limits; defective artifacts from an earlier attempt are kept in
+`evidence/_quarantine/` with explanations). Everything below was produced by
+commands actually run against this code on 2026-10-20/21 with the **real
+providers** (`sentence_transformers` + `BAAI/bge-small-en-v1.5` embeddings,
+`ollama:llama3.1`) unless stated otherwise:
+
+| Area | Recorded result | Artifact |
+|---|---|---|
+| Test suite | 161 passed, exit 0 (final recount matches) | `evidence/02_tests/` |
+| Database | 7 migrations, head `e3f1a2b4c5d6`; 14 app tables; 6 seeded roles; real rows sampled after pipeline runs | `evidence/03_database/` |
+| Ingestion | 7/7 accepted format categories reached `COMPLETED` with chunks; OCR proof (pixel-only text became searchable chunks); validation rejects: 400 bad extension, 400 empty, FAILED content mismatch, 413 oversized | `evidence/04_ingestion/` |
+| Access control | grant → searchable → revoke proven end-to-end; Qdrant `allowed_roles` payload `[] → ["EMPLOYEE"] → []`; MANAGER gets 403 on delete/reindex/grant; non-admin gets 403 on `/api/admin/users` | `evidence/05_access_control/` |
+| Agent pipeline | All confidence routes reached live: **high (0.865)**, **medium retry** (`top_k` 5→10, `attempts: 2`), **safe_fallback** (~200 ms, no LLM call); the leave-policy contradiction (20 vs 15 days) was flagged and disclosed; the compiled graph was exported via `get_graph().draw_mermaid()` | `evidence/06_agent_pipeline/` |
+| Evaluation (2 consecutive runs) | REAL metrics bit-for-bit identical across runs; **baseline 0.500 / 0.875 / 0.500 vs AMM-RAG 0.291 / 0.750 / 0.291** (precision / recall@3 / citation correctness) | `evidence/07_evaluation/` |
+| DB pool stress | 25 concurrent `GET /api/documents`: **25/25 succeeded**, avg 2,614 ms, peak 2,806 ms | `evidence/10_figures/10a_db_stress.json` |
+| Chunking | 1,758 live chunks, max 999 chars ≤ the configured 1000-char limit, 0 over limit | `evidence/10_figures/10b_chunk_sizes.json` |
+| Frontend | 7 Playwright screenshots against the production build, content verified by OCR — including the withheld-answer screen that discloses the 20-vs-15-day contradiction in the UI | `evidence/09_frontend/` |
+| Paper figures | fig1–fig5 (PNG 200 dpi + SVG), built from the saved JSON by `evidence/10_figures/make_figures.py` | `evidence/10_figures/` |
+
+The provider note matters when citing these numbers: with the offline
+stand-ins (`local_hash` + `template`) AMM-RAG outscores baseline on the REAL
+retrieval metrics; with the real providers the ordering flips (§13.1.15).
+Both results are recorded; neither is hidden.
+
 ---
 
 ## 13. Limitations and Future Enhancements
@@ -1133,6 +1163,25 @@ notes. Tests exist for the infra-failure-vs-empty-result distinction
     spinner rather than streaming tokens, and nothing is cached server-side
     (the frontend only caches per message). Streaming and/or a server-side
     cache would improve perceived latency.
+14. **No minimum-similarity threshold in retrieval.** Qdrant's
+    nearest-neighbour search always returns `top_k` chunks, however off-topic.
+    Demonstrated live: the "office dress code" question — a topic absent from
+    every ingested document — reached confidence **0.865 (high)** and was
+    answered from confidently-scored but irrelevant chunks
+    (`evidence/06_agent_pipeline/06d_per_question_table.md`). The evaluation
+    harness catches this case (it expects zero citations); the API itself does
+    not refuse. A similarity floor or an evidence-coverage sanity check would
+    close it.
+15. **With real providers, the adaptive pipeline trades retrieval precision
+    for safety.** Across two full evaluation runs with real embeddings + LLM,
+    baseline beat AMM-RAG on the REAL retrieval metrics (precision 0.500 vs
+    0.291, recall@3 0.875 vs 0.750, citation correctness 0.500 vs 0.291 —
+    identical in both runs). The mechanism is visible in the per-case data: the
+    medium-confidence retry widens `top_k` 5→10 (more off-target chunks in the
+    scored set) and the confidence gate withholds the contradiction-heavy
+    answers (counted as misses by retrieval recall). The earlier
+    offline-provider ordering was the opposite; both are recorded in
+    `evidence/07_evaluation/07c_reproducibility.md`.
 
 ### 13.2 Future enhancements (realistic, prioritized)
 
@@ -1147,6 +1196,8 @@ notes. Tests exist for the infra-failure-vs-empty-result distinction
 | 7 | CI workflow (pytest + tsc + eslint + build) | All commands already exit cleanly |
 | 8 | Architecture diagrams in `docs/` | Folder already reserved |
 | 9 | Feedback loop (`feedback` table exists, unused) | Endpoints/UI on top of an existing schema |
+| 10 | Minimum-similarity threshold in Qdrant retrieval | Direct fix for the no-evidence-answer finding (§13.1.14); one config knob + one filter clause |
+| 11 | Re-tune the widened-retry strategy | The `top_k`×2 retry lowers precision with real embeddings (§13.1.15); alternatives include re-ranking instead of widening |
 
 ---
 
@@ -1177,4 +1228,7 @@ repository or executed on this machine (health checks, migrations, test
 suite, frontend gates, and live browser flows). Known gaps — unverified
 full-stack Docker build, missing LICENSE/CI, empty placeholder folders, and
 README test-count drift — are stated explicitly in §13 rather than glossed
-over. Planned features are labelled as planned throughout §10.3.
+over. Planned features are labelled as planned throughout §10.3. The full
+recorded proof — every command, its raw output, and file hashes — lives in
+`evidence/` (118 files with a SHA-256 manifest), including the unflattering
+results (§13.1.14–15), which are reported rather than hidden.

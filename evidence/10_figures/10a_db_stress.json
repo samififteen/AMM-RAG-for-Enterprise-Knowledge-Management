@@ -1,0 +1,138 @@
+{
+  "cmd": "backend/.venv/Scripts/python.exe evidence/10_figures/_10_stress.py",
+  "endpoint": "GET /api/documents (PostgreSQL-backed, JWT auth)",
+  "concurrent_requests": 25,
+  "requests_succeeded": 25,
+  "requests_failed": 0,
+  "avg_latency_ms": 2614.2,
+  "min_latency_ms": 2394.2,
+  "peak_latency_ms": 2805.9,
+  "wall_clock_s": 2.96,
+  "results": [
+    {
+      "id": 0,
+      "status": 200,
+      "latency_ms": 2798.7
+    },
+    {
+      "id": 1,
+      "status": 200,
+      "latency_ms": 2780.4
+    },
+    {
+      "id": 2,
+      "status": 200,
+      "latency_ms": 2681.7
+    },
+    {
+      "id": 3,
+      "status": 200,
+      "latency_ms": 2663.8
+    },
+    {
+      "id": 4,
+      "status": 200,
+      "latency_ms": 2665.2
+    },
+    {
+      "id": 5,
+      "status": 200,
+      "latency_ms": 2694.2
+    },
+    {
+      "id": 6,
+      "status": 200,
+      "latency_ms": 2767.2
+    },
+    {
+      "id": 7,
+      "status": 200,
+      "latency_ms": 2805.9
+    },
+    {
+      "id": 8,
+      "status": 200,
+      "latency_ms": 2622.2
+    },
+    {
+      "id": 9,
+      "status": 200,
+      "latency_ms": 2583.1
+    },
+    {
+      "id": 10,
+      "status": 200,
+      "latency_ms": 2667.3
+    },
+    {
+      "id": 11,
+      "status": 200,
+      "latency_ms": 2663.6
+    },
+    {
+      "id": 12,
+      "status": 200,
+      "latency_ms": 2710.5
+    },
+    {
+      "id": 13,
+      "status": 200,
+      "latency_ms": 2665.1
+    },
+    {
+      "id": 14,
+      "status": 200,
+      "latency_ms": 2599.9
+    },
+    {
+      "id": 15,
+      "status": 200,
+      "latency_ms": 2394.2
+    },
+    {
+      "id": 16,
+      "status": 200,
+      "latency_ms": 2600.0
+    },
+    {
+      "id": 17,
+      "status": 200,
+      "latency_ms": 2507.2
+    },
+    {
+      "id": 18,
+      "status": 200,
+      "latency_ms": 2603.3
+    },
+    {
+      "id": 19,
+      "status": 200,
+      "latency_ms": 2569.9
+    },
+    {
+      "id": 20,
+      "status": 200,
+      "latency_ms": 2410.6
+    },
+    {
+      "id": 21,
+      "status": 200,
+      "latency_ms": 2415.8
+    },
+    {
+      "id": 22,
+      "status": 200,
+      "latency_ms": 2482.0
+    },
+    {
+      "id": 23,
+      "status": 200,
+      "latency_ms": 2442.8
+    },
+    {
+      "id": 24,
+      "status": 200,
+      "latency_ms": 2559.5
+    }
+  ]
+}

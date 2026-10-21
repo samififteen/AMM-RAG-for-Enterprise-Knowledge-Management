@@ -1,0 +1,18 @@
+# CMD (cwd backend): .venv/Scripts/python.exe -m app.evaluation.run_evaluation    DATE: 2026-10-20T18:32:25+05:30
+# NOTE: this harness deletes and re-ingests ONLY the evaluation user's documents
+C:\Users\habee\Desktop\amm-rag-final-v4\backend\.venv\Lib\site-packages\qdrant_client\qdrant_remote.py:130: UserWarning: Api key is used with an insecure connection.
+  warnings.warn("Api key is used with an insecure connection.")
+Providers: {'embedding': 'sentence_transformers', 'llm': 'ollama:llama3.1'}
+
+metric                             baseline    amm_rag
+avg_retrieval_precision                 0.5      0.291
+retrieval_recall_at_k                 0.875       0.75
+avg_citation_correctness                0.5      0.291
+avg_answer_relevance_proxy            0.896      0.562
+hallucination_rate_proxy                0.0        0.0
+avg_latency_ms                         6824     4201.6
+
+Reports written to:
+  C:\Users\habee\Desktop\amm-rag-final-v4\data\evaluation\report.json
+  C:\Users\habee\Desktop\amm-rag-final-v4\data\evaluation\report.md
+EXIT:0

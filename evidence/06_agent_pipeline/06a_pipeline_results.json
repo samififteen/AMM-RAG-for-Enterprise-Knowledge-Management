@@ -1,0 +1,1615 @@
+[
+  {
+    "id": "q1_leave_days",
+    "question": "How many days of annual leave are employees entitled to?",
+    "baseline": {
+      "http": 200,
+      "wall_ms": 6134,
+      "full_response": {
+        "conversation_id": "09907fd2-c776-4bd0-bd45-824a24b2f952",
+        "message": {
+          "id": "b15573fb-83fb-4be4-aca8-1e9e8a471582",
+          "role": "assistant",
+          "content": "According to [2], employees are entitled to 15 days of annual leave per year, effective January 2024.",
+          "citations": [
+            {
+              "number": 1,
+              "chunk_id": "e73fb89b-523c-4591-a9ff-46c37ab08976",
+              "document_id": "4fbf44ea-fc5e-48ab-9a3b-a134748834ca",
+              "file_name": "hr_leave_policy.txt",
+              "score": 0.8884385,
+              "page_number": null,
+              "section": "Paragraph 2",
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            },
+            {
+              "number": 2,
+              "chunk_id": "88b2fef4-4b02-4745-9eb1-c239c2c716cb",
+              "document_id": "f15f966b-a5ef-4834-8336-da4afd1a03bc",
+              "file_name": "hr_leave_policy_2024_addendum.txt",
+              "score": 0.86776066,
+              "page_number": null,
+              "section": "Paragraph 2",
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            },
+            {
+              "number": 3,
+              "chunk_id": "db5b65f1-ef29-42e9-8405-89d98bb809b9",
+              "document_id": "4fbf44ea-fc5e-48ab-9a3b-a134748834ca",
+              "file_name": "hr_leave_policy.txt",
+              "score": 0.7914295,
+              "page_number": null,
+              "section": "Paragraph 1",
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            },
+            {
+              "number": 4,
+              "chunk_id": "756e1888-0314-432e-81da-2c9814b0d83f",
+              "document_id": "f15f966b-a5ef-4834-8336-da4afd1a03bc",
+              "file_name": "hr_leave_policy_2024_addendum.txt",
+              "score": 0.75842047,
+              "page_number": null,
+              "section": "Paragraph 1",
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            },
+            {
+              "number": 5,
+              "chunk_id": "4181196b-4139-4903-894e-b6959e3a20b8",
+              "document_id": "56a63b86-5825-447f-b639-aef8af772cdc",
+              "file_name": "remote_work_policy.txt",
+              "score": 0.73186433,
+              "page_number": null,
+              "section": "Paragraph 2",
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            }
+          ],
+          "pipeline": "baseline",
+          "confidence_score": null,
+          "created_at": "2026-10-20T12:57:26.590021Z"
+        },
+        "latency_ms": 6088,
+        "pipeline": "baseline",
+        "explanation": null,
+        "agent_trace": null
+      }
+    },
+    "amm_rag": {
+      "http": 200,
+      "wall_ms": 201,
+      "full_response": {
+        "conversation_id": "e53dc190-ade4-4325-9952-4b5bac1d2b86",
+        "message": {
+          "id": "31bbcde0-27a5-4fb3-bcd1-b691174824b9",
+          "role": "assistant",
+          "content": "Confidence is too low to answer definitively, in part because the available sources conflict:\n- Regarding annual, leave: hr_leave_policy.txt states 20 day(s) while hr_leave_policy_2024_addendum.txt states 15 day(s) (hr_leave_policy_2024_addendum.txt appears more recently indexed).\nPlease review these sources directly, or confirm which one is current.",
+          "citations": [],
+          "pipeline": "amm_rag",
+          "confidence_score": 0.6309710380919918,
+          "created_at": "2026-10-20T12:57:32.746481Z"
+        },
+        "latency_ms": 129,
+        "pipeline": "amm_rag",
+        "explanation": {
+          "confidence_score": 0.6309710380919918,
+          "evidence_quality": "low",
+          "verification_reason": "10 chunk(s) from 6 document(s); retrieval=0.7113, agreement=0.8481, source_quality=0.6, coverage=1.0. 1 contradiction(s) detected across sources.",
+          "retrieval_strategy": "dense_vector",
+          "retrieval_attempts": 2,
+          "modalities_searched": [
+            "text"
+          ],
+          "num_supporting_sources": 10,
+          "distinct_documents": 6,
+          "contradictions": [
+            "Regarding annual, leave: hr_leave_policy.txt states 20 day(s) while hr_leave_policy_2024_addendum.txt states 15 day(s) (hr_leave_policy_2024_addendum.txt appears more recently indexed)."
+          ],
+          "intent": "policy_lookup"
+        },
+        "agent_trace": [
+          {
+            "agent": "query_understanding",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "intent=policy_lookup, modalities=['text']"
+          },
+          {
+            "agent": "modality_selection",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "strategy=dense_vector, filter=None"
+          },
+          {
+            "agent": "authorization_context",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "role=EMPLOYEE, filter=owner-or-role (enforced at Qdrant query time)"
+          },
+          {
+            "agent": "adaptive_retrieval",
+            "status": "completed",
+            "latency_ms": 47,
+            "summary": "attempt=1, top_k=5, strategy=dense_vector, found=5"
+          },
+          {
+            "agent": "evidence_verification",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "confidence=0.684 (medium), 1 contradiction(s)"
+          },
+          {
+            "agent": "adaptive_retrieval",
+            "status": "completed",
+            "latency_ms": 65,
+            "summary": "attempt=2, top_k=10, strategy=dense_vector, found=10"
+          },
+          {
+            "agent": "evidence_verification",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "confidence=0.631 (low), 1 contradiction(s)"
+          },
+          {
+            "agent": "safe_fallback",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "contradiction(s) detected and low confidence \u2014 disclosed the conflict instead of guessing"
+          },
+          {
+            "agent": "explainability",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "compiled explanation metadata"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "q2_remote_days",
+    "question": "How many days per week can employees work remotely?",
+    "baseline": {
+      "http": 200,
+      "wall_ms": 6568,
+      "full_response": {
+        "conversation_id": "bf78313c-98c2-47e5-a58f-a83ce8ca5b4d",
+        "message": {
+          "id": "d1656d9e-99d7-471d-82ac-7f92de36f187",
+          "role": "assistant",
+          "content": "According to [1], employees may work remotely up to 3 days per week, subject to manager approval.",
+          "citations": [
+            {
+              "number": 1,
+              "chunk_id": "4181196b-4139-4903-894e-b6959e3a20b8",
+              "document_id": "56a63b86-5825-447f-b639-aef8af772cdc",
+              "file_name": "remote_work_policy.txt",
+              "score": 0.9078361,
+              "page_number": null,
+              "section": "Paragraph 2",
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            },
+            {
+              "number": 2,
+              "chunk_id": "e7f5af23-f63a-4d36-9aaf-cbc6afbb5de2",
+              "document_id": "56a63b86-5825-447f-b639-aef8af772cdc",
+              "file_name": "remote_work_policy.txt",
+              "score": 0.78395545,
+              "page_number": null,
+              "section": "Paragraph 1",
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            },
+            {
+              "number": 3,
+              "chunk_id": "e73fb89b-523c-4591-a9ff-46c37ab08976",
+              "document_id": "4fbf44ea-fc5e-48ab-9a3b-a134748834ca",
+              "file_name": "hr_leave_policy.txt",
+              "score": 0.7253089,
+              "page_number": null,
+              "section": "Paragraph 2",
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            },
+            {
+              "number": 4,
+              "chunk_id": "2b5e7fed-dc9a-4456-b679-5e8bc1c042c7",
+              "document_id": "1d80840d-5894-44ea-a5f6-1dfedf26db5a",
+              "file_name": "it_security_policy.txt",
+              "score": 0.696329,
+              "page_number": null,
+              "section": "Paragraph 2",
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            },
+            {
+              "number": 5,
+              "chunk_id": "88b2fef4-4b02-4745-9eb1-c239c2c716cb",
+              "document_id": "f15f966b-a5ef-4834-8336-da4afd1a03bc",
+              "file_name": "hr_leave_policy_2024_addendum.txt",
+              "score": 0.6784292,
+              "page_number": null,
+              "section": "Paragraph 2",
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            }
+          ],
+          "pipeline": "baseline",
+          "confidence_score": null,
+          "created_at": "2026-10-20T12:57:32.947703Z"
+        },
+        "latency_ms": 6499,
+        "pipeline": "baseline",
+        "explanation": null,
+        "agent_trace": null
+      }
+    },
+    "amm_rag": {
+      "http": 200,
+      "wall_ms": 206,
+      "full_response": {
+        "conversation_id": "e53dc190-ade4-4325-9952-4b5bac1d2b86",
+        "message": {
+          "id": "e56c71d2-0683-4cf2-9f54-18aa8e736f01",
+          "role": "assistant",
+          "content": "Confidence is too low to answer definitively, in part because the available sources conflict:\n- Regarding annual, leave: hr_leave_policy.txt states 20 day(s) while hr_leave_policy_2024_addendum.txt states 15 day(s) (hr_leave_policy_2024_addendum.txt appears more recently indexed).\nPlease review these sources directly, or confirm which one is current.",
+          "citations": [],
+          "pipeline": "amm_rag",
+          "confidence_score": 0.5958937426896352,
+          "created_at": "2026-10-20T12:57:39.518754Z"
+        },
+        "latency_ms": 127,
+        "pipeline": "amm_rag",
+        "explanation": {
+          "confidence_score": 0.5958937426896352,
+          "evidence_quality": "low",
+          "verification_reason": "10 chunk(s) from 5 document(s); retrieval=0.6729, agreement=0.8415, source_quality=0.5, coverage=1.0. 1 contradiction(s) detected across sources.",
+          "retrieval_strategy": "dense_vector",
+          "retrieval_attempts": 2,
+          "modalities_searched": [
+            "text"
+          ],
+          "num_supporting_sources": 10,
+          "distinct_documents": 5,
+          "contradictions": [
+            "Regarding annual, leave: hr_leave_policy.txt states 20 day(s) while hr_leave_policy_2024_addendum.txt states 15 day(s) (hr_leave_policy_2024_addendum.txt appears more recently indexed)."
+          ],
+          "intent": "general_question"
+        },
+        "agent_trace": [
+          {
+            "agent": "query_understanding",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "intent=general_question, modalities=['text']"
+          },
+          {
+            "agent": "modality_selection",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "strategy=dense_vector, filter=None"
+          },
+          {
+            "agent": "authorization_context",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "role=EMPLOYEE, filter=owner-or-role (enforced at Qdrant query time)"
+          },
+          {
+            "agent": "adaptive_retrieval",
+            "status": "completed",
+            "latency_ms": 57,
+            "summary": "attempt=1, top_k=5, strategy=dense_vector, found=5"
+          },
+          {
+            "agent": "evidence_verification",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "confidence=0.698 (medium), 1 contradiction(s)"
+          },
+          {
+            "agent": "adaptive_retrieval",
+            "status": "completed",
+            "latency_ms": 52,
+            "summary": "attempt=2, top_k=10, strategy=dense_vector, found=10"
+          },
+          {
+            "agent": "evidence_verification",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "confidence=0.596 (low), 1 contradiction(s)"
+          },
+          {
+            "agent": "safe_fallback",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "contradiction(s) detected and low confidence \u2014 disclosed the conflict instead of guessing"
+          },
+          {
+            "agent": "explainability",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "compiled explanation metadata"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "q3_mfa",
+    "question": "What is required for remote access authentication?",
+    "baseline": {
+      "http": 200,
+      "wall_ms": 5679,
+      "full_response": {
+        "conversation_id": "2b0e28b2-c9f5-45ea-8fad-776711ebfcba",
+        "message": {
+          "id": "63d13790-0965-41ff-9af6-006961d09544",
+          "role": "assistant",
+          "content": "According to [1], all remote access to company systems requires multi-factor authentication (MFA).",
+          "citations": [
+            {
+              "number": 1,
+              "chunk_id": "2b5e7fed-dc9a-4456-b679-5e8bc1c042c7",
+              "document_id": "1d80840d-5894-44ea-a5f6-1dfedf26db5a",
+              "file_name": "it_security_policy.txt",
+              "score": 0.7832773,
+              "page_number": null,
+              "section": "Paragraph 2",
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            },
+            {
+              "number": 2,
+              "chunk_id": "e7f5af23-f63a-4d36-9aaf-cbc6afbb5de2",
+              "document_id": "56a63b86-5825-447f-b639-aef8af772cdc",
+              "file_name": "remote_work_policy.txt",
+              "score": 0.739644,
+              "page_number": null,
+              "section": "Paragraph 1",
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            },
+            {
+              "number": 3,
+              "chunk_id": "c33a64a0-40c6-464c-be62-ad35ca1070d8",
+              "document_id": "1d80840d-5894-44ea-a5f6-1dfedf26db5a",
+              "file_name": "it_security_policy.txt",
+              "score": 0.6590027,
+              "page_number": null,
+              "section": "Paragraph 1",
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            },
+            {
+              "number": 4,
+              "chunk_id": "4181196b-4139-4903-894e-b6959e3a20b8",
+              "document_id": "56a63b86-5825-447f-b639-aef8af772cdc",
+              "file_name": "remote_work_policy.txt",
+              "score": 0.60794085,
+              "page_number": null,
+              "section": "Paragraph 2",
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            },
+            {
+              "number": 5,
+              "chunk_id": "5adcca9f-373d-429f-8d10-a513ce9b3677",
+              "document_id": "c7036d2b-a575-4fdb-a72f-7d54c1f639ae",
+              "file_name": "visitor_notice.png",
+              "score": 0.595762,
+              "page_number": null,
+              "section": null,
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            }
+          ],
+          "pipeline": "baseline",
+          "confidence_score": null,
+          "created_at": "2026-10-20T12:57:39.704358Z"
+        },
+        "latency_ms": 5633,
+        "pipeline": "baseline",
+        "explanation": null,
+        "agent_trace": null
+      }
+    },
+    "amm_rag": {
+      "http": 200,
+      "wall_ms": 7102,
+      "full_response": {
+        "conversation_id": "e53dc190-ade4-4325-9952-4b5bac1d2b86",
+        "message": {
+          "id": "52cdc591-bf27-422d-87be-6a47c414b33a",
+          "role": "assistant",
+          "content": "According to [1] it_security_policy.txt \u2014 Paragraph 2, all remote access to company systems requires multi-factor authentication (MFA).",
+          "citations": [
+            {
+              "number": 1,
+              "chunk_id": "2b5e7fed-dc9a-4456-b679-5e8bc1c042c7",
+              "document_id": "1d80840d-5894-44ea-a5f6-1dfedf26db5a",
+              "file_name": "it_security_policy.txt",
+              "score": 0.7832773,
+              "page_number": null,
+              "section": "Paragraph 2",
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            },
+            {
+              "number": 2,
+              "chunk_id": "e7f5af23-f63a-4d36-9aaf-cbc6afbb5de2",
+              "document_id": "56a63b86-5825-447f-b639-aef8af772cdc",
+              "file_name": "remote_work_policy.txt",
+              "score": 0.739644,
+              "page_number": null,
+              "section": "Paragraph 1",
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            },
+            {
+              "number": 3,
+              "chunk_id": "c33a64a0-40c6-464c-be62-ad35ca1070d8",
+              "document_id": "1d80840d-5894-44ea-a5f6-1dfedf26db5a",
+              "file_name": "it_security_policy.txt",
+              "score": 0.6590027,
+              "page_number": null,
+              "section": "Paragraph 1",
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            },
+            {
+              "number": 4,
+              "chunk_id": "4181196b-4139-4903-894e-b6959e3a20b8",
+              "document_id": "56a63b86-5825-447f-b639-aef8af772cdc",
+              "file_name": "remote_work_policy.txt",
+              "score": 0.60794085,
+              "page_number": null,
+              "section": "Paragraph 2",
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            },
+            {
+              "number": 5,
+              "chunk_id": "2c7464a6-5208-481f-af0c-e0a9552cce06",
+              "document_id": "2e9133e5-d537-4e1e-9404-d97fef47cc4c",
+              "file_name": "scanned_notice.pdf",
+              "score": 0.595762,
+              "page_number": 1,
+              "section": null,
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            },
+            {
+              "number": 6,
+              "chunk_id": "5adcca9f-373d-429f-8d10-a513ce9b3677",
+              "document_id": "c7036d2b-a575-4fdb-a72f-7d54c1f639ae",
+              "file_name": "visitor_notice.png",
+              "score": 0.595762,
+              "page_number": null,
+              "section": null,
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            },
+            {
+              "number": 7,
+              "chunk_id": "c0ba8648-9709-4829-bc51-823eedc4d4f3",
+              "document_id": "9ab81f6e-6dec-4b76-af23-0527686b9298",
+              "file_name": "security_awareness.pptx",
+              "score": 0.57168365,
+              "page_number": null,
+              "section": "Security Awareness",
+              "slide_number": 1,
+              "sheet_name": null,
+              "cell_range": null
+            },
+            {
+              "number": 8,
+              "chunk_id": "756e1888-0314-432e-81da-2c9814b0d83f",
+              "document_id": "f15f966b-a5ef-4834-8336-da4afd1a03bc",
+              "file_name": "hr_leave_policy_2024_addendum.txt",
+              "score": 0.49680477,
+              "page_number": null,
+              "section": "Paragraph 1",
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            },
+            {
+              "number": 9,
+              "chunk_id": "db5b65f1-ef29-42e9-8405-89d98bb809b9",
+              "document_id": "4fbf44ea-fc5e-48ab-9a3b-a134748834ca",
+              "file_name": "hr_leave_policy.txt",
+              "score": 0.48447448,
+              "page_number": null,
+              "section": "Paragraph 1",
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            },
+            {
+              "number": 10,
+              "chunk_id": "e73fb89b-523c-4591-a9ff-46c37ab08976",
+              "document_id": "4fbf44ea-fc5e-48ab-9a3b-a134748834ca",
+              "file_name": "hr_leave_policy.txt",
+              "score": 0.45688927,
+              "page_number": null,
+              "section": "Paragraph 2",
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            }
+          ],
+          "pipeline": "amm_rag",
+          "confidence_score": 0.7575627226675887,
+          "created_at": "2026-10-20T12:57:45.381694Z"
+        },
+        "latency_ms": 7045,
+        "pipeline": "amm_rag",
+        "explanation": {
+          "confidence_score": 0.7575627226675887,
+          "evidence_quality": "medium",
+          "verification_reason": "10 chunk(s) from 7 document(s); retrieval=0.5991, agreement=0.8315, source_quality=0.7, coverage=1.0.",
+          "retrieval_strategy": "dense_vector",
+          "retrieval_attempts": 2,
+          "modalities_searched": [
+            "text"
+          ],
+          "num_supporting_sources": 10,
+          "distinct_documents": 7,
+          "contradictions": [],
+          "intent": "security_lookup"
+        },
+        "agent_trace": [
+          {
+            "agent": "query_understanding",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "intent=security_lookup, modalities=['text']"
+          },
+          {
+            "agent": "modality_selection",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "strategy=dense_vector, filter=None"
+          },
+          {
+            "agent": "authorization_context",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "role=EMPLOYEE, filter=owner-or-role (enforced at Qdrant query time)"
+          },
+          {
+            "agent": "adaptive_retrieval",
+            "status": "completed",
+            "latency_ms": 51,
+            "summary": "attempt=1, top_k=5, strategy=dense_vector, found=5"
+          },
+          {
+            "agent": "evidence_verification",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "confidence=0.78 (medium)"
+          },
+          {
+            "agent": "adaptive_retrieval",
+            "status": "completed",
+            "latency_ms": 42,
+            "summary": "attempt=2, top_k=10, strategy=dense_vector, found=10"
+          },
+          {
+            "agent": "evidence_verification",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "confidence=0.758 (medium)"
+          },
+          {
+            "agent": "response_generation",
+            "status": "completed",
+            "latency_ms": 6936,
+            "summary": "generated 135 chars from 10 source(s)"
+          },
+          {
+            "agent": "explainability",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "compiled explanation metadata"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "q4_revenue",
+    "question": "What was the Q3 revenue?",
+    "baseline": {
+      "http": 200,
+      "wall_ms": 6054,
+      "full_response": {
+        "conversation_id": "d98081eb-5f89-48f9-94d7-8c4b4b52743b",
+        "message": {
+          "id": "7c2bb24e-5f30-4d0b-bc47-cff9daeecf02",
+          "role": "assistant",
+          "content": "According to [2] and [3], the Q3 revenue was $1.6M.",
+          "citations": [
+            {
+              "number": 1,
+              "chunk_id": "89135e44-f274-43c5-89be-2af9d34a06ce",
+              "document_id": "4e1594fa-a963-4330-8937-7cab13f838b0",
+              "file_name": "financial_report_q3.txt",
+              "score": 0.80995387,
+              "page_number": null,
+              "section": "Paragraph 1",
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            },
+            {
+              "number": 2,
+              "chunk_id": "a9ca2693-bc1f-4d5b-8ff0-0ab2fd732e78",
+              "document_id": "8688bd0a-9742-4178-8b70-fd0e522e1a5d",
+              "file_name": "table_report.pdf",
+              "score": 0.7943449,
+              "page_number": 1,
+              "section": null,
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            },
+            {
+              "number": 3,
+              "chunk_id": "1f294e0e-d20d-4e58-9a69-bfce174a6177",
+              "document_id": "8688bd0a-9742-4178-8b70-fd0e522e1a5d",
+              "file_name": "table_report.pdf",
+              "score": 0.791383,
+              "page_number": 1,
+              "section": null,
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            },
+            {
+              "number": 4,
+              "chunk_id": "e3df0380-d678-48e4-8255-595caa1be88e",
+              "document_id": "4e1594fa-a963-4330-8937-7cab13f838b0",
+              "file_name": "financial_report_q3.txt",
+              "score": 0.77746344,
+              "page_number": null,
+              "section": "Paragraph 2",
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            },
+            {
+              "number": 5,
+              "chunk_id": "8478f02e-0d2d-4f7f-84a6-c6b45d3e4616",
+              "document_id": "4eeb90b8-e97d-4d1d-bf60-7559f80ffe62",
+              "file_name": "budget_2026.xlsx",
+              "score": 0.60989976,
+              "page_number": null,
+              "section": null,
+              "slide_number": null,
+              "sheet_name": "Budget",
+              "cell_range": "A1:C3"
+            }
+          ],
+          "pipeline": "baseline",
+          "confidence_score": null,
+          "created_at": "2026-10-20T12:57:52.483882Z"
+        },
+        "latency_ms": 5999,
+        "pipeline": "baseline",
+        "explanation": null,
+        "agent_trace": null
+      }
+    },
+    "amm_rag": {
+      "http": 200,
+      "wall_ms": 7122,
+      "full_response": {
+        "conversation_id": "e53dc190-ade4-4325-9952-4b5bac1d2b86",
+        "message": {
+          "id": "e9fbdc3f-9343-4873-8951-27fdf48dec10",
+          "role": "assistant",
+          "content": "According to [1] table_report.pdf \u2014 Page 1, the Q3 revenue was $1.6M with a growth of +14%.",
+          "citations": [
+            {
+              "number": 1,
+              "chunk_id": "1f294e0e-d20d-4e58-9a69-bfce174a6177",
+              "document_id": "8688bd0a-9742-4178-8b70-fd0e522e1a5d",
+              "file_name": "table_report.pdf",
+              "score": 0.791383,
+              "page_number": 1,
+              "section": null,
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            },
+            {
+              "number": 2,
+              "chunk_id": "8478f02e-0d2d-4f7f-84a6-c6b45d3e4616",
+              "document_id": "4eeb90b8-e97d-4d1d-bf60-7559f80ffe62",
+              "file_name": "budget_2026.xlsx",
+              "score": 0.60989976,
+              "page_number": null,
+              "section": null,
+              "slide_number": null,
+              "sheet_name": "Budget",
+              "cell_range": "A1:C3"
+            },
+            {
+              "number": 3,
+              "chunk_id": "801d58e7-08dc-4f82-83ef-f1b5dfc29eae",
+              "document_id": "dd182602-a392-42a3-a957-307ff25c96e4",
+              "file_name": "expense_limits.docx",
+              "score": 0.56297064,
+              "page_number": null,
+              "section": "Expense Approval Limits",
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            },
+            {
+              "number": 4,
+              "chunk_id": "62b28fc5-0f31-4e8e-baa9-9e8c9bc9a536",
+              "document_id": "4eeb90b8-e97d-4d1d-bf60-7559f80ffe62",
+              "file_name": "budget_2026.xlsx",
+              "score": 0.50604355,
+              "page_number": null,
+              "section": null,
+              "slide_number": null,
+              "sheet_name": "Headcount",
+              "cell_range": "A1:B2"
+            }
+          ],
+          "pipeline": "amm_rag",
+          "confidence_score": 0.7728869687570825,
+          "created_at": "2026-10-20T12:57:58.539823Z"
+        },
+        "latency_ms": 7060,
+        "pipeline": "amm_rag",
+        "explanation": {
+          "confidence_score": 0.7728869687570825,
+          "evidence_quality": "medium",
+          "verification_reason": "4 chunk(s) from 3 document(s); retrieval=0.6176, agreement=0.8269, source_quality=0.75, coverage=1.0.",
+          "retrieval_strategy": "dense_vector_modality_filtered",
+          "retrieval_attempts": 2,
+          "modalities_searched": [
+            "spreadsheet"
+          ],
+          "num_supporting_sources": 4,
+          "distinct_documents": 3,
+          "contradictions": [],
+          "intent": "financial_analysis"
+        },
+        "agent_trace": [
+          {
+            "agent": "query_understanding",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "intent=financial_analysis, modalities=['spreadsheet']"
+          },
+          {
+            "agent": "modality_selection",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "strategy=dense_vector_modality_filtered, filter=['spreadsheet', 'table']"
+          },
+          {
+            "agent": "authorization_context",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "role=EMPLOYEE, filter=owner-or-role (enforced at Qdrant query time)"
+          },
+          {
+            "agent": "adaptive_retrieval",
+            "status": "completed",
+            "latency_ms": 49,
+            "summary": "attempt=1, top_k=5, strategy=dense_vector_modality_filtered, found=4"
+          },
+          {
+            "agent": "evidence_verification",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "confidence=0.773 (medium)"
+          },
+          {
+            "agent": "adaptive_retrieval",
+            "status": "completed",
+            "latency_ms": 46,
+            "summary": "attempt=2, top_k=10, strategy=dense_vector_modality_filtered, found=4"
+          },
+          {
+            "agent": "evidence_verification",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "confidence=0.773 (medium)"
+          },
+          {
+            "agent": "response_generation",
+            "status": "completed",
+            "latency_ms": 6949,
+            "summary": "generated 91 chars from 4 source(s)"
+          },
+          {
+            "agent": "explainability",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "compiled explanation metadata"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "q5_password",
+    "question": "How often must passwords be changed?",
+    "baseline": {
+      "http": 200,
+      "wall_ms": 4971,
+      "full_response": {
+        "conversation_id": "6313e776-a929-4265-a2f3-9687759cfad6",
+        "message": {
+          "id": "264d30cb-5e0b-4004-a555-b61e691805b7",
+          "role": "assistant",
+          "content": "According to [1], passwords must be changed every 90 days.",
+          "citations": [
+            {
+              "number": 1,
+              "chunk_id": "2b5e7fed-dc9a-4456-b679-5e8bc1c042c7",
+              "document_id": "1d80840d-5894-44ea-a5f6-1dfedf26db5a",
+              "file_name": "it_security_policy.txt",
+              "score": 0.7948601,
+              "page_number": null,
+              "section": "Paragraph 2",
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            },
+            {
+              "number": 2,
+              "chunk_id": "c33a64a0-40c6-464c-be62-ad35ca1070d8",
+              "document_id": "1d80840d-5894-44ea-a5f6-1dfedf26db5a",
+              "file_name": "it_security_policy.txt",
+              "score": 0.62442297,
+              "page_number": null,
+              "section": "Paragraph 1",
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            },
+            {
+              "number": 3,
+              "chunk_id": "c0ba8648-9709-4829-bc51-823eedc4d4f3",
+              "document_id": "9ab81f6e-6dec-4b76-af23-0527686b9298",
+              "file_name": "security_awareness.pptx",
+              "score": 0.60730493,
+              "page_number": null,
+              "section": "Security Awareness",
+              "slide_number": 1,
+              "sheet_name": null,
+              "cell_range": null
+            },
+            {
+              "number": 4,
+              "chunk_id": "2c7464a6-5208-481f-af0c-e0a9552cce06",
+              "document_id": "2e9133e5-d537-4e1e-9404-d97fef47cc4c",
+              "file_name": "scanned_notice.pdf",
+              "score": 0.60276735,
+              "page_number": 1,
+              "section": null,
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            },
+            {
+              "number": 5,
+              "chunk_id": "5adcca9f-373d-429f-8d10-a513ce9b3677",
+              "document_id": "c7036d2b-a575-4fdb-a72f-7d54c1f639ae",
+              "file_name": "visitor_notice.png",
+              "score": 0.60276735,
+              "page_number": null,
+              "section": null,
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            }
+          ],
+          "pipeline": "baseline",
+          "confidence_score": null,
+          "created_at": "2026-10-20T12:58:05.662822Z"
+        },
+        "latency_ms": 4916,
+        "pipeline": "baseline",
+        "explanation": null,
+        "agent_trace": null
+      }
+    },
+    "amm_rag": {
+      "http": 200,
+      "wall_ms": 169,
+      "full_response": {
+        "conversation_id": "e53dc190-ade4-4325-9952-4b5bac1d2b86",
+        "message": {
+          "id": "1362f594-a36d-4157-9e33-71d851cfacd0",
+          "role": "assistant",
+          "content": "Confidence is too low to answer definitively, in part because the available sources conflict:\n- Regarding annual, leave: hr_leave_policy.txt states 20 day(s) while hr_leave_policy_2024_addendum.txt states 15 day(s) (hr_leave_policy_2024_addendum.txt appears more recently indexed).\nPlease review these sources directly, or confirm which one is current.",
+          "citations": [],
+          "pipeline": "amm_rag",
+          "confidence_score": 0.6324246301186417,
+          "created_at": "2026-10-20T12:58:10.635298Z"
+        },
+        "latency_ms": 115,
+        "pipeline": "amm_rag",
+        "explanation": {
+          "confidence_score": 0.6324246301186417,
+          "evidence_quality": "low",
+          "verification_reason": "10 chunk(s) from 7 document(s); retrieval=0.619, agreement=0.9031, source_quality=0.7, coverage=1.0. 1 contradiction(s) detected across sources.",
+          "retrieval_strategy": "dense_vector",
+          "retrieval_attempts": 2,
+          "modalities_searched": [
+            "text"
+          ],
+          "num_supporting_sources": 10,
+          "distinct_documents": 7,
+          "contradictions": [
+            "Regarding annual, leave: hr_leave_policy.txt states 20 day(s) while hr_leave_policy_2024_addendum.txt states 15 day(s) (hr_leave_policy_2024_addendum.txt appears more recently indexed)."
+          ],
+          "intent": "security_lookup"
+        },
+        "agent_trace": [
+          {
+            "agent": "query_understanding",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "intent=security_lookup, modalities=['text']"
+          },
+          {
+            "agent": "modality_selection",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "strategy=dense_vector, filter=None"
+          },
+          {
+            "agent": "authorization_context",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "role=EMPLOYEE, filter=owner-or-role (enforced at Qdrant query time)"
+          },
+          {
+            "agent": "adaptive_retrieval",
+            "status": "completed",
+            "latency_ms": 49,
+            "summary": "attempt=1, top_k=5, strategy=dense_vector, found=5"
+          },
+          {
+            "agent": "evidence_verification",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "confidence=0.807 (medium)"
+          },
+          {
+            "agent": "adaptive_retrieval",
+            "status": "completed",
+            "latency_ms": 50,
+            "summary": "attempt=2, top_k=10, strategy=dense_vector, found=10"
+          },
+          {
+            "agent": "evidence_verification",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "confidence=0.632 (low), 1 contradiction(s)"
+          },
+          {
+            "agent": "safe_fallback",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "contradiction(s) detected and low confidence \u2014 disclosed the conflict instead of guessing"
+          },
+          {
+            "agent": "explainability",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "compiled explanation metadata"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "q6_carryover",
+    "question": "How many days of leave can be carried over to the next year?",
+    "baseline": {
+      "http": 200,
+      "wall_ms": 10751,
+      "full_response": {
+        "conversation_id": "d1a13341-8e7b-4daf-91d4-e57418b69cac",
+        "message": {
+          "id": "237115ca-a315-4d22-9ee7-603aa898e433",
+          "role": "assistant",
+          "content": "According to the context, the carryover rules remain unchanged [1]. In the original HR Leave Policy [2], it is stated that \"Unused leave may be carried over into the following year, up to a maximum of 5 days.\" Therefore, the answer is 5 days.",
+          "citations": [
+            {
+              "number": 1,
+              "chunk_id": "88b2fef4-4b02-4745-9eb1-c239c2c716cb",
+              "document_id": "f15f966b-a5ef-4834-8336-da4afd1a03bc",
+              "file_name": "hr_leave_policy_2024_addendum.txt",
+              "score": 0.84072757,
+              "page_number": null,
+              "section": "Paragraph 2",
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            },
+            {
+              "number": 2,
+              "chunk_id": "e73fb89b-523c-4591-a9ff-46c37ab08976",
+              "document_id": "4fbf44ea-fc5e-48ab-9a3b-a134748834ca",
+              "file_name": "hr_leave_policy.txt",
+              "score": 0.82116365,
+              "page_number": null,
+              "section": "Paragraph 2",
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            },
+            {
+              "number": 3,
+              "chunk_id": "756e1888-0314-432e-81da-2c9814b0d83f",
+              "document_id": "f15f966b-a5ef-4834-8336-da4afd1a03bc",
+              "file_name": "hr_leave_policy_2024_addendum.txt",
+              "score": 0.7281491,
+              "page_number": null,
+              "section": "Paragraph 1",
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            },
+            {
+              "number": 4,
+              "chunk_id": "db5b65f1-ef29-42e9-8405-89d98bb809b9",
+              "document_id": "4fbf44ea-fc5e-48ab-9a3b-a134748834ca",
+              "file_name": "hr_leave_policy.txt",
+              "score": 0.688131,
+              "page_number": null,
+              "section": "Paragraph 1",
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            },
+            {
+              "number": 5,
+              "chunk_id": "4181196b-4139-4903-894e-b6959e3a20b8",
+              "document_id": "56a63b86-5825-447f-b639-aef8af772cdc",
+              "file_name": "remote_work_policy.txt",
+              "score": 0.6640169,
+              "page_number": null,
+              "section": "Paragraph 2",
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            }
+          ],
+          "pipeline": "baseline",
+          "confidence_score": null,
+          "created_at": "2026-10-20T12:58:10.817722Z"
+        },
+        "latency_ms": 10685,
+        "pipeline": "baseline",
+        "explanation": null,
+        "agent_trace": null
+      }
+    },
+    "amm_rag": {
+      "http": 200,
+      "wall_ms": 164,
+      "full_response": {
+        "conversation_id": "e53dc190-ade4-4325-9952-4b5bac1d2b86",
+        "message": {
+          "id": "1fd012f0-acbb-4b49-9290-162200f9fb8f",
+          "role": "assistant",
+          "content": "Confidence is too low to answer definitively, in part because the available sources conflict:\n- Regarding annual, leave: hr_leave_policy_2024_addendum.txt states 15 day(s) while hr_leave_policy.txt states 20 day(s) (hr_leave_policy_2024_addendum.txt appears more recently indexed).\nPlease review these sources directly, or confirm which one is current.",
+          "citations": [],
+          "pipeline": "amm_rag",
+          "confidence_score": 0.6168372102370799,
+          "created_at": "2026-10-20T12:58:21.554907Z"
+        },
+        "latency_ms": 112,
+        "pipeline": "amm_rag",
+        "explanation": {
+          "confidence_score": 0.6168372102370799,
+          "evidence_quality": "low",
+          "verification_reason": "10 chunk(s) from 6 document(s); retrieval=0.6666, agreement=0.854, source_quality=0.6, coverage=1.0. 1 contradiction(s) detected across sources.",
+          "retrieval_strategy": "dense_vector",
+          "retrieval_attempts": 2,
+          "modalities_searched": [
+            "text"
+          ],
+          "num_supporting_sources": 10,
+          "distinct_documents": 6,
+          "contradictions": [
+            "Regarding annual, leave: hr_leave_policy_2024_addendum.txt states 15 day(s) while hr_leave_policy.txt states 20 day(s) (hr_leave_policy_2024_addendum.txt appears more recently indexed)."
+          ],
+          "intent": "policy_lookup"
+        },
+        "agent_trace": [
+          {
+            "agent": "query_understanding",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "intent=policy_lookup, modalities=['text']"
+          },
+          {
+            "agent": "modality_selection",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "strategy=dense_vector, filter=None"
+          },
+          {
+            "agent": "authorization_context",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "role=EMPLOYEE, filter=owner-or-role (enforced at Qdrant query time)"
+          },
+          {
+            "agent": "adaptive_retrieval",
+            "status": "completed",
+            "latency_ms": 51,
+            "summary": "attempt=1, top_k=5, strategy=dense_vector, found=5"
+          },
+          {
+            "agent": "evidence_verification",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "confidence=0.658 (medium), 1 contradiction(s)"
+          },
+          {
+            "agent": "adaptive_retrieval",
+            "status": "completed",
+            "latency_ms": 45,
+            "summary": "attempt=2, top_k=10, strategy=dense_vector, found=10"
+          },
+          {
+            "agent": "evidence_verification",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "confidence=0.617 (low), 1 contradiction(s)"
+          },
+          {
+            "agent": "safe_fallback",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "contradiction(s) detected and low confidence \u2014 disclosed the conflict instead of guessing"
+          },
+          {
+            "agent": "explainability",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "compiled explanation metadata"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "q7_contradiction",
+    "question": "What is the current annual leave entitlement?",
+    "baseline": {
+      "http": 200,
+      "wall_ms": 7237,
+      "full_response": {
+        "conversation_id": "4d0bfff2-97c9-496c-8c2b-0cd9cd0c0f1e",
+        "message": {
+          "id": "e65e5382-2a85-4853-998e-99f045cb4e9d",
+          "role": "assistant",
+          "content": "According to [1], the current annual leave entitlement is 15 days per year for all employees, effective January 2024.",
+          "citations": [
+            {
+              "number": 1,
+              "chunk_id": "88b2fef4-4b02-4745-9eb1-c239c2c716cb",
+              "document_id": "f15f966b-a5ef-4834-8336-da4afd1a03bc",
+              "file_name": "hr_leave_policy_2024_addendum.txt",
+              "score": 0.8767439,
+              "page_number": null,
+              "section": "Paragraph 2",
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            },
+            {
+              "number": 2,
+              "chunk_id": "756e1888-0314-432e-81da-2c9814b0d83f",
+              "document_id": "f15f966b-a5ef-4834-8336-da4afd1a03bc",
+              "file_name": "hr_leave_policy_2024_addendum.txt",
+              "score": 0.77560234,
+              "page_number": null,
+              "section": "Paragraph 1",
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            },
+            {
+              "number": 3,
+              "chunk_id": "e73fb89b-523c-4591-a9ff-46c37ab08976",
+              "document_id": "4fbf44ea-fc5e-48ab-9a3b-a134748834ca",
+              "file_name": "hr_leave_policy.txt",
+              "score": 0.7585697,
+              "page_number": null,
+              "section": "Paragraph 2",
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            },
+            {
+              "number": 4,
+              "chunk_id": "db5b65f1-ef29-42e9-8405-89d98bb809b9",
+              "document_id": "4fbf44ea-fc5e-48ab-9a3b-a134748834ca",
+              "file_name": "hr_leave_policy.txt",
+              "score": 0.75199866,
+              "page_number": null,
+              "section": "Paragraph 1",
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            },
+            {
+              "number": 5,
+              "chunk_id": "8478f02e-0d2d-4f7f-84a6-c6b45d3e4616",
+              "document_id": "4eeb90b8-e97d-4d1d-bf60-7559f80ffe62",
+              "file_name": "budget_2026.xlsx",
+              "score": 0.6369045,
+              "page_number": null,
+              "section": null,
+              "slide_number": null,
+              "sheet_name": "Budget",
+              "cell_range": "A1:C3"
+            }
+          ],
+          "pipeline": "baseline",
+          "confidence_score": null,
+          "created_at": "2026-10-20T12:58:21.720713Z"
+        },
+        "latency_ms": 7187,
+        "pipeline": "baseline",
+        "explanation": null,
+        "agent_trace": null
+      }
+    },
+    "amm_rag": {
+      "http": 200,
+      "wall_ms": 196,
+      "full_response": {
+        "conversation_id": "e53dc190-ade4-4325-9952-4b5bac1d2b86",
+        "message": {
+          "id": "4a287f5c-b712-46be-9089-0bba9c241cc0",
+          "role": "assistant",
+          "content": "Confidence is too low to answer definitively, in part because the available sources conflict:\n- Regarding annual, leave: hr_leave_policy_2024_addendum.txt states 15 day(s) while hr_leave_policy.txt states 20 day(s) (hr_leave_policy_2024_addendum.txt appears more recently indexed).\nPlease review these sources directly, or confirm which one is current.",
+          "citations": [],
+          "pipeline": "amm_rag",
+          "confidence_score": 0.6197522629956401,
+          "created_at": "2026-10-20T12:58:28.959613Z"
+        },
+        "latency_ms": 131,
+        "pipeline": "amm_rag",
+        "explanation": {
+          "confidence_score": 0.6197522629956401,
+          "evidence_quality": "low",
+          "verification_reason": "10 chunk(s) from 6 document(s); retrieval=0.6765, agreement=0.8519, source_quality=0.6, coverage=1.0. 1 contradiction(s) detected across sources.",
+          "retrieval_strategy": "dense_vector",
+          "retrieval_attempts": 2,
+          "modalities_searched": [
+            "text"
+          ],
+          "num_supporting_sources": 10,
+          "distinct_documents": 6,
+          "contradictions": [
+            "Regarding annual, leave: hr_leave_policy_2024_addendum.txt states 15 day(s) while hr_leave_policy.txt states 20 day(s) (hr_leave_policy_2024_addendum.txt appears more recently indexed)."
+          ],
+          "intent": "policy_lookup"
+        },
+        "agent_trace": [
+          {
+            "agent": "query_understanding",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "intent=policy_lookup, modalities=['text']"
+          },
+          {
+            "agent": "modality_selection",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "strategy=dense_vector, filter=None"
+          },
+          {
+            "agent": "authorization_context",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "role=EMPLOYEE, filter=owner-or-role (enforced at Qdrant query time)"
+          },
+          {
+            "agent": "adaptive_retrieval",
+            "status": "completed",
+            "latency_ms": 61,
+            "summary": "attempt=1, top_k=5, strategy=dense_vector, found=5"
+          },
+          {
+            "agent": "evidence_verification",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "confidence=0.661 (medium), 1 contradiction(s)"
+          },
+          {
+            "agent": "adaptive_retrieval",
+            "status": "completed",
+            "latency_ms": 54,
+            "summary": "attempt=2, top_k=10, strategy=dense_vector, found=10"
+          },
+          {
+            "agent": "evidence_verification",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "confidence=0.62 (low), 1 contradiction(s)"
+          },
+          {
+            "agent": "safe_fallback",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "contradiction(s) detected and low confidence \u2014 disclosed the conflict instead of guessing"
+          },
+          {
+            "agent": "explainability",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "compiled explanation metadata"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "q8_no_evidence",
+    "question": "What is the office dress code policy?",
+    "baseline": {
+      "http": 200,
+      "wall_ms": 5864,
+      "full_response": {
+        "conversation_id": "3fa6fb9f-740f-422c-b92d-b137fcbb2d61",
+        "message": {
+          "id": "61b51cb9-e98e-4ffb-bb4a-ebc275b034e9",
+          "role": "assistant",
+          "content": "I'm sorry, but the provided context does not contain any information about the office dress code policy.",
+          "citations": [
+            {
+              "number": 1,
+              "chunk_id": "db5b65f1-ef29-42e9-8405-89d98bb809b9",
+              "document_id": "4fbf44ea-fc5e-48ab-9a3b-a134748834ca",
+              "file_name": "hr_leave_policy.txt",
+              "score": 0.6816343,
+              "page_number": null,
+              "section": "Paragraph 1",
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            },
+            {
+              "number": 2,
+              "chunk_id": "c33a64a0-40c6-464c-be62-ad35ca1070d8",
+              "document_id": "1d80840d-5894-44ea-a5f6-1dfedf26db5a",
+              "file_name": "it_security_policy.txt",
+              "score": 0.67857933,
+              "page_number": null,
+              "section": "Paragraph 1",
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            },
+            {
+              "number": 3,
+              "chunk_id": "756e1888-0314-432e-81da-2c9814b0d83f",
+              "document_id": "f15f966b-a5ef-4834-8336-da4afd1a03bc",
+              "file_name": "hr_leave_policy_2024_addendum.txt",
+              "score": 0.6675687,
+              "page_number": null,
+              "section": "Paragraph 1",
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            },
+            {
+              "number": 4,
+              "chunk_id": "e7f5af23-f63a-4d36-9aaf-cbc6afbb5de2",
+              "document_id": "56a63b86-5825-447f-b639-aef8af772cdc",
+              "file_name": "remote_work_policy.txt",
+              "score": 0.64283735,
+              "page_number": null,
+              "section": "Paragraph 1",
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            },
+            {
+              "number": 5,
+              "chunk_id": "5adcca9f-373d-429f-8d10-a513ce9b3677",
+              "document_id": "c7036d2b-a575-4fdb-a72f-7d54c1f639ae",
+              "file_name": "visitor_notice.png",
+              "score": 0.5895791,
+              "page_number": null,
+              "section": null,
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            }
+          ],
+          "pipeline": "baseline",
+          "confidence_score": null,
+          "created_at": "2026-10-20T12:58:29.179125Z"
+        },
+        "latency_ms": 5785,
+        "pipeline": "baseline",
+        "explanation": null,
+        "agent_trace": null
+      }
+    },
+    "amm_rag": {
+      "http": 200,
+      "wall_ms": 5585,
+      "full_response": {
+        "conversation_id": "e53dc190-ade4-4325-9952-4b5bac1d2b86",
+        "message": {
+          "id": "4265fbd1-6ade-45a3-b7a1-a17cef2db960",
+          "role": "assistant",
+          "content": "What's missing. The provided context does not include any information about the office dress code policy.",
+          "citations": [
+            {
+              "number": 1,
+              "chunk_id": "db5b65f1-ef29-42e9-8405-89d98bb809b9",
+              "document_id": "4fbf44ea-fc5e-48ab-9a3b-a134748834ca",
+              "file_name": "hr_leave_policy.txt",
+              "score": 0.6816343,
+              "page_number": null,
+              "section": "Paragraph 1",
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            },
+            {
+              "number": 2,
+              "chunk_id": "c33a64a0-40c6-464c-be62-ad35ca1070d8",
+              "document_id": "1d80840d-5894-44ea-a5f6-1dfedf26db5a",
+              "file_name": "it_security_policy.txt",
+              "score": 0.67857933,
+              "page_number": null,
+              "section": "Paragraph 1",
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            },
+            {
+              "number": 3,
+              "chunk_id": "756e1888-0314-432e-81da-2c9814b0d83f",
+              "document_id": "f15f966b-a5ef-4834-8336-da4afd1a03bc",
+              "file_name": "hr_leave_policy_2024_addendum.txt",
+              "score": 0.6675687,
+              "page_number": null,
+              "section": "Paragraph 1",
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            },
+            {
+              "number": 4,
+              "chunk_id": "e7f5af23-f63a-4d36-9aaf-cbc6afbb5de2",
+              "document_id": "56a63b86-5825-447f-b639-aef8af772cdc",
+              "file_name": "remote_work_policy.txt",
+              "score": 0.64283735,
+              "page_number": null,
+              "section": "Paragraph 1",
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            },
+            {
+              "number": 5,
+              "chunk_id": "5adcca9f-373d-429f-8d10-a513ce9b3677",
+              "document_id": "c7036d2b-a575-4fdb-a72f-7d54c1f639ae",
+              "file_name": "visitor_notice.png",
+              "score": 0.5895791,
+              "page_number": null,
+              "section": null,
+              "slide_number": null,
+              "sheet_name": null,
+              "cell_range": null
+            }
+          ],
+          "pipeline": "amm_rag",
+          "confidence_score": 0.8651470917389985,
+          "created_at": "2026-10-20T12:58:35.042811Z"
+        },
+        "latency_ms": 5501,
+        "pipeline": "amm_rag",
+        "explanation": {
+          "confidence_score": 0.8651470917389985,
+          "evidence_quality": "high",
+          "verification_reason": "5 chunk(s) from 5 document(s); retrieval=0.652, agreement=0.9477, source_quality=1.0, coverage=1.0.",
+          "retrieval_strategy": "dense_vector",
+          "retrieval_attempts": 1,
+          "modalities_searched": [
+            "text"
+          ],
+          "num_supporting_sources": 5,
+          "distinct_documents": 5,
+          "contradictions": [],
+          "intent": "policy_lookup"
+        },
+        "agent_trace": [
+          {
+            "agent": "query_understanding",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "intent=policy_lookup, modalities=['text']"
+          },
+          {
+            "agent": "modality_selection",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "strategy=dense_vector, filter=None"
+          },
+          {
+            "agent": "authorization_context",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "role=EMPLOYEE, filter=owner-or-role (enforced at Qdrant query time)"
+          },
+          {
+            "agent": "adaptive_retrieval",
+            "status": "completed",
+            "latency_ms": 53,
+            "summary": "attempt=1, top_k=5, strategy=dense_vector, found=5"
+          },
+          {
+            "agent": "evidence_verification",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "confidence=0.865 (high)"
+          },
+          {
+            "agent": "response_generation",
+            "status": "completed",
+            "latency_ms": 5435,
+            "summary": "generated 105 chars from 5 source(s)"
+          },
+          {
+            "agent": "explainability",
+            "status": "completed",
+            "latency_ms": 0,
+            "summary": "compiled explanation metadata"
+          }
+        ]
+      }
+    }
+  }
+]

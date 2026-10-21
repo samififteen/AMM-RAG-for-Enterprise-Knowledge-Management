@@ -1,0 +1,6 @@
+{
+  "status_code": 400,
+  "body": {
+    "detail": "Uploaded file is empty."
+  }
+}

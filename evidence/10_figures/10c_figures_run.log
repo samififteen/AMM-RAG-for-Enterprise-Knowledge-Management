@@ -1,0 +1,10 @@
+# CMD (cwd backend): .venv/Scripts/python.exe ../evidence/10_figures/make_figures.py    DATE: 2026-10-21T13:00:34+05:30
+# run 4: fig4 upload arrow made straight (rad=0.12 bulged through the RBAC box)
+rendering figures from saved JSON (no hand-typed numbers):
+  fig1_format_compatibility.png + .svg
+  fig2_rag_performance.png + .svg
+  fig3_db_stress_latency.png + .svg
+  fig4_system_architecture.png + .svg
+  fig5_chunk_distribution.png + .svg
+done
+EXIT:0

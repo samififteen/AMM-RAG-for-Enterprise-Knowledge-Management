@@ -1,0 +1,16 @@
+{
+  "email": "evidence-ingest@example.com",
+  "role": "EMPLOYEE",
+  "status_code": 200,
+  "user": {
+    "id": "b4e23032-ff5c-4686-8aca-f83a3e34bcf2",
+    "email": "evidence-ingest@example.com",
+    "full_name": "Evidence Ingest User",
+    "department": null,
+    "role": {
+      "id": "03ab5173-8165-461f-be69-661b05c18a82",
+      "name": "EMPLOYEE"
+    },
+    "is_active": true
+  }
+}

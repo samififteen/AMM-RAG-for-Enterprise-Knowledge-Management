@@ -1,0 +1,593 @@
+{
+  "generated_at": "2026-09-24T06:32:20.062975+00:00",
+  "providers": {
+    "embedding": "local_hash",
+    "llm": "template"
+  },
+  "summary": {
+    "baseline": {
+      "avg_retrieval_precision": 0.375,
+      "retrieval_recall_at_k": 0.75,
+      "avg_citation_correctness": 0.375,
+      "avg_answer_relevance_proxy": 0.771,
+      "avg_latency_ms": 1.6,
+      "hallucination_rate_proxy": 0.0
+    },
+    "amm_rag": {
+      "avg_retrieval_precision": 0.438,
+      "retrieval_recall_at_k": 0.875,
+      "avg_citation_correctness": 0.438,
+      "avg_answer_relevance_proxy": 0.312,
+      "avg_latency_ms": 6.1,
+      "hallucination_rate_proxy": 0.0,
+      "confidence_calibration": {
+        "avg_confidence_when_correct": 0.561,
+        "avg_confidence_when_incorrect": 0.0,
+        "n_correct": 7,
+        "n_incorrect": 1
+      },
+      "contradiction_cases_detected": 3,
+      "contradiction_cases_expected": 1
+    }
+  },
+  "cases": [
+    {
+      "id": "q1_leave_days",
+      "question": "How many days of annual leave are employees entitled to?",
+      "expected_document": "hr_leave_policy.txt",
+      "expects_contradiction": false,
+      "expects_no_evidence": false,
+      "baseline": {
+        "answer": "[template provider \u2014 not a real language model] Based on the retrieved context, the most relevant excerpt is: \"[1] hr_leave_policy.txt \u2014 Paragraph 2\nEmployees are entitled to 20 days of annual leave per year. Leave\nrequests must be submitted to a direct manager at least two weeks in\nadvance. Unused leave may be carried over into the following year, up\nto a maximum of 5 days.\"",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "a1f9c101-46d2-4229-8f20-0abb8e8d16bd",
+            "document_id": "5cc6e0c0-840e-485d-8d64-cc95a0456909",
+            "file_name": "hr_leave_policy.txt",
+            "score": 0.5329709,
+            "page_number": null,
+            "section": "Paragraph 2",
+            "slide_number": null,
+            "sheet_name": null,
+            "cell_range": null
+          },
+          {
+            "number": 2,
+            "chunk_id": "12eab7c8-9362-4fe0-927d-1314ad8a627c",
+            "document_id": "db0fdb0d-94a5-44b7-b83a-0c655a81fc67",
+            "file_name": "remote_work_policy.txt",
+            "score": 0.25584087,
+            "page_number": null,
+            "section": "Paragraph 2",
+            "slide_number": null,
+            "sheet_name": null,
+            "cell_range": null
+          },
+          {
+            "number": 3,
+            "chunk_id": "0e462514-86fa-4a01-8060-6da8a74378fb",
+            "document_id": "547acd30-1207-4f49-b6b4-c37c9d1bedbd",
+            "file_name": "hr_leave_policy_2024_addendum.txt",
+            "score": 0.23570228,
+            "page_number": null,
+            "section": "Paragraph 2",
+            "slide_number": null,
+            "sheet_name": null,
+            "cell_range": null
+          }
+        ],
+        "latency_ms": 5,
+        "retrieval_precision": 0.333,
+        "retrieval_recall_hit": true,
+        "citation_correctness": 0.333,
+        "answer_relevance_proxy": 1.0,
+        "hallucination_flag_proxy": false
+      },
+      "amm_rag": {
+        "answer": "Confidence is too low to answer definitively, in part because the available sources conflict:\n- Regarding annual, leave: hr_leave_policy.txt states 20 day(s) while hr_leave_policy_2024_addendum.txt states 15 day(s) (hr_leave_policy_2024_addendum.txt appears more recently indexed).\nPlease review these sources directly, or confirm which one is current.",
+        "citations": [],
+        "retrieved_count": 3,
+        "answer_withheld": true,
+        "confidence_score": 0.5202333726569437,
+        "evidence_quality": "low",
+        "contradictions": [
+          "Regarding annual, leave: hr_leave_policy.txt states 20 day(s) while hr_leave_policy_2024_addendum.txt states 15 day(s) (hr_leave_policy_2024_addendum.txt appears more recently indexed)."
+        ],
+        "latency_ms": 8,
+        "retrieval_precision": 0.333,
+        "retrieval_recall_hit": true,
+        "citation_correctness": 0.0,
+        "answer_relevance_proxy": 0.667,
+        "hallucination_flag_proxy": false
+      }
+    },
+    {
+      "id": "q2_remote_days",
+      "question": "How many days per week can employees work remotely?",
+      "expected_document": "remote_work_policy.txt",
+      "expects_contradiction": false,
+      "expects_no_evidence": false,
+      "baseline": {
+        "answer": "[template provider \u2014 not a real language model] Based on the retrieved context, the most relevant excerpt is: \"[1] remote_work_policy.txt \u2014 Paragraph 2\nEmployees may work remotely up to 3 days per week, subject to manager\napproval. Remote work arrangements should be agreed in writing and\nreviewed quarterly. Employees working remotely must remain reachable\nduring core hours, 10am to 4pm lo\"",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "12eab7c8-9362-4fe0-927d-1314ad8a627c",
+            "document_id": "db0fdb0d-94a5-44b7-b83a-0c655a81fc67",
+            "file_name": "remote_work_policy.txt",
+            "score": 0.40451992,
+            "page_number": null,
+            "section": "Paragraph 2",
+            "slide_number": null,
+            "sheet_name": null,
+            "cell_range": null
+          },
+          {
+            "number": 2,
+            "chunk_id": "0e462514-86fa-4a01-8060-6da8a74378fb",
+            "document_id": "547acd30-1207-4f49-b6b4-c37c9d1bedbd",
+            "file_name": "hr_leave_policy_2024_addendum.txt",
+            "score": 0.19876161,
+            "page_number": null,
+            "section": "Paragraph 2",
+            "slide_number": null,
+            "sheet_name": null,
+            "cell_range": null
+          },
+          {
+            "number": 3,
+            "chunk_id": "5542647e-a413-4c43-ac17-a502a070196d",
+            "document_id": "db0fdb0d-94a5-44b7-b83a-0c655a81fc67",
+            "file_name": "remote_work_policy.txt",
+            "score": 0.19245009,
+            "page_number": null,
+            "section": "Paragraph 1",
+            "slide_number": null,
+            "sheet_name": null,
+            "cell_range": null
+          }
+        ],
+        "latency_ms": 2,
+        "retrieval_precision": 0.667,
+        "retrieval_recall_hit": true,
+        "citation_correctness": 0.667,
+        "answer_relevance_proxy": 1.0,
+        "hallucination_flag_proxy": false
+      },
+      "amm_rag": {
+        "answer": "Insufficient evidence was found in the organization's knowledge base to answer this confidently. Try rephrasing the question, or confirm the relevant document has been uploaded and processed.",
+        "citations": [],
+        "retrieved_count": 3,
+        "answer_withheld": true,
+        "confidence_score": 0.5833138216569174,
+        "evidence_quality": "low",
+        "contradictions": [],
+        "latency_ms": 5,
+        "retrieval_precision": 0.667,
+        "retrieval_recall_hit": true,
+        "citation_correctness": 0.0,
+        "answer_relevance_proxy": 0.0,
+        "hallucination_flag_proxy": false
+      }
+    },
+    {
+      "id": "q3_mfa",
+      "question": "What is required for remote access authentication?",
+      "expected_document": "it_security_policy.txt",
+      "expects_contradiction": false,
+      "expects_no_evidence": false,
+      "baseline": {
+        "answer": "[template provider \u2014 not a real language model] Based on the retrieved context, the most relevant excerpt is: \"[1] hr_leave_policy.txt \u2014 Paragraph 3\nSick leave is separate from annual leave and does not require advance\nnotice, though a doctor's note is required for absences longer than\nthree consecutive days.\"",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "c9de8a07-0da8-4e3f-9f8b-229e833c0619",
+            "document_id": "5cc6e0c0-840e-485d-8d64-cc95a0456909",
+            "file_name": "hr_leave_policy.txt",
+            "score": 0.2715377,
+            "page_number": null,
+            "section": "Paragraph 3",
+            "slide_number": null,
+            "sheet_name": null,
+            "cell_range": null
+          },
+          {
+            "number": 2,
+            "chunk_id": "0e462514-86fa-4a01-8060-6da8a74378fb",
+            "document_id": "547acd30-1207-4f49-b6b4-c37c9d1bedbd",
+            "file_name": "hr_leave_policy_2024_addendum.txt",
+            "score": 0.22537448,
+            "page_number": null,
+            "section": "Paragraph 2",
+            "slide_number": null,
+            "sheet_name": null,
+            "cell_range": null
+          },
+          {
+            "number": 3,
+            "chunk_id": "5542647e-a413-4c43-ac17-a502a070196d",
+            "document_id": "db0fdb0d-94a5-44b7-b83a-0c655a81fc67",
+            "file_name": "remote_work_policy.txt",
+            "score": 0.21821788,
+            "page_number": null,
+            "section": "Paragraph 1",
+            "slide_number": null,
+            "sheet_name": null,
+            "cell_range": null
+          }
+        ],
+        "latency_ms": 1,
+        "retrieval_precision": 0.0,
+        "retrieval_recall_hit": false,
+        "citation_correctness": 0.0,
+        "answer_relevance_proxy": 0.0,
+        "hallucination_flag_proxy": false
+      },
+      "amm_rag": {
+        "answer": "Insufficient evidence was found in the organization's knowledge base to answer this confidently. Try rephrasing the question, or confirm the relevant document has been uploaded and processed.",
+        "citations": [],
+        "retrieved_count": 6,
+        "answer_withheld": true,
+        "confidence_score": 0.5883894061724273,
+        "evidence_quality": "low",
+        "contradictions": [],
+        "latency_ms": 7,
+        "retrieval_precision": 0.167,
+        "retrieval_recall_hit": true,
+        "citation_correctness": 0.0,
+        "answer_relevance_proxy": 0.0,
+        "hallucination_flag_proxy": false
+      }
+    },
+    {
+      "id": "q4_revenue",
+      "question": "What was the Q3 revenue?",
+      "expected_document": "financial_report_q3.txt",
+      "expects_contradiction": false,
+      "expects_no_evidence": false,
+      "baseline": {
+        "answer": "[template provider \u2014 not a real language model] Based on the retrieved context, the most relevant excerpt is: \"[1] financial_report_q3.txt \u2014 Paragraph 2\nQ3 revenue increased 12 percent year over year to reach 4.2 million\ndollars. Operating margin improved to 18 percent, up from 15 percent in\nQ2. The increase was primarily driven by growth in the enterprise\nsegment.\"",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "1090c1ba-f8d6-44a1-9162-ebccb8828719",
+            "document_id": "e4bea396-1beb-4f2a-ad6a-0695a2728ba8",
+            "file_name": "financial_report_q3.txt",
+            "score": 0.30714753,
+            "page_number": null,
+            "section": "Paragraph 2",
+            "slide_number": null,
+            "sheet_name": null,
+            "cell_range": null
+          },
+          {
+            "number": 2,
+            "chunk_id": "7e89834e-8144-4283-b194-7cfc423ca92f",
+            "document_id": "e4bea396-1beb-4f2a-ad6a-0695a2728ba8",
+            "file_name": "financial_report_q3.txt",
+            "score": 0.2236068,
+            "page_number": null,
+            "section": "Paragraph 1",
+            "slide_number": null,
+            "sheet_name": null,
+            "cell_range": null
+          },
+          {
+            "number": 3,
+            "chunk_id": "0e462514-86fa-4a01-8060-6da8a74378fb",
+            "document_id": "547acd30-1207-4f49-b6b4-c37c9d1bedbd",
+            "file_name": "hr_leave_policy_2024_addendum.txt",
+            "score": 0.13333334,
+            "page_number": null,
+            "section": "Paragraph 2",
+            "slide_number": null,
+            "sheet_name": null,
+            "cell_range": null
+          }
+        ],
+        "latency_ms": 1,
+        "retrieval_precision": 0.667,
+        "retrieval_recall_hit": true,
+        "citation_correctness": 0.667,
+        "answer_relevance_proxy": 1.0,
+        "hallucination_flag_proxy": false
+      },
+      "amm_rag": {
+        "answer": "Insufficient evidence was found in the organization's knowledge base to answer this confidently. Try rephrasing the question, or confirm the relevant document has been uploaded and processed.",
+        "citations": [],
+        "retrieved_count": 0,
+        "answer_withheld": true,
+        "confidence_score": 0.0,
+        "evidence_quality": "low",
+        "contradictions": [],
+        "latency_ms": 4,
+        "retrieval_precision": 0.0,
+        "retrieval_recall_hit": false,
+        "citation_correctness": 0.0,
+        "answer_relevance_proxy": 0.0,
+        "hallucination_flag_proxy": false
+      }
+    },
+    {
+      "id": "q5_password_rotation",
+      "question": "How often must passwords be changed?",
+      "expected_document": "it_security_policy.txt",
+      "expects_contradiction": false,
+      "expects_no_evidence": false,
+      "baseline": {
+        "answer": "[template provider \u2014 not a real language model] Based on the retrieved context, the most relevant excerpt is: \"[1] it_security_policy.txt \u2014 Paragraph 2\nAll remote access to company systems requires multi-factor\nauthentication (MFA). Passwords must be changed every 90 days and\nmust not be reused across the last 5 passwords. Lost or stolen devices\nmust be reported to IT within 24 hours.\"",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "cf604e10-418b-4518-9efb-015ec3c33b8d",
+            "document_id": "710d6579-ff05-4ac1-802c-4f2454813cca",
+            "file_name": "it_security_policy.txt",
+            "score": 0.4743417,
+            "page_number": null,
+            "section": "Paragraph 2",
+            "slide_number": null,
+            "sheet_name": null,
+            "cell_range": null
+          },
+          {
+            "number": 2,
+            "chunk_id": "12eab7c8-9362-4fe0-927d-1314ad8a627c",
+            "document_id": "db0fdb0d-94a5-44b7-b83a-0c655a81fc67",
+            "file_name": "remote_work_policy.txt",
+            "score": 0.16514456,
+            "page_number": null,
+            "section": "Paragraph 2",
+            "slide_number": null,
+            "sheet_name": null,
+            "cell_range": null
+          },
+          {
+            "number": 3,
+            "chunk_id": "a1f9c101-46d2-4229-8f20-0abb8e8d16bd",
+            "document_id": "5cc6e0c0-840e-485d-8d64-cc95a0456909",
+            "file_name": "hr_leave_policy.txt",
+            "score": 0.14744197,
+            "page_number": null,
+            "section": "Paragraph 2",
+            "slide_number": null,
+            "sheet_name": null,
+            "cell_range": null
+          }
+        ],
+        "latency_ms": 1,
+        "retrieval_precision": 0.333,
+        "retrieval_recall_hit": true,
+        "citation_correctness": 0.333,
+        "answer_relevance_proxy": 1.0,
+        "hallucination_flag_proxy": false
+      },
+      "amm_rag": {
+        "answer": "Insufficient evidence was found in the organization's knowledge base to answer this confidently. Try rephrasing the question, or confirm the relevant document has been uploaded and processed.",
+        "citations": [],
+        "retrieved_count": 3,
+        "answer_withheld": true,
+        "confidence_score": 0.5987486603475247,
+        "evidence_quality": "low",
+        "contradictions": [],
+        "latency_ms": 5,
+        "retrieval_precision": 0.333,
+        "retrieval_recall_hit": true,
+        "citation_correctness": 0.0,
+        "answer_relevance_proxy": 0.0,
+        "hallucination_flag_proxy": false
+      }
+    },
+    {
+      "id": "q6_leave_carryover",
+      "question": "How many days of leave can be carried over to the next year?",
+      "expected_document": "hr_leave_policy.txt",
+      "expects_contradiction": false,
+      "expects_no_evidence": false,
+      "baseline": {
+        "answer": "[template provider \u2014 not a real language model] Based on the retrieved context, the most relevant excerpt is: \"[1] hr_leave_policy.txt \u2014 Paragraph 2\nEmployees are entitled to 20 days of annual leave per year. Leave\nrequests must be submitted to a direct manager at least two weeks in\nadvance. Unused leave may be carried over into the following year, up\nto a maximum of 5 days.\"",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "a1f9c101-46d2-4229-8f20-0abb8e8d16bd",
+            "document_id": "5cc6e0c0-840e-485d-8d64-cc95a0456909",
+            "file_name": "hr_leave_policy.txt",
+            "score": 0.60100245,
+            "page_number": null,
+            "section": "Paragraph 2",
+            "slide_number": null,
+            "sheet_name": null,
+            "cell_range": null
+          },
+          {
+            "number": 2,
+            "chunk_id": "1090c1ba-f8d6-44a1-9162-ebccb8828719",
+            "document_id": "e4bea396-1beb-4f2a-ad6a-0695a2728ba8",
+            "file_name": "financial_report_q3.txt",
+            "score": 0.34287268,
+            "page_number": null,
+            "section": "Paragraph 2",
+            "slide_number": null,
+            "sheet_name": null,
+            "cell_range": null
+          },
+          {
+            "number": 3,
+            "chunk_id": "cf604e10-418b-4518-9efb-015ec3c33b8d",
+            "document_id": "710d6579-ff05-4ac1-802c-4f2454813cca",
+            "file_name": "it_security_policy.txt",
+            "score": 0.32225168,
+            "page_number": null,
+            "section": "Paragraph 2",
+            "slide_number": null,
+            "sheet_name": null,
+            "cell_range": null
+          }
+        ],
+        "latency_ms": 1,
+        "retrieval_precision": 0.333,
+        "retrieval_recall_hit": true,
+        "citation_correctness": 0.333,
+        "answer_relevance_proxy": 0.667,
+        "hallucination_flag_proxy": false
+      },
+      "amm_rag": {
+        "answer": "Confidence is too low to answer definitively, in part because the available sources conflict:\n- Regarding annual, leave: hr_leave_policy.txt states 20 day(s) while hr_leave_policy_2024_addendum.txt states 15 day(s) (hr_leave_policy_2024_addendum.txt appears more recently indexed).\nPlease review these sources directly, or confirm which one is current.",
+        "citations": [],
+        "retrieved_count": 6,
+        "answer_withheld": true,
+        "confidence_score": 0.48870038174174346,
+        "evidence_quality": "low",
+        "contradictions": [
+          "Regarding annual, leave: hr_leave_policy.txt states 20 day(s) while hr_leave_policy_2024_addendum.txt states 15 day(s) (hr_leave_policy_2024_addendum.txt appears more recently indexed)."
+        ],
+        "latency_ms": 7,
+        "retrieval_precision": 0.333,
+        "retrieval_recall_hit": true,
+        "citation_correctness": 0.0,
+        "answer_relevance_proxy": 0.333,
+        "hallucination_flag_proxy": false
+      }
+    },
+    {
+      "id": "q7_contradiction_demo",
+      "question": "What is the current annual leave entitlement?",
+      "expected_document": "hr_leave_policy.txt",
+      "expects_contradiction": true,
+      "expects_no_evidence": false,
+      "baseline": {
+        "answer": "[template provider \u2014 not a real language model] Based on the retrieved context, the most relevant excerpt is: \"[1] hr_leave_policy.txt \u2014 Paragraph 3\nSick leave is separate from annual leave and does not require advance\nnotice, though a doctor's note is required for absences longer than\nthree consecutive days.\"",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "c9de8a07-0da8-4e3f-9f8b-229e833c0619",
+            "document_id": "5cc6e0c0-840e-485d-8d64-cc95a0456909",
+            "file_name": "hr_leave_policy.txt",
+            "score": 0.40730655,
+            "page_number": null,
+            "section": "Paragraph 3",
+            "slide_number": null,
+            "sheet_name": null,
+            "cell_range": null
+          },
+          {
+            "number": 2,
+            "chunk_id": "0e462514-86fa-4a01-8060-6da8a74378fb",
+            "document_id": "547acd30-1207-4f49-b6b4-c37c9d1bedbd",
+            "file_name": "hr_leave_policy_2024_addendum.txt",
+            "score": 0.39440534,
+            "page_number": null,
+            "section": "Paragraph 2",
+            "slide_number": null,
+            "sheet_name": null,
+            "cell_range": null
+          },
+          {
+            "number": 3,
+            "chunk_id": "a1f9c101-46d2-4229-8f20-0abb8e8d16bd",
+            "document_id": "5cc6e0c0-840e-485d-8d64-cc95a0456909",
+            "file_name": "hr_leave_policy.txt",
+            "score": 0.27300945,
+            "page_number": null,
+            "section": "Paragraph 2",
+            "slide_number": null,
+            "sheet_name": null,
+            "cell_range": null
+          }
+        ],
+        "latency_ms": 1,
+        "retrieval_precision": 0.667,
+        "retrieval_recall_hit": true,
+        "citation_correctness": 0.667,
+        "answer_relevance_proxy": 1.0,
+        "hallucination_flag_proxy": false
+      },
+      "amm_rag": {
+        "answer": "Confidence is too low to answer definitively, in part because the available sources conflict:\n- Regarding annual, leave: hr_leave_policy_2024_addendum.txt states 15 day(s) while hr_leave_policy.txt states 20 day(s) (hr_leave_policy_2024_addendum.txt appears more recently indexed).\nPlease review these sources directly, or confirm which one is current.",
+        "citations": [],
+        "retrieved_count": 3,
+        "answer_withheld": true,
+        "confidence_score": 0.5164992524794808,
+        "evidence_quality": "low",
+        "contradictions": [
+          "Regarding annual, leave: hr_leave_policy_2024_addendum.txt states 15 day(s) while hr_leave_policy.txt states 20 day(s) (hr_leave_policy_2024_addendum.txt appears more recently indexed)."
+        ],
+        "latency_ms": 5,
+        "retrieval_precision": 0.667,
+        "retrieval_recall_hit": true,
+        "citation_correctness": 0.0,
+        "answer_relevance_proxy": 1.0,
+        "hallucination_flag_proxy": false
+      }
+    },
+    {
+      "id": "q8_no_evidence_demo",
+      "question": "What is the office dress code policy?",
+      "expected_document": null,
+      "expects_contradiction": false,
+      "expects_no_evidence": true,
+      "baseline": {
+        "answer": "[template provider \u2014 not a real language model] Based on the retrieved context, the most relevant excerpt is: \"[1] hr_leave_policy_2024_addendum.txt \u2014 Paragraph 2\nPer the updated 2024 policy, annual leave entitlement is now 15 days\nper year for all employees, effective January 2024. This supersedes\nprior guidance for the current fiscal year. Carryover rules remain\nunchanged.\"",
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "0e462514-86fa-4a01-8060-6da8a74378fb",
+            "document_id": "547acd30-1207-4f49-b6b4-c37c9d1bedbd",
+            "file_name": "hr_leave_policy_2024_addendum.txt",
+            "score": 0.22537448,
+            "page_number": null,
+            "section": "Paragraph 2",
+            "slide_number": null,
+            "sheet_name": null,
+            "cell_range": null
+          },
+          {
+            "number": 2,
+            "chunk_id": "5542647e-a413-4c43-ac17-a502a070196d",
+            "document_id": "db0fdb0d-94a5-44b7-b83a-0c655a81fc67",
+            "file_name": "remote_work_policy.txt",
+            "score": 0.21821788,
+            "page_number": null,
+            "section": "Paragraph 1",
+            "slide_number": null,
+            "sheet_name": null,
+            "cell_range": null
+          },
+          {
+            "number": 3,
+            "chunk_id": "4548382f-143e-4ffb-9d8c-15bec7b0e1a6",
+            "document_id": "5cc6e0c0-840e-485d-8d64-cc95a0456909",
+            "file_name": "hr_leave_policy.txt",
+            "score": 0.21821788,
+            "page_number": null,
+            "section": "Paragraph 1",
+            "slide_number": null,
+            "sheet_name": null,
+            "cell_range": null
+          }
+        ],
+        "latency_ms": 1,
+        "retrieval_precision": 0.0,
+        "retrieval_recall_hit": false,
+        "citation_correctness": 0.0,
+        "answer_relevance_proxy": 0.5,
+        "hallucination_flag_proxy": false
+      },
+      "amm_rag": {
+        "answer": "Insufficient evidence was found in the organization's knowledge base to answer this confidently. Try rephrasing the question, or confirm the relevant document has been uploaded and processed.",
+        "citations": [],
+        "retrieved_count": 0,
+        "answer_withheld": true,
+        "confidence_score": 0.6337476911118847,
+        "evidence_quality": "low",
+        "contradictions": [],
+        "latency_ms": 8,
+        "retrieval_precision": 1.0,
+        "retrieval_recall_hit": true,
+        "citation_correctness": 1.0,
+        "answer_relevance_proxy": 0.5,
+        "hallucination_flag_proxy": false
+      }
+    }
+  ]
+}

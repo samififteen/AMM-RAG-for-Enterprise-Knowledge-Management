@@ -1,0 +1,22 @@
+# CMD (cwd backend): .venv/Scripts/python.exe ../evidence/04_ingestion/_04_extras.py    DATE: 2026-10-20T18:15:23+05:30
+input files built
+  table_report.pdf: COMPLETED chunks=2 mod=['table', 'text']
+  expense_limits.docx: COMPLETED chunks=1 mod=['table']
+  security_awareness.pptx: COMPLETED chunks=2 mod=['presentation', 'text']
+  budget_2026.xlsx: COMPLETED chunks=2 mod=['spreadsheet']
+  visitor_notice.png: COMPLETED chunks=1 mod=['image']
+  scanned_notice.pdf: COMPLETED chunks=1 mod=['scanned_document']
+  wrote 04k_format_matrix.json
+  wrote 04l_ocr_proof.json
+  verify financial_report_q3.txt: live_chunks=2 recorded=2
+  verify hr_leave_policy.txt: live_chunks=3 recorded=3
+  verify hr_leave_policy_2024_addendum.txt: live_chunks=2 recorded=2
+  verify it_security_policy.txt: live_chunks=2 recorded=2
+  verify remote_work_policy.txt: live_chunks=2 recorded=2
+  wrote 04m_reverification.json
+  wrote 04n_oversized_file.json
+  oversized upload: HTTP 413
+  wrote 04o_qdrant_collection_live.json
+  wrote 04o_qdrant_payloads_no_vectors.json
+04 extras done.
+EXIT:0

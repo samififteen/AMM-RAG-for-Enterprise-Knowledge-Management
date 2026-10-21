@@ -1,0 +1,12 @@
+{
+  "email": "evidence-ingest@example.com",
+  "password": "EvidencePass1!",
+  "doc_ids": {
+    "financial_report_q3.txt": "4e1594fa-a963-4330-8937-7cab13f838b0",
+    "hr_leave_policy.txt": "4fbf44ea-fc5e-48ab-9a3b-a134748834ca",
+    "hr_leave_policy_2024_addendum.txt": "f15f966b-a5ef-4834-8336-da4afd1a03bc",
+    "it_security_policy.txt": "1d80840d-5894-44ea-a5f6-1dfedf26db5a",
+    "remote_work_policy.txt": "56a63b86-5825-447f-b639-aef8af772cdc"
+  },
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJiNGUyMzAzMi1mZjVjLTQ2ODYtOGFjYS1mODNhM2UzNGJjZjIiLCJleHAiOjE3OTI1ODQ4MjcsInJvbGUiOiJFTVBMT1lFRSJ9.rg7K_PF4_211zNe2qx0JWGFRU2jkrJ4iLpCd5OJxIWo"
+}

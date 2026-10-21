@@ -1,0 +1,7 @@
+{
+  "cmd": "upload a 51 MiB .txt (limit is MAX_UPLOAD_SIZE_MB=50), then delete the temp file",
+  "size_bytes": 53477376,
+  "status_code": 413,
+  "body": "{\"detail\":\"File exceeds the 50MB limit.\"}",
+  "temp_file_deleted_afterwards": true
+}
